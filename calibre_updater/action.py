@@ -28,6 +28,7 @@ except NameError:
 from calibre_plugins.calibre_updater.config import prefs
 from calibre_plugins.calibre_updater import changelog as clog
 from calibre_plugins.calibre_updater.changelog import parse_v
+from calibre_plugins.calibre_updater import theme as T
 
 UA = {'User-Agent': 'Mozilla/5.0'}
 LATEST_URL = 'https://code.calibre-ebook.com/latest'
@@ -406,18 +407,21 @@ class LogWindow(QDialog):
         self.gui = gui
         self.success = False
         self.setWindowTitle(_("Calibre Update Log"))
-        self.resize(600, 400)
+        self.resize(640, 440)
+        T.apply(self)
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 16, 18, 14)
+        layout.setSpacing(10)
 
-        self.log_output = QTextEdit(self)
-        self.log_output.setReadOnly(True)
-        self.log_output.setStyleSheet("background-color: #1e1e1e; color: #d4d4d4; font-family: monospace;")
-        layout.addWidget(self.log_output)
-
-        self.status_label = QLabel(_("Waiting for authentication..."), self)
+        self.status_label = T.title_label(_("Waiting for authentication..."), 15)
         layout.addWidget(self.status_label)
 
-        self.btn_close = QPushButton(_("Close and Restart Calibre"), self)
+        self.log_output = QTextEdit(self)
+        self.log_output.setObjectName('cuLog')
+        self.log_output.setReadOnly(True)
+        layout.addWidget(self.log_output, 1)
+
+        self.btn_close = QPushButton(T.icon('ok.png'), _("Close and Restart Calibre"), self)
         self.btn_close.setEnabled(False)
         self.btn_close.clicked.connect(self.finalizar_todo)
         layout.addWidget(self.btn_close)
@@ -436,6 +440,7 @@ class LogWindow(QDialog):
         self.success = ok
         if not ok:
             self.btn_close.setText(_("Close"))
+            self.btn_close.setIcon(T.icon('window-close.png'))
         self.btn_close.setEnabled(True)
 
     def finalizar_todo(self):
@@ -457,16 +462,29 @@ class UpdateNoticeDialog(QDialog):
         self.showing_translation = bool(cl_translated)
 
         self.setWindowTitle(_("New Beta Version Available") if is_beta_alert else _("Update Available!"))
-        self.setMinimumWidth(560)
-        self.resize(600, 520)
+        self.setMinimumWidth(580)
+        self.resize(620, 560)
+        T.apply(self)
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(22, 20, 22, 16)
+        layout.setSpacing(12)
 
         h_layout = QHBoxLayout()
+        h_layout.setSpacing(16)
         img_label = QLabel()
         if not icon_pixmap.isNull():
-            img_label.setPixmap(icon_pixmap.scaled(60, 60, Qt.AspectRatioMode.KeepAspectRatio,
+            img_label.setPixmap(icon_pixmap.scaled(64, 64, Qt.AspectRatioMode.KeepAspectRatio,
                                                    Qt.TransformationMode.SmoothTransformation))
-        h_layout.addWidget(img_label)
+        h_layout.addWidget(img_label, 0, Qt.AlignmentFlag.AlignTop)
+        hero = QVBoxLayout()
+        hero.setSpacing(4)
+        title_row = QHBoxLayout()
+        title_row.setSpacing(10)
+        title_row.addWidget(T.title_label('calibre %s' % version_nueva, 20))
+        title_row.addWidget(T.pill(_('Beta') if is_beta_alert else _('Stable'),
+                                   'beta' if is_beta_alert else 'ok'), 0, Qt.AlignmentFlag.AlignVCenter)
+        title_row.addStretch()
+        hero.addLayout(title_row)
 
         self.can_install_beta = bool(is_beta_alert and beta_install_enabled())
         if self.can_install_beta:
@@ -495,74 +513,81 @@ class UpdateNoticeDialog(QDialog):
         msg = QLabel(msg_text)
         msg.setWordWrap(True)
         msg.setOpenExternalLinks(True)
-        h_layout.addWidget(msg, 1)
+        msg.setStyleSheet('QLabel a { color: %s; }' % T.tokens()['link'])
+        hero.addWidget(msg)
+        h_layout.addLayout(hero, 1)
         layout.addLayout(h_layout)
 
-        # Cabecera de cambios
+        # Tarjeta con la lista de cambios
+        card = T.Card()
+        card.box.setContentsMargins(16, 12, 16, 10)
         cl_header = QHBoxLayout()
-        cl_header.addWidget(QLabel('<b>' + _("Recent changes:") + '</b>'))
-        self.info_label = QLabel()
-        self.info_label.setStyleSheet("color: gray; font-size: 11px; font-style: italic;")
-        cl_header.addWidget(self.info_label)
+        cl_header.addWidget(T.title_label(_("Recent changes:"), 14))
+        self.info_label = T.label('', muted=True, wrap=False)
+        f = self.info_label.font()
+        f.setItalic(True)
+        self.info_label.setFont(f)
+        cl_header.addSpacing(6)
+        cl_header.addWidget(self.info_label, 0, Qt.AlignmentFlag.AlignBottom)
         cl_header.addStretch()
         if cl_translated and cl_original:
-            self.btn_toggle = QPushButton()
-            self.btn_toggle.setFlat(True)
-            self.btn_toggle.setStyleSheet("font-size: 11px;")
+            self.btn_toggle = T.link(QPushButton())
             self.btn_toggle.clicked.connect(self.toggle_language)
             cl_header.addWidget(self.btn_toggle)
-        layout.addLayout(cl_header)
-
+        card.box.addLayout(cl_header)
+        card.box.addSpacing(6)
+        card.box.addWidget(T.line())
         self.log_view = QTextEdit()
         self.log_view.setReadOnly(True)
-        layout.addWidget(self.log_view, 1)
+        self.log_view.document().setDefaultStyleSheet(T.changelog_css())
+        self.log_view.document().setDocumentMargin(8)
+        card.box.addWidget(self.log_view, 1)
+        layout.addWidget(card, 1)
         self.refresh_changelog()
 
 
         if beta_version_text:
             if not is_beta_alert and beta_install_hint():
                 beta_version_text += '<br>' + beta_install_hint()
-            beta_lbl = QLabel(beta_version_text)
-            beta_lbl.setWordWrap(True)
-            beta_lbl.setStyleSheet("color: #555555; background-color: #f4f6f8; border: 1px solid #e1e4e8; "
-                                   "border-radius: 4px; padding: 6px; font-size: 11px; margin-top: 4px;")
-            layout.addWidget(beta_lbl)
+            beta_box, beta_lbl = T.note(beta_version_text)
+            beta_lbl.setStyleSheet('QLabel { color: %(beta_ink)s; } QLabel a { color: %(link)s; }' % T.tokens())
+            layout.addWidget(beta_box)
 
         btn_layout = QHBoxLayout()
         # Versión del complemento y sistema, discretos: así cualquier captura del aviso ya los muestra
         ver_lbl = QLabel('Calibre Updater %s · %s' % (plugin_version(), system_description()))
-        ver_lbl.setStyleSheet("color: #888888; font-size: 10px;")
+        ver_lbl.setObjectName('cuMuted')
+        f = ver_lbl.font()
+        f.setPointSizeF(max(7.0, f.pointSizeF() - 1.5))
+        ver_lbl.setFont(f)
         ver_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         btn_layout.addWidget(ver_lbl, 0, Qt.AlignmentFlag.AlignBottom)
         btn_layout.addStretch()
         self.skipped = False
+        # Botones nativos, como Aceptar/Cancelar de calibre, con sus mismos íconos
+        def boton(texto, ic, slot, default=False, tip=None):
+            btn = QPushButton(T.icon(ic), texto)
+            btn.clicked.connect(slot)
+            btn.setAutoDefault(False)
+            if default:
+                btn.setDefault(True)
+            if tip:
+                btn.setToolTip(tip)
+            btn_layout.addWidget(btn)
+            return btn
         if is_beta_alert:
             # No volver a avisar de ESTA Beta; una Beta más nueva sí se avisa
-            btn_skip = QPushButton(_("Skip this Beta"))
-            btn_skip.setToolTip(_("Don't notify about this Beta again. You will be notified when a newer Beta "
-                                  "is released."))
-            btn_skip.clicked.connect(self._skip)
-            btn_layout.addWidget(btn_skip)
+            boton(_("Skip this Beta"), 'forward.png', self._skip,
+                  tip=_("Don't notify about this Beta again. You will be notified when a newer Beta "
+                        "is released."))
         if self.can_install_beta:
-            btn_upd = QPushButton(_("Install Beta"))
-            btn_upd.clicked.connect(self.accept)
-            btn_layout.addWidget(btn_upd)
-            btn_later = QPushButton(_("Not Now"))
-            btn_later.setDefault(True)
-            btn_later.clicked.connect(self.reject)
-            btn_layout.addWidget(btn_later)
+            boton(_("Install Beta"), 'ok.png', self.accept)
+            boton(_("Not Now"), 'window-close.png', self.reject, default=True)
         elif is_beta_alert or notify_only:
-            btn_close = QPushButton(_("Close"))
-            btn_close.clicked.connect(self.reject)
-            btn_layout.addWidget(btn_close)
+            boton(_("Close"), 'window-close.png', self.reject, default=True)
         else:
-            btn_upd = QPushButton(_("Update Now"))
-            btn_upd.setDefault(True)
-            btn_upd.clicked.connect(self.accept)
-            btn_layout.addWidget(btn_upd)
-            btn_later = QPushButton(_("Not Now"))
-            btn_later.clicked.connect(self.reject)
-            btn_layout.addWidget(btn_later)
+            boton(_("Update Now"), 'ok.png', self.accept, default=True)
+            boton(_("Not Now"), 'window-close.png', self.reject)
         layout.addLayout(btn_layout)
 
     def _skip(self):
@@ -899,7 +924,9 @@ class CalibreUpdaterAction(InterfaceAction):
         from calibre_plugins.calibre_updater.config import ConfigWidget
         d = QDialog(self.gui)
         d.setWindowTitle(_('Configure Calibre Updater'))
+        T.apply(d)
         layout = QVBoxLayout(d)
+        layout.setContentsMargins(14, 14, 14, 12)
         conf = ConfigWidget(self.gui)
         layout.addWidget(conf)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
@@ -1274,6 +1301,7 @@ class CalibreUpdaterAction(InterfaceAction):
         self.update_in_progress = True
         pd = QProgressDialog(_('Downloading update...'), _('Cancel'), 0, 100, self.gui)
         pd.setWindowTitle(_("Calibre Updater"))
+        T.apply(pd)
         pd.setMinimumWidth(420)    # en algunos escritorios quedaba muy angosta y cortaba el título
         pd.setAutoClose(False)
         pd.setAutoReset(False)
