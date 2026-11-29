@@ -8,7 +8,7 @@ except NameError:
 import os
 
 from qt.core import (QWidget, QHBoxLayout, QLabel, QLineEdit, QPushButton,
-                     QFileDialog, QVBoxLayout, QCheckBox, QFrame, Qt)
+                     QFileDialog, QVBoxLayout, QGridLayout, Qt)
 from calibre.utils.config import JSONConfig
 
 # Almacenamiento de la configuración
@@ -35,64 +35,56 @@ prefs.defaults['mac_custom_icon'] = ''
 class ConfigWidget(QWidget):
     def __init__(self, gui):
         QWidget.__init__(self)
+        from calibre_plugins.calibre_updater import theme as T
+        self.T = T
         self.gui = gui
+        T.apply(self)
         self.l = QVBoxLayout()
+        self.l.setContentsMargins(4, 4, 4, 4)
+        self.l.setSpacing(12)
         self.setLayout(self.l)
+        self.setMinimumWidth(560)
 
-        # --- SECCIÓN: CARPETA PERSONALIZADA ---
-        self.label_info = QLabel(_('Select a custom folder to download the calibre installer. '
-                                   'If left blank, the default Downloads folder will be used.'))
-        self.label_info.setWordWrap(True)
-        self.setMinimumWidth(520)
-        self.l.addWidget(self.label_info)
-
+        # --- TARJETA: DESCARGAS ---
+        card = T.Card(_('Downloads'), _('Select a custom folder to download the calibre installer. '
+                                        'If left blank, the default Downloads folder will be used.'))
         self.h = QHBoxLayout()
-        self.l.addLayout(self.h)
-
-        self.label = QLabel(_('Custom folder:'))
+        self.label = T.label(_('Custom folder:'), bold=True, wrap=False)
         self.h.addWidget(self.label)
-
         self.path_edit = QLineEdit(self)
         self.path_edit.setText(prefs['download_dir'])
-        self.h.addWidget(self.path_edit)
-
+        self.h.addWidget(self.path_edit, 1)
         self.btn = QPushButton(_('Browse...'), self)
         self.btn.clicked.connect(self.choose_dir)
         self.h.addWidget(self.btn)
+        card.add_layout(self.h, 10)
+        self.l.addWidget(card)
 
-        self.l.addSpacing(15)
-
-        # --- SECCIÓN: AVISOS ---
-        self._add_section(_('Notifications'))
-
-        # Traducción del changelog
-        self.translate_checkbox = QCheckBox(_('Translate the list of changes into the calibre interface language'))
-        self.translate_checkbox.setToolTip(_('Uses the free Google Translate service. Only the public list of '
-                                             'calibre changes is sent; no personal data or library information.'))
+        # --- TARJETA: AVISOS ---
+        card = T.Card(_('Notifications'))
+        self.translate_checkbox = T.Switch(self)
         self.translate_checkbox.setChecked(prefs['translate_changelog'])
-        self.l.addWidget(self.translate_checkbox)
-
-        # Versiones de mantenimiento
-        self.maint_checkbox = QCheckBox(_('Notify only of maintenance versions (maintenance)'))
-        self.maint_checkbox.setToolTip(_('If checked, only corrective versions (e.g., 9.8.1) are notified automatically. '
-                                         'Note: new major/minor versions (e.g., 9.9.0) will not be notified until '
-                                         'their first corrective release. You can always update from the toolbar button.'))
+        card.row(_('Translate the list of changes into the calibre interface language'), self.translate_checkbox,
+                 tooltip=_('Uses the free Google Translate service. Only the public list of '
+                           'calibre changes is sent; no personal data or library information.'))
+        self.maint_checkbox = T.Switch(self)
         self.maint_checkbox.setChecked(prefs['only_maintenance'])
-        self.l.addWidget(self.maint_checkbox)
-
-        # Versiones Beta (Preview) - solo aviso
-        self.betas_checkbox = QCheckBox(_('Notify about Beta versions (Preview)'))
-        self.betas_checkbox.setToolTip(_('If checked, the plugin will notify you when a new Beta (Preview) version is '
-                                         'available. It will only install it if you also enable "Also install Beta '
-                                         'versions" in Advanced Configuration.'))
+        card.row(_('Notify only of maintenance versions (maintenance)'), self.maint_checkbox,
+                 tooltip=_('If checked, only corrective versions (e.g., 9.8.1) are notified automatically. '
+                           'Note: new major/minor versions (e.g., 9.9.0) will not be notified until '
+                           'their first corrective release. You can always update from the toolbar button.'))
+        self.betas_checkbox = T.Switch(self)
         self.betas_checkbox.setChecked(prefs['check_betas'])
-        self.l.addWidget(self.betas_checkbox)
+        card.row(_('Notify about Beta versions (Preview)'), self.betas_checkbox,
+                 tooltip=_('If checked, the plugin will notify you when a new Beta (Preview) version is '
+                           'available. It will only install it if you also enable "Also install Beta '
+                           'versions" in Advanced Configuration.'))
+        self.l.addWidget(card)
 
-        # --- SECCIÓN: ESTA INSTALACIÓN (solo información) ---
+        # --- TARJETA: ESTA INSTALACIÓN (solo información) ---
         from calibre_plugins.calibre_updater import action as act
         self.act = act
-        self.l.addSpacing(10)
-        self._add_section(_('This calibre installation'))
+        card = T.Card(_('This calibre installation'))
         version = act.current_version_str()
         if act.running_beta():
             version = _('{v} (Beta)').format(v=version)
@@ -103,29 +95,37 @@ class ConfigWidget(QWidget):
         complemento = 'Calibre Updater %s' % act.plugin_version()
         filas = [(_('Version:'), version), (_('Type:'), tipo), (_('Folder:'), folder),
                  (_('System:'), sistema), (_('Plugin:'), complemento)]
-        info = QLabel('<table cellspacing="2">' + ''.join(
-            '<tr><td>%s&nbsp;</td><td>%s</td></tr>' % (k, _html(v)) for k, v in filas) + '</table>')
-        info.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        h_info = QHBoxLayout()
-        h_info.addWidget(info, 1)
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(14)
+        grid.setVerticalSpacing(4)
+        for i, (k, v) in enumerate(filas):
+            key = T.label(k, muted=True, wrap=False)
+            val = T.label(v)
+            val.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            grid.addWidget(key, i, 0, Qt.AlignmentFlag.AlignTop)
+            grid.addWidget(val, i, 1)
+        grid.setColumnStretch(1, 1)
+        card.add_layout(grid, 10)
         # Botón para pegar todo junto en un mensaje del foro, sin capturas
         self._info_text = '\n'.join(['calibre %s' % version] + ['%s %s' % (k, v) for k, v in filas[1:]])
         self.copy_btn = QPushButton(_('Copy information'), self)
         self.copy_btn.clicked.connect(self._copy_info)
-        h_info.addWidget(self.copy_btn, 0, Qt.AlignmentFlag.AlignBottom)
-        self.l.addLayout(h_info)
+        h_copy = QHBoxLayout()
+        h_copy.addStretch()
+        h_copy.addWidget(self.copy_btn)
+        card.add_layout(h_copy, 8)
+        self.l.addWidget(card)
 
-        # --- SECCIÓN: ÍCONO DE CALIBRE (solo macOS) ---
+        # --- TARJETA: ÍCONO DE CALIBRE (solo macOS) ---
         if act.mac_icon_supported():
-            self.l.addSpacing(10)
-            self._add_section(_('calibre icon'))
+            card = T.Card(_('calibre icon'), _('The plugin applies your icon again after each calibre update, '
+                                               'and also if macOS restores the original icon.'))
             h_icon = QHBoxLayout()
             self.icon_preview = QLabel()
             self.icon_preview.setFixedSize(52, 52)
             self.icon_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
             h_icon.addWidget(self.icon_preview)
-            self.icon_state = QLabel()
-            self.icon_state.setWordWrap(True)
+            self.icon_state = T.label('', bold=True)
             h_icon.addWidget(self.icon_state, 1)
             btn_choose = QPushButton(_('Choose...'), self)
             btn_choose.clicked.connect(self._choose_icon)
@@ -133,78 +133,66 @@ class ConfigWidget(QWidget):
             self.btn_restore = QPushButton(_('Restore original'), self)
             self.btn_restore.clicked.connect(self._restore_icon)
             h_icon.addWidget(self.btn_restore)
-            self.l.addLayout(h_icon)
-            note = QLabel('<small>%s</small>' % _('The plugin applies your icon again after each calibre update, '
-                                                  'and also if macOS restores the original icon.'))
-            note.setWordWrap(True)
-            self.l.addWidget(note)
+            card.add_layout(h_icon, 10)
+            self.l.addWidget(card)
             self._refresh_icon()
 
-        # --- SECCIÓN: CONFIGURACIÓN AVANZADA (copias Beta o Portable, e instalación de Betas) ---
+        # --- TARJETA: CONFIGURACIÓN AVANZADA (copias Beta o Portable, e instalación de Betas) ---
         self.optin_checkbox = None
         self.optin_note = None
         self.beta_install_checkbox = None
         case = act.optin_case()
         beta_case = act.beta_install_case()
         self.adv_widgets = []
-        if case or beta_case:
-            self.l.addSpacing(10)
-            self._add_section(_('Advanced Configuration'), self.adv_widgets)
-        if case:
-            blocker = act.optin_blocker()
-            if blocker:
-                lbl = QLabel(blocker)
-                lbl.setWordWrap(True)
-                self.l.addWidget(lbl)
-            else:
-                text = (_('Automatically update this Portable copy') if case == 'portable'
-                        else _('Update this Beta to the next stable version'))
-                self.optin_checkbox = QCheckBox(text)
-                self._optin_value = act.optin_enabled()      # lo que eligió el usuario
-                self.optin_checkbox.setChecked(self._optin_value)
-                self.optin_checkbox.clicked.connect(self._optin_clicked)
-                self.l.addWidget(self.optin_checkbox)
-                note = _('Only the copy in this folder will be updated. Other copies of calibre on this '
-                         'computer will not be modified.')
-                if case == 'beta':
-                    note += ' ' + _('The stable version will be installed; future Beta versions must be '
-                                    'installed manually.')
-                self._optin_note_text = '<small>%s</small>' % note
-                lbl = QLabel(self._optin_note_text)
-                lbl.setWordWrap(True)
-                lbl.setContentsMargins(22, 0, 0, 0)
-                self.l.addWidget(lbl)
-                self.optin_note = lbl
-
-        # Instalar también las Betas: solo visible con "Avisar de versiones Beta" activado
         self.beta_widgets = []
-        if beta_case:
-            self.beta_install_checkbox = QCheckBox(_('Also install Beta versions'))
-            self.beta_install_checkbox.setChecked(act.beta_install_enabled() or (
-                act._folder_key(folder) in [act._folder_key(x) for x in (prefs['beta_install_folders'] or [])]))
-            self.beta_install_checkbox.clicked.connect(self._beta_install_clicked)
-            self.l.addWidget(self.beta_install_checkbox)
-            lbl = QLabel('<small>%s</small>' % _('Beta versions are for testing and may contain bugs. '
-                                                  'It is recommended to keep a backup of your library.'))
-            lbl.setWordWrap(True)
-            lbl.setContentsMargins(22, 0, 0, 0)
-            self.l.addWidget(lbl)
-            # Carpeta aparte para descargar las Betas (opcional)
-            beta_dir_w = QWidget(self)
-            hb = QHBoxLayout(beta_dir_w)
-            hb.setContentsMargins(22, 0, 0, 0)
-            hb.addWidget(QLabel(_('Beta download folder:')))
-            self.beta_dir_edit = QLineEdit(self)
-            self.beta_dir_edit.setText(prefs['beta_download_dir'])
-            self.beta_dir_edit.setPlaceholderText(_('Same as stable versions'))
-            hb.addWidget(self.beta_dir_edit, 1)
-            btn_bd = QPushButton(_('Browse...'), self)
-            btn_bd.clicked.connect(self._choose_beta_dir)
-            hb.addWidget(btn_bd)
-            self.l.addWidget(beta_dir_w)
-            self.beta_widgets = [self.beta_install_checkbox, lbl, beta_dir_w]
-            self.betas_checkbox.toggled.connect(self._update_beta_visibility)
-            self.beta_install_checkbox.toggled.connect(self._update_beta_visibility)
+        if case or beta_case:
+            adv = T.Card(_('Advanced Configuration'))
+            self.adv_widgets = [adv]
+            if case:
+                blocker = act.optin_blocker()
+                if blocker:
+                    adv.add(T.label(blocker), 10)
+                else:
+                    text = (_('Automatically update this Portable copy') if case == 'portable'
+                            else _('Update this Beta to the next stable version'))
+                    self.optin_checkbox = T.Switch(self)
+                    self._optin_value = act.optin_enabled()      # lo que eligió el usuario
+                    self.optin_checkbox.setChecked(self._optin_value)
+                    self.optin_checkbox.clicked.connect(self._optin_clicked)
+                    note = _('Only the copy in this folder will be updated. Other copies of calibre on this '
+                             'computer will not be modified.')
+                    if case == 'beta':
+                        note += ' ' + _('The stable version will be installed; future Beta versions must be '
+                                        'installed manually.')
+                    self._optin_note_text = note
+                    _w, _c, self.optin_note = adv.row(text, self.optin_checkbox, note)
+
+            # Instalar también las Betas: solo visible con "Avisar de versiones Beta" activado
+            if beta_case:
+                self.beta_install_checkbox = T.Switch(self)
+                self.beta_install_checkbox.setChecked(act.beta_install_enabled() or (
+                    act._folder_key(folder) in [act._folder_key(x) for x in (prefs['beta_install_folders'] or [])]))
+                self.beta_install_checkbox.clicked.connect(self._beta_install_clicked)
+                row_bi, _c, _d = adv.row(_('Also install Beta versions'), self.beta_install_checkbox,
+                                         _('Beta versions are for testing and may contain bugs. '
+                                           'It is recommended to keep a backup of your library.'))
+                # Carpeta aparte para descargar las Betas (opcional)
+                beta_dir_w = QWidget(self)
+                hb = QHBoxLayout(beta_dir_w)
+                hb.setContentsMargins(0, 0, 0, 6)
+                hb.addWidget(T.label(_('Beta download folder:'), wrap=False))
+                self.beta_dir_edit = QLineEdit(self)
+                self.beta_dir_edit.setText(prefs['beta_download_dir'])
+                self.beta_dir_edit.setPlaceholderText(_('Same as stable versions'))
+                hb.addWidget(self.beta_dir_edit, 1)
+                btn_bd = QPushButton(_('Browse...'), self)
+                btn_bd.clicked.connect(self._choose_beta_dir)
+                hb.addWidget(btn_bd)
+                adv.add(beta_dir_w, 0)
+                self.beta_widgets = [row_bi, beta_dir_w]
+                self.betas_checkbox.toggled.connect(self._update_beta_visibility)
+                self.beta_install_checkbox.toggled.connect(self._update_beta_visibility)
+            self.l.addWidget(adv)
         self._update_beta_visibility()
 
         self.l.addStretch()
@@ -281,8 +269,8 @@ class ConfigWidget(QWidget):
             self.optin_checkbox.setChecked(True if includes else self._optin_value)
             self.optin_checkbox.blockSignals(False)
             self.optin_checkbox.setEnabled(not includes)
-            self.optin_note.setText('<small>%s</small>' % _('Already included in "Also install Beta versions": '
-                                                             'stable versions are also installed.')
+            self.optin_note.setText(_('Already included in "Also install Beta versions": '
+                                      'stable versions are also installed.')
                                     if includes else self._optin_note_text)
         # Al mostrar u ocultar opciones, la ventana se ajusta para que no quede nada cortado
         win = self.window()
@@ -304,16 +292,6 @@ class ConfigWidget(QWidget):
                                      folder=_html(self.act.install_folder())), show_copy_button=False)
             if not ok:
                 self.beta_install_checkbox.setChecked(False)
-
-    def _add_section(self, title, widgets=None):
-        separator = QFrame()
-        separator.setFrameShape(QFrame.Shape.HLine)
-        separator.setFrameShadow(QFrame.Shadow.Sunken)
-        self.l.addWidget(separator)
-        label = QLabel('<b>' + title + '</b>')
-        self.l.addWidget(label)
-        if widgets is not None:
-            widgets.extend([separator, label])
 
     def _optin_clicked(self, checked):
         # Confirmación al activar, repitiendo la carpeta: nadie la activa sin querer
