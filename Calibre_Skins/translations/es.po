@@ -1,0 +1,1254 @@
+# Spanish translation for Calibre Skins
+# Dunhill, 2026
+msgid ""
+msgstr ""
+"Project-Id-Version: Calibre Skins 1.1.8\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "About Calibre Skins"
+msgstr "Acerca de Calibre Skins"
+
+msgid "Gives the whole calibre interface a cosmetic skin: colour rooms, rounded buttons, slim scrollbars, floating menus, tabs and more. Everything is applied on top of calibre and can be removed at any time; calibre itself is never modified."
+msgstr "Le pone una máscara cosmética a toda la interfaz de calibre: salas de colores, botones redondeados, barras de desplazamiento finas, menús flotantes, pestañas y más. Todo se aplica por encima de calibre y se puede quitar en cualquier momento; calibre en sí nunca se modifica."
+
+msgid "If something looks wrong, hold Shift while calibre starts to open it without the skin."
+msgstr "Si algo se ve mal, mantené apretada la tecla Mayús mientras calibre arranca para abrirlo sin la máscara."
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "by"
+msgstr "por"
+
+msgid "Do you like this plugin?"
+msgstr "¿Te gusta este complemento?"
+
+msgid "Calibre Skins is free. If it makes your calibre nicer, you can buy me a coffee by scanning the code or using one of these links. Thank you!"
+msgstr "Calibre Skins es gratis. Si te deja calibre más lindo, podés invitarme un café escaneando el código o usando uno de estos enlaces. ¡Gracias!"
+
+msgid "License: GPL v3"
+msgstr "Licencia: GPL v3"
+
+msgid "The visual idea and the Book page and Author page views are inspired by the Reading Nook plugin by sornay."
+msgstr "La idea visual y las vistas Ficha del libro y Página del autor están inspiradas en el complemento Reading Nook de sornay."
+
+msgid "Calibre Skins"
+msgstr "Calibre Skins"
+
+msgid "Change the look of calibre"
+msgstr "Cambiar el aspecto de calibre"
+
+msgid "Views"
+msgstr "Vistas"
+
+msgid "Calibre Skins: book page, author page and skins"
+msgstr "Calibre Skins: ficha del libro, página del autor y máscaras"
+
+msgid "&Book page"
+msgstr "&Ficha del libro"
+
+msgid "&Author page"
+msgstr "Página del &autor"
+
+msgid "Book details &CSS"
+msgstr "&CSS del detalle del libro"
+
+msgid "Edit the styles..."
+msgstr "Editar los estilos..."
+
+msgid "&Skins"
+msgstr "&Máscaras"
+
+msgid "&Customize skin..."
+msgstr "&Personalizar máscara..."
+
+msgid "&Help"
+msgstr "A&yuda"
+
+msgid "With calibre's palette"
+msgstr "Con la paleta de calibre"
+
+msgid "No skin (calibre's normal look)"
+msgstr "Sin máscara (aspecto normal de calibre)"
+
+msgid "&About Calibre Skins"
+msgstr "&Acerca de Calibre Skins"
+
+msgid "Palette applied in calibre"
+msgstr "Paleta aplicada en calibre"
+
+msgid "&Details only (hide Tag browser and covers)"
+msgstr "Solo &detalles (oculta el explorador de etiquetas y las portadas)"
+
+msgid "My skins"
+msgstr "Mis máscaras"
+
+msgid "(No custom CSS)"
+msgstr "(Sin CSS personalizado)"
+
+msgid "Colour rooms"
+msgstr "Salas de color"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Inspired by operating systems"
+msgstr "Inspiradas en sistemas operativos"
+
+msgid "Synopsis"
+msgstr "Sinopsis"
+
+msgid "Book details"
+msgstr "Detalles del libro"
+
+msgid "Formats"
+msgstr "Formatos"
+
+msgid ""
+"Calibre Skins changes how calibre looks: colours, buttons, menus, tabs and scrollbars. Use the editor to pick a skin and adjust it live.\n"
+"\n"
+"Tip: hold Shift while calibre starts to open it without the skin, in case something looks wrong."
+msgstr ""
+"Calibre Skins cambia el aspecto de calibre: colores, botones, menús, pestañas y barras de desplazamiento. Usá el editor para elegir una máscara y ajustarla en vivo.\n"
+"\n"
+"Consejo: mantené apretada la tecla Mayús mientras calibre arranca para abrirlo sin la máscara, por si algo se ve mal."
+
+msgid "&Apply the skin to calibre"
+msgstr "&Aplicar la máscara a calibre"
+
+msgid "Re-apply automatically when calibre's palette changes (dark/light mode, Palette Switcher)"
+msgstr "Volver a aplicar automáticamente cuando cambie la paleta de calibre (modo claro/oscuro, Palette Switcher)"
+
+msgid "Open the skin &editor..."
+msgstr "Abrir el &editor de máscaras..."
+
+msgid "Jonathan Harker travels to Transylvania to complete the sale of a house in London to the mysterious Count Dracula..."
+msgstr "Jonathan Harker viaja a Transilvania para cerrar la venta de una casa en Londres al misterioso conde Drácula…"
+
+msgid "Dracula"
+msgstr "Drácula"
+
+msgid "Gothic classics"
+msgstr "Clásicos góticos"
+
+msgid "Frankenstein"
+msgstr "Frankenstein"
+
+msgid "The Time Machine"
+msgstr "La máquina del tiempo"
+
+msgid "Pride and Prejudice"
+msgstr "Orgullo y prejuicio"
+
+msgid "Treasure Island"
+msgstr "La isla del tesoro"
+
+msgid "Authors"
+msgstr "Autores"
+
+msgid "Series"
+msgstr "Series"
+
+msgid "Tags"
+msgstr "Etiquetas"
+
+msgid "Publisher"
+msgstr "Editorial"
+
+msgid "Languages"
+msgstr "Idiomas"
+
+msgid "Rating"
+msgstr "Calificación"
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Sample controls only: they do nothing. Change something in Colours, Shape or Views and watch it here."
+msgstr "Controles de muestra: no hacen nada. Cambiá algo en Colores, Forma o Vistas y mirá cómo queda acá."
+
+msgid "Accept"
+msgstr "Aceptar"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Tool button"
+msgstr "Botón de herramienta"
+
+msgid "Checked option"
+msgstr "Opción marcada"
+
+msgid "Another option"
+msgstr "Otra opción"
+
+msgid "Submenu"
+msgstr "Submenú"
+
+msgid "Item"
+msgstr "Elemento"
+
+msgid "Search the library..."
+msgstr "Buscar en la biblioteca..."
+
+msgid "Checked"
+msgstr "Marcada"
+
+msgid "Mixed"
+msgstr "Mixta"
+
+msgid "Option A"
+msgstr "Opción A"
+
+msgid "Option B"
+msgstr "Opción B"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Book list"
+msgstr "Lista de libros"
+
+msgid "Tag browser"
+msgstr "Explorador de etiquetas"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "My rating"
+msgstr "Mi calif."
+
+msgid "Custom CSS for Book details"
+msgstr "CSS personalizado para el detalle del libro"
+
+msgid "Write CSS rules for the text of the Book details panel. They are applied after the skin's own rules, so they win. calibre's panel understands a reduced CSS: colours, backgrounds, fonts, sizes, margins, padding and table borders; no rounded corners, shadows, flex or grid."
+msgstr "Escribí reglas CSS para el texto del panel de detalles del libro. Se aplican después de las reglas de la máscara, así que tienen prioridad. El panel de calibre entiende un CSS reducido: colores, fondos, fuentes, tamaños, márgenes, relleno y bordes de tabla; no hay esquinas redondeadas, sombras, flex ni grid."
+
+msgid "<b>Useful selectors:</b> <code>table.fields td.title</code> (field names), <code>table.fields td</code> (values), <code>.comments</code> (synopsis), <code>a</code> (links), <code>p.cs-title</code> / <code>p.cs-authors</code> (header), <code>table.cs-card</code> (Cards), <code>.cs-cat-*</code> (Catalog card), <code>.cs-mag-*</code> (Magazine), <code>.cs-mos-*</code> (Mosaic)."
+msgstr "<b>Selectores útiles:</b> <code>table.fields td.title</code> (nombres de los campos), <code>table.fields td</code> (valores), <code>.comments</code> (sinopsis), <code>a</code> (enlaces), <code>p.cs-title</code> / <code>p.cs-authors</code> (encabezado), <code>table.cs-card</code> (Tarjetas), <code>.cs-cat-*</code> (Ficha de catálogo), <code>.cs-mag-*</code> (Revista), <code>.cs-mos-*</code> (Mosaico)."
+
+msgid "Insert example"
+msgstr "Insertar ejemplo"
+
+msgid "Clear"
+msgstr "Borrar"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "See the change in calibre and in the preview without closing"
+msgstr "Ver el cambio en calibre y en la vista previa sin cerrar"
+
+msgid "Name:"
+msgstr "Nombre:"
+
+msgid "New style"
+msgstr "Nuevo estilo"
+
+msgid "Duplicate style"
+msgstr "Duplicar estilo"
+
+msgid "Rename style"
+msgstr "Renombrar estilo"
+
+msgid "Import CSS files"
+msgstr "Importar archivos CSS"
+
+msgid "Export CSS"
+msgstr "Exportar CSS"
+
+msgid "Customize colours"
+msgstr "Personalizar colores"
+
+msgid "Click a colour to change it. calibre shows each change right away; Cancel puts the previous colours back."
+msgstr "Hacé clic en un color para cambiarlo. calibre muestra cada cambio al instante; Cancelar vuelve a los colores anteriores."
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "The grey background is used when \"Window background\" is set to grey."
+msgstr "El fondo gris se usa cuando \"Fondo de las ventanas\" está en gris."
+
+msgid "Choose a colour"
+msgstr "Elegir un color"
+
+msgid "Calibre Skins - editor"
+msgstr "Calibre Skins - editor"
+
+msgid "&Save as..."
+msgstr "&Guardar como..."
+
+msgid "&Delete"
+msgstr "&Borrar"
+
+msgid "&Import..."
+msgstr "&Importar..."
+
+msgid "E&xport..."
+msgstr "E&xportar..."
+
+msgid "Colours"
+msgstr "Colores"
+
+msgid "Shape"
+msgstr "Forma"
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Use &no skin"
+msgstr "Usar &sin máscara"
+
+msgid "A&bout"
+msgstr "A&cerca de"
+
+msgid "Changes are shown live on all of calibre. Cancel puts back the previous look."
+msgstr "Los cambios se ven en vivo en todo calibre. Cancelar vuelve al aspecto anterior."
+
+msgid "Palette applied in calibre:"
+msgstr "Paleta aplicada en calibre:"
+
+msgid "Only for your information. To change the palette or the light/dark mode use Palette Switcher or Preferences > Look & feel."
+msgstr "Solo informativo. Para cambiar la paleta o el modo claro/oscuro usá Palette Switcher o Preferencias > Apariencia."
+
+msgid "Import &palette..."
+msgstr "Importar &paleta..."
+
+msgid "Import a .calibre-palette file (for example one exported with Palette Switcher) to use its colours in a skin."
+msgstr "Importar un archivo .calibre-palette (por ejemplo uno exportado con Palette Switcher) para usar sus colores en una máscara."
+
+msgid "Colour &room:"
+msgstr "&Sala de color:"
+
+msgid "From the palette"
+msgstr "El de la paleta"
+
+msgid "Chosen by me"
+msgstr "Elegido por mí"
+
+msgid "&Accent colour:"
+msgstr "Color de &acento:"
+
+msgid "The accent colours the default button, focus frames, checked boxes, sliders and progress bars. With calibre's palette the accent and the selection colour are the ones the palette defines; an own accent changes only the accent."
+msgstr "El acento colorea el botón predeterminado, el marco de foco, las casillas marcadas, los deslizadores y las barras de progreso. Con la paleta de calibre, el acento y el color de selección son los que define la paleta; un acento propio cambia solo el acento."
+
+msgid "Room colour"
+msgstr "Color de la sala"
+
+msgid "Grey, with the panels in the room colour"
+msgstr "Gris, con los paneles en el color de la sala"
+
+msgid "Window background:"
+msgstr "Fondo de las ventanas:"
+
+msgid "&Customize colours..."
+msgstr "Personali&zar colores..."
+
+msgid "Choose every colour of the skin yourself, starting from the current ones. Use \"Save as...\" to keep them."
+msgstr "Elegí vos cada color de la máscara, a partir de los actuales. Usá \"Guardar como...\" para conservarlos."
+
+msgid "Follow calibre's palette changes (dark/light mode, Palette Switcher)"
+msgstr "Seguir los cambios de paleta de calibre (modo claro/oscuro, Palette Switcher)"
+
+msgid "light"
+msgstr "clara"
+
+msgid "dark"
+msgstr "oscura"
+
+msgid "Custom colours"
+msgstr "Colores personalizados"
+
+msgid "Import palette"
+msgstr "Importar paleta"
+
+msgid "Custom"
+msgstr "Personalizada"
+
+msgid "&Base shape:"
+msgstr "Forma &base:"
+
+msgid "Corner radius:"
+msgstr "Redondeo de esquinas:"
+
+msgid "Button padding (vertical):"
+msgstr "Relleno de botones (vertical):"
+
+msgid "Button padding (horizontal):"
+msgstr "Relleno de botones (horizontal):"
+
+msgid "Border width:"
+msgstr "Grosor del borde:"
+
+msgid "Scrollbar width:"
+msgstr "Ancho de las barras de desplazamiento:"
+
+msgid "Buttons:"
+msgstr "Botones:"
+
+msgid "Toolbar:"
+msgstr "Barra de herramientas:"
+
+msgid "Tabs:"
+msgstr "Pestañas:"
+
+msgid "Text fields:"
+msgstr "Campos de texto:"
+
+msgid "Scrollbars:"
+msgstr "Barras de desplazamiento:"
+
+msgid "Own font:"
+msgstr "Fuente propia:"
+
+msgid "Font:"
+msgstr "Fuente:"
+
+msgid "Look:"
+msgstr "Aspecto:"
+
+msgid "Counts:"
+msgstr "Contadores:"
+
+msgid "Row height:"
+msgstr "Altura de las filas:"
+
+msgid "Show a title on top"
+msgstr "Mostrar un título arriba"
+
+msgid "Find box on top, always visible"
+msgstr "Buscador arriba, siempre visible"
+
+msgid "Own icons for the categories"
+msgstr "Íconos propios para las categorías"
+
+msgid "Accent bar on the selected row"
+msgstr "Barra de acento en la fila seleccionada"
+
+msgid "Thin expand arrows"
+msgstr "Flechas finas para desplegar"
+
+msgid "Category icons you chose yourself in calibre are kept. Nothing is saved in calibre's preferences: choosing \"No skin\" brings the Tag browser back as it was."
+msgstr "Se respetan los íconos de categoría que elegiste vos en calibre. No se guarda nada en las preferencias de calibre: con \"Sin máscara\" el explorador de etiquetas vuelve a quedar como estaba."
+
+msgid "Modern style for the fields and the comments"
+msgstr "Estilo moderno para los campos y los comentarios"
+
+msgid "Title and authors as a header above the fields"
+msgstr "Título y autores como encabezado arriba de los campos"
+
+msgid "Synopsis aligned left (not justified)"
+msgstr "Sinopsis alineada a la izquierda (sin justificar)"
+
+msgid "Justified text opens big gaps between words in a narrow panel"
+msgstr "En un panel angosto, el texto justificado abre huecos grandes entre las palabras"
+
+msgid "Custom CSS..."
+msgstr "CSS personalizado..."
+
+msgid "Your own CSS rules for the Book details text. They are saved in the skin and applied last."
+msgstr "Tus propias reglas CSS para el texto del detalle del libro. Se guardan en la máscara y se aplican al final."
+
+msgid "Your CSS:"
+msgstr "Tu CSS:"
+
+msgid "If you style the Book details with another plugin (for example Calibre CSS), turn off the modern style here so they do not mix."
+msgstr "Si le das estilo a los detalles del libro con otro complemento (por ejemplo Calibre CSS), desactivá acá el estilo moderno para que no se mezclen."
+
+msgid "Soft selection (accent tint, normal text)"
+msgstr "Selección suave (tinte de acento, texto normal)"
+
+msgid "Accent bar on the selected rows"
+msgstr "Barra de acento en las filas seleccionadas"
+
+msgid "Highlight the whole row under the mouse"
+msgstr "Resaltar la fila entera bajo el mouse"
+
+msgid "Column titles:"
+msgstr "Títulos de columna:"
+
+msgid "Title pill size:"
+msgstr "Tamaño de la pastilla:"
+
+msgid "Title alignment:"
+msgstr "Alineación del título:"
+
+msgid "Titles of two or more words on two lines"
+msgstr "Títulos de dos o más palabras en dos líneas"
+
+msgid "Rounded corners"
+msgstr "Esquinas redondeadas"
+
+msgid "The colours of your own column colouring rules are kept."
+msgstr "Se respetan los colores de tus reglas de coloreado de columnas."
+
+msgid "Cover browser"
+msgstr "Navegador de portadas"
+
+msgid "Show:"
+msgstr "Mostrar:"
+
+msgid "Titles along the spines"
+msgstr "Títulos en los lomos"
+
+msgid "Spines of different heights"
+msgstr "Lomos de distintas alturas"
+
+msgid "Rounded heads on the spines"
+msgstr "Lomos redondeados arriba"
+
+msgid "Spines show:"
+msgstr "Los lomos muestran:"
+
+msgid "Under the mouse:"
+msgstr "Al pasar el mouse:"
+
+msgid "Click on a spine:"
+msgstr "Al hacer clic en un lomo:"
+
+msgid "Shelves:"
+msgstr "Repisas:"
+
+msgid "Shelf background:"
+msgstr "Fondo del estante:"
+
+msgid "No indicator"
+msgstr "Sin indicador"
+
+msgid "\"Read\" column (found automatically)"
+msgstr "Columna \"Leído\" (detectada sola)"
+
+msgid "A coloured dot at the foot of each spine. Yes/no columns: green when yes. Columns with values: a colour per value (read green, reading blue, want to read amber, abandoned red)."
+msgstr "Un punto de color al pie de cada lomo. Columnas sí/no: verde cuando es sí. Columnas con valores: un color por valor (leído verde, leyendo azul, quiero leer ámbar, abandonado rojo)."
+
+msgid "Status indicator:"
+msgstr "Indicador de estado:"
+
+msgid "Spotlight:"
+msgstr "Foco:"
+
+msgid "Floor light:"
+msgstr "Brillo:"
+
+msgid "Colour of the floor light"
+msgstr "Color del brillo"
+
+msgid "Light colour:"
+msgstr "Color del brillo:"
+
+msgid "Light strength:"
+msgstr "Intensidad del brillo:"
+
+msgid "calibre draws the Cover browser on a fixed black stage; these effects are painted on top of it. With the spotlight and the light turned off and no rounded corners, calibre's own look stays."
+msgstr "calibre dibuja el navegador de portadas sobre un fondo negro fijo; estos efectos se pintan encima. Con el foco y el brillo apagados y sin esquinas redondeadas, queda el aspecto propio de calibre."
+
+msgid "The shelf of spines takes the place of the covers: double click a spine to open the book, scroll with the mouse wheel or the bar on the shelf. Spotlight and floor light apply to the covers; rounded corners to both."
+msgstr "El estante de lomos ocupa el lugar de las portadas: doble clic en un lomo abre el libro; se desplaza con la rueda del mouse o con la barra de la repisa. El foco y el brillo son para las portadas; las esquinas redondeadas, para los dos."
+
+msgid "Extra Qt stylesheet (QSS) added after the skin. You can use it to fine-tune anything, for example:<br><code>QPushButton { font-weight: bold; }</code>"
+msgstr "Hoja de estilo de Qt (QSS) adicional, que se agrega después de la máscara. Sirve para ajustar cualquier detalle, por ejemplo:<br><code>QPushButton { font-weight: bold; }</code>"
+
+msgid "&View the generated stylesheet..."
+msgstr "&Ver la hoja de estilo generada..."
+
+msgid "Accent colour"
+msgstr "Color de acento"
+
+msgid "Save skin"
+msgstr "Guardar máscara"
+
+msgid "Name of the skin:"
+msgstr "Nombre de la máscara:"
+
+msgid "Export skin"
+msgstr "Exportar máscara"
+
+msgid "Import skin"
+msgstr "Importar máscara"
+
+msgid "Generated stylesheet"
+msgstr "Hoja de estilo generada"
+
+msgid "&Copy"
+msgstr "&Copiar"
+
+msgid "Classic"
+msgstr "Clásico"
+
+msgid "Horror"
+msgstr "Terror"
+
+msgid "Gothic"
+msgstr "Gótico"
+
+msgid "Novel"
+msgstr "Novela"
+
+msgid "Science fiction"
+msgstr "Ciencia ficción"
+
+msgid "Romance"
+msgstr "Romance"
+
+msgid "Adventure"
+msgstr "Aventura"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "My CSS"
+msgstr "Mi CSS"
+
+msgid "Saved styles:"
+msgstr "Estilos guardados:"
+
+msgid "No custom CSS: the Book details use only the skin's style. Choose a saved style or press New."
+msgstr "Sin CSS personalizado: el detalle del libro usa solo el estilo de la máscara. Elegí un estilo guardado o tocá Nuevo."
+
+msgid "There is already a style with that name."
+msgstr "Ya hay un estilo con ese nombre."
+
+msgid "Delete style"
+msgstr "Eliminar estilo"
+
+msgid "Imported"
+msgstr "Importado"
+
+msgid "(saved in the skin)"
+msgstr "(guardada en la máscara)"
+
+msgid "Could not import"
+msgstr "No se pudo importar"
+
+msgid "No colours were found in this file."
+msgstr "No se encontraron colores en este archivo."
+
+msgid "Layout:"
+msgstr "Disposición:"
+
+msgid "Data alignment:"
+msgstr "Alineación de los datos:"
+
+msgid "Tags:"
+msgstr "Etiquetas:"
+
+msgid "Rating stars:"
+msgstr "Estrellas de calificación:"
+
+msgid "Synopsis font:"
+msgstr "Fuente de la sinopsis:"
+
+msgid "Synopsis size:"
+msgstr "Tamaño de la sinopsis:"
+
+msgid "Cover shadow:"
+msgstr "Sombra de la portada:"
+
+msgid "From the custom colours"
+msgstr "El de los colores personalizados"
+
+msgid "Click to choose your accent colour"
+msgstr "Hacé clic para elegir tu color de acento"
+
+msgid "Accent colour in use, taken from the palette or the room. Choose \"Chosen by me\" to pick another."
+msgstr "Color de acento en uso, tomado de la paleta o de la sala. Elegí \"Elegido por mí\" para cambiarlo."
+
+msgid "The skin uses calibre's font."
+msgstr "La máscara usa la fuente de calibre."
+
+msgid "The room replaces calibre's colours while the skin is active."
+msgstr "La sala reemplaza los colores de calibre mientras la máscara está activa."
+
+msgid "Only the shape changes; the colours come from calibre or from Palette Switcher."
+msgstr "Solo cambia la forma; los colores los pone calibre o Palette Switcher."
+
+msgid "Nothing to delete"
+msgstr "Nada para borrar"
+
+msgid "Select one of your own skins in the list. Built-in skins cannot be deleted."
+msgstr "Elegí una de tus máscaras en la lista. Las máscaras incluidas no se pueden borrar."
+
+msgid "Delete skin?"
+msgstr "¿Borrar la máscara?"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "Start a new, empty style"
+msgstr "Empezar un estilo nuevo, vacío"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "Copy the selected style under a new name"
+msgstr "Copiar el estilo seleccionado con otro nombre"
+
+msgid "Rename"
+msgstr "Renombrar"
+
+msgid "Change the name of the selected style"
+msgstr "Cambiar el nombre del estilo seleccionado"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Remove the selected style from the list"
+msgstr "Quitar el estilo seleccionado de la lista"
+
+msgid "Import..."
+msgstr "Importar..."
+
+msgid "Add .css files as new styles"
+msgstr "Agregar archivos .css como estilos nuevos"
+
+msgid "Export..."
+msgstr "Exportar..."
+
+msgid "Save the selected style as a .css file"
+msgstr "Guardar el estilo seleccionado como archivo .css"
+
+msgid "Editing: <b>%s</b>"
+msgstr "Editando: <b>%s</b>"
+
+msgid "Delete the style \"%s\" from the list?"
+msgstr "¿Eliminar el estilo \"%s\" de la lista?"
+
+msgid "Grey window background"
+msgstr "Fondo gris de las ventanas"
+
+msgid "Skins"
+msgstr "Máscaras"
+
+msgid "Custom CSS: %s..."
+msgstr "CSS personalizado: %s..."
+
+msgid "This file could not be read as a palette."
+msgstr "Este archivo no se pudo leer como paleta."
+
+msgid "Icon style:"
+msgstr "Estilo de íconos:"
+
+msgid "From the palette (%s)"
+msgstr "El de la paleta (%s)"
+
+msgid "From the colour room (%s)"
+msgstr "El de la sala (%s)"
+
+msgid "Used for buttons, menus, fields and labels. The book list and the Tag browser keep calibre's font."
+msgstr "Se usa en botones, menús, campos y etiquetas. La lista de libros y el explorador de etiquetas mantienen la fuente de calibre."
+
+msgid "This room is dark but calibre is in light mode."
+msgstr "Esta sala es oscura pero calibre está en modo claro."
+
+msgid "This room is light but calibre is in dark mode."
+msgstr "Esta sala es clara pero calibre está en modo oscuro."
+
+msgid "Could not apply the skin"
+msgstr "No se pudo aplicar la máscara"
+
+msgid "Replace skin?"
+msgstr "¿Reemplazar la máscara?"
+
+msgid "Delete the skin \"%s\"?"
+msgstr "¿Borrar la máscara \"%s\"?"
+
+msgid "This file does not contain a skin."
+msgstr "Este archivo no contiene una máscara."
+
+msgid "CSS files"
+msgstr "Archivos CSS"
+
+msgid "Custom CSS (%d rules)..."
+msgstr "CSS personalizado (%d reglas)..."
+
+msgid "Palette: %s"
+msgstr "Paleta: %s"
+
+msgid "Palettes"
+msgstr "Paletas"
+
+msgid "None of these fonts is installed, so calibre's font is used: %s"
+msgstr "Ninguna de estas fuentes está instalada, así que se usa la de calibre: %s"
+
+msgid "Some icons may not match. You can change calibre's mode in Preferences > Look & feel."
+msgstr "Puede que algunos íconos no combinen. El modo de calibre se cambia en Preferencias > Apariencia."
+
+msgid "There is already a skin called \"%s\". Replace it?"
+msgstr "Ya hay una máscara llamada \"%s\". ¿Querés reemplazarla?"
+
+msgid "Calibre skin"
+msgstr "Máscara de calibre"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "Book %(num)s of %(series)s"
+msgstr "%(num)s de %(series)s"
+
+msgid "Calibre Skins help"
+msgstr "Ayuda de Calibre Skins"
+
+msgid "No books."
+msgstr "No hay libros."
+
+msgid "By the author"
+msgstr "Del autor"
+
+msgid "Similar books"
+msgstr "Libros similares"
+
+msgid "Views inspired by the Reading Nook plugin by sornay."
+msgstr "Vistas inspiradas en el complemento Reading Nook de sornay."
+
+msgid "More in the series"
+msgstr "Más de la serie"
+
+msgid "No other books by this author."
+msgstr "No hay otros libros de este autor."
+
+msgid "No similar books found."
+msgstr "No se encontraron libros similares."
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "No series."
+msgstr "No hay series."
+
+msgid "Open book"
+msgstr "Abrir libro"
+
+msgid "Edit metadata"
+msgstr "Editar metadatos"
+
+msgid "Show in library"
+msgstr "Mostrar en la biblioteca"
+
+msgid "Read"
+msgstr "Leído"
+
+msgid "No other books in this series."
+msgstr "No hay otros libros de esta serie."
+
+msgid "No notes for this author yet. Add them in calibre with a right click on the author in the Tag browser > Create note."
+msgstr "Este autor todavía no tiene notas. Podés agregarlas en calibre con clic derecho sobre el autor en el explorador de etiquetas > Crear nota."
+
+msgid "Show more"
+msgstr "Mostrar más"
+
+msgid "Show less"
+msgstr "Mostrar menos"
+
+msgid "This book has no synopsis."
+msgstr "Este libro no tiene sinopsis."
+
+msgid "Links"
+msgstr "Enlaces"
+
+msgid "You have read"
+msgstr "Has leído"
+
+msgid "Books in the library"
+msgstr "Libros en la biblioteca"
+
+msgid "Author page:"
+msgstr "Página del autor:"
+
+msgid "%(read)d of %(total)d"
+msgstr "%(read)d de %(total)d"
+
+msgid "%d in the library"
+msgstr "%d en la biblioteca"
+
+msgid "Books"
+msgstr "Libros"
+
+msgid "Book page"
+msgstr "Ficha del libro"
+
+msgid "Author page"
+msgstr "Página del autor"
+
+msgid "Follow the selected book"
+msgstr "Seguir el libro seleccionado"
+
+msgid "Change the page when you select another book in calibre"
+msgstr "Cambia la página cuando seleccionás otro libro en calibre"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "These pages need Qt WebEngine, which this calibre does not have."
+msgstr "Estas páginas necesitan Qt WebEngine, que esta versión de calibre no tiene."
+
+msgid "Select a book in calibre to see its page."
+msgstr "Seleccioná un libro en calibre para ver su ficha."
+
+msgid "Select a book in calibre to see its author."
+msgstr "Seleccioná un libro en calibre para ver a su autor."
+
+msgid "This book has no author."
+msgstr "Este libro no tiene autor."
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Library"
+msgstr "Biblioteca"
+
+msgid "This book could not be read."
+msgstr "No se pudo leer este libro."
+
+msgid "This author could not be read."
+msgstr "No se pudo leer este autor."
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "dark mode"
+msgstr "modo oscuro"
+
+msgid "light mode"
+msgstr "modo claro"
+
+msgid "Custom (Look & feel)"
+msgstr "Personalizada (Apariencia)"
+
+msgid "calibre default"
+msgstr "Predeterminada de calibre"
+
+msgid "%s, following the system"
+msgstr "%s, según el sistema"
+
+msgid "custom"
+msgstr "personalizada"
+
+msgid "default"
+msgstr "predeterminada"
+
+msgid "Calibre's current palette"
+msgstr "Paleta actual de calibre"
+
+msgid "%s, grey windows"
+msgstr "%s, ventanas grises"
+
+msgid "Calibre's palette (%s)"
+msgstr "Paleta de calibre (%s)"
+
+msgid "No books to show"
+msgstr "No hay libros para mostrar"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Find in Tag browser..."
+msgstr "Buscar en el explorador..."
+
+msgid "Linen"
+msgstr "Lino"
+
+msgid "Porcelain"
+msgstr "Porcelana"
+
+msgid "Meadow"
+msgstr "Pradera"
+
+msgid "Walnut"
+msgstr "Nogal"
+
+msgid "Briar"
+msgstr "Brezo"
+
+msgid "Inkwell"
+msgstr "Tintero"
+
+msgid "Heather"
+msgstr "Malva"
+
+msgid "Slate"
+msgstr "Pizarra"
+
+msgid "Modern rounded"
+msgstr "Moderna redondeada"
+
+msgid "Soft"
+msgstr "Suave"
+
+msgid "Pill"
+msgstr "Píldora"
+
+msgid "Flat"
+msgstr "Plana"
+
+msgid "Classic relief"
+msgstr "Clásica en relieve"
+
+msgid "Compact"
+msgstr "Compacta"
+
+msgid "Outline"
+msgstr "Contorno"
+
+msgid "Filled"
+msgstr "Relleno"
+
+msgid "Raised (relief)"
+msgstr "En relieve"
+
+msgid "Bevel (retro)"
+msgstr "En bisel (retro)"
+
+msgid "Transparent"
+msgstr "Transparente"
+
+msgid "Card with bottom line"
+msgstr "Tarjeta con línea inferior"
+
+msgid "Tinted"
+msgstr "Con tinte"
+
+msgid "Underline"
+msgstr "Subrayado"
+
+msgid "Classic tabs"
+msgstr "Pestañas clásicas"
+
+msgid "Card"
+msgstr "Tarjeta"
+
+msgid "calibre's normal look"
+msgstr "Aspecto normal de calibre"
+
+msgid "Flat border"
+msgstr "Borde plano"
+
+msgid "Sunken (retro)"
+msgstr "Hundidos (retro)"
+
+msgid "Slim and rounded"
+msgstr "Finas y redondeadas"
+
+msgid "Classic with relief"
+msgstr "Clásicas con relieve"
+
+msgid "Next to the name: \"Authors (463)\""
+msgstr "Junto al nombre: \"Autores (463)\""
+
+msgid "In a pill on the right"
+msgstr "En una pastilla a la derecha"
+
+msgid "On the right, as in calibre"
+msgstr "A la derecha, como en calibre"
+
+msgid "A slice of the cover"
+msgstr "Una franja de la portada"
+
+msgid "The colour of the cover"
+msgstr "El color de la portada"
+
+msgid "Plain colours"
+msgstr "Colores lisos"
+
+msgid "Show the cover from the front"
+msgstr "Mostrar la portada de frente"
+
+msgid "Lift the spine"
+msgstr "Levantar el lomo"
+
+msgid "Nothing"
+msgstr "Nada"
+
+msgid "Select the book"
+msgstr "Seleccionar el libro"
+
+msgid "Open the book"
+msgstr "Abrir el libro"
+
+msgid "One long shelf"
+msgstr "Un estante largo"
+
+msgid "Several shelves, as the height allows"
+msgstr "Varias repisas, según la altura"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Skin colours"
+msgstr "Colores de la máscara"
+
+msgid "Light wood"
+msgstr "Madera clara"
+
+msgid "Covers (calibre's cover browser)"
+msgstr "Portadas (navegador de calibre)"
+
+msgid "Shelf of spines"
+msgstr "Estante de lomos"
+
+msgid "Automatic (the best for each layout)"
+msgstr "Automática (la mejor para cada disposición)"
+
+msgid "Everything left"
+msgstr "Todo a la izquierda"
+
+msgid "Values on the right"
+msgstr "Valores a la derecha"
+
+msgid "Like calibre (names on the right)"
+msgstr "Como calibre (nombres a la derecha)"
+
+msgid "Small"
+msgstr "Chica"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Centred (calibre's)"
+msgstr "Centrado (como calibre)"
+
+msgid "Left"
+msgstr "A la izquierda"
+
+msgid "Right"
+msgstr "A la derecha"
+
+msgid "Thin line"
+msgstr "Línea fina"
+
+msgid "Duotone (soft fill)"
+msgstr "Duotono (relleno con el acento)"
+
+msgid "Colour badges"
+msgstr "Insignias de color"
+
+msgid "Comfortable"
+msgstr "Cómoda"
+
+msgid "List of fields"
+msgstr "Lista de campos"
+
+msgid "Card (title, then detail cards)"
+msgstr "Tarjetas (título y tarjetas de detalles)"
+
+msgid "Catalog card (serif, ruled lines)"
+msgstr "Ficha de catálogo (serif, renglones)"
+
+msgid "Magazine (accent bar, drop cap)"
+msgstr "Revista (barra de acento, letra capital)"
+
+msgid "Mosaic (data tiles, series band)"
+msgstr "Mosaico (baldosas de datos, banda de serie)"
+
+msgid "Page, like the Book page (moves the panel below the list)"
+msgstr "Página, como la ficha del libro (pasa el panel debajo de la lista)"
+
+msgid "Rounded pills, soft"
+msgstr "Píldoras redondeadas, suaves"
+
+msgid "Rounded pills in the accent colour"
+msgstr "Píldoras redondeadas en el color de acento"
+
+msgid "Soft pills"
+msgstr "Pastillas planas, suaves"
+
+msgid "Solid pills in the accent colour"
+msgstr "Pastillas planas en el color de acento"
+
+msgid "Hashtags: #Essay #History"
+msgstr "Numeral: #Ensayo #Historia"
+
+msgid "Separated by dots: Essay · History"
+msgstr "Con puntos: Ensayo · Historia"
+
+msgid "Separated by commas, as in calibre"
+msgstr "Con comas, como en calibre"
+
+msgid "Gold"
+msgstr "Dorado"
+
+msgid "Text colour"
+msgstr "Color del texto"
+
+msgid "calibre's font"
+msgstr "La de calibre"
+
+msgid "Serif (book-like)"
+msgstr "Con serifa (tipo libro)"
+
+msgid "Larger"
+msgstr "Más grande"
+
+msgid "Strong"
+msgstr "Marcada"
+
+msgid "None"
+msgstr "Sin sombra"
+
+msgid "Titles in pills, sorted column in accent"
+msgstr "En pastillas, la columna ordenada con acento"
+
+msgid "Clean: muted titles, no separators"
+msgstr "Limpios: títulos suaves, sin separadores"
+
+msgid "Soft spotlight"
+msgstr "Foco suave"
+
+msgid "Strong spotlight"
+msgstr "Foco marcado"
+
+msgid "No spotlight (as in calibre)"
+msgstr "Sin foco (como en calibre)"
+
+msgid "No light (as in calibre)"
+msgstr "Sin brillo (como en calibre)"
+
+msgid "Colour of my choice"
+msgstr "Color a elección"
+
+msgid "Medium"
+msgstr "Media"
+
+msgid "Room background"
+msgstr "Fondo de la sala"
+
+msgid "Panels, lists and fields"
+msgstr "Paneles, listas y campos"
+
+msgid "Buttons and surfaces"
+msgstr "Botones y superficies"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Secondary text"
+msgstr "Texto secundario"
+
+msgid "Borders"
+msgstr "Bordes"
+
+msgid "Strong borders"
+msgstr "Bordes marcados"
+
+msgid "Accent"
+msgstr "Acento"
+
+msgid "Text on the accent"
+msgstr "Texto sobre el acento"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Same as the system"
+msgstr "Igual que el sistema"
