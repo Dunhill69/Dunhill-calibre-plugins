@@ -1,0 +1,1393 @@
+# Cover Styles - Spanish translation
+# Copyright (C) 2026 Dunhill
+# This file is distributed under the same license as the plugin (GPL v3).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cover Styles 1.0.0\n"
+"POT-Creation-Date: 2026-11-29 19:59-0300\n"
+"PO-Revision-Date: 2026-11-29 19:59-0300\n"
+"Last-Translator: Dunhill\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: __init__.py:17
+msgid "Generates covers in many book-design styles, or from your own templates, and assigns them to the selected books."
+msgstr "Genera portadas en muchos estilos de diseño editorial, o a partir de tus propias plantillas, y las asigna a los libros seleccionados."
+
+#: about.py:25
+msgid "About Cover Styles"
+msgstr "Acerca de Cover Styles"
+
+#: about.py:33
+#, python-format
+msgid "<h2 style=\"margin:0\">Cover Styles</h2><div>Version %s · by <b>Dunhill</b></div>"
+msgstr "<h2 style=\"margin:0\">Cover Styles</h2><div>Versión %s · por <b>Dunhill</b></div>"
+
+#: about.py:39
+msgid "Generates covers in classic styles and assigns them to the selected books: patterned cloth with metallic foil, three-band paperback, minimalist modern, monarchs, golden collector, band over the artwork and publisher style with a side strip, plus your own templates with a background image and an optional hardcover effect.<br><br>Before a cover is replaced, a copy of the original is saved and can be restored from the main window.<br><br>“My templates” can import settings exported from the Generate Cover plugin by kiwidude (Grant Drake), so you can use the templates shared on MobileRead. The import is an independent conversion of the settings file: no Generate Cover code is used.<br><br>Designs inspired by classic collections; the plugin uses no logos or trademarks of any publisher."
+msgstr "Genera portadas en estilos clásicos y las asigna a los libros seleccionados: tela estampada con relieve metálico, tres bandas de bolsillo, moderno minimalista, monarcas, coleccionista dorado, banda sobre la ilustración y editorial con franja lateral, además de tus propias plantillas con imagen de fondo y un efecto opcional de tapa dura.<br><br>Antes de reemplazar una portada se guarda una copia de la original, que se puede restaurar desde la ventana principal.<br><br>«Mis plantillas» puede importar los ajustes exportados del complemento Generate Cover, de kiwidude (Grant Drake), para aprovechar las plantillas que se comparten en MobileRead. La importación es una conversión propia del archivo de ajustes: no usa código de Generate Cover.<br><br>Diseños inspirados en colecciones clásicas; el complemento no usa logotipos ni marcas de ninguna editorial."
+
+#: about.py:53
+#, python-format
+msgid "<a href=\"%s\">MobileRead thread</a> · <a href=\"%s\">GitHub repository</a>"
+msgstr "<a href=\"%s\">Hilo en MobileRead</a> · <a href=\"%s\">Repositorio en GitHub</a>"
+
+#: about.py:62
+msgid "<b>Do you find it useful?</b> You can buy me a coffee by scanning the code or with the buttons below. Thank you!"
+msgstr "<b>¿Te resulta útil?</b> Podés invitarme un café escaneando el código o con los botones de abajo. ¡Gracias!"
+
+#: config.py:53
+msgid "Automatic (1200 × 1800, or the template size)"
+msgstr "Automático (1200 × 1800, o el de la plantilla)"
+
+#: config.py:54
+msgid "1200 × 1800 (2:3, recommended)"
+msgstr "1200 × 1800 (2:3, recomendado)"
+
+#: config.py:55
+msgid "1600 × 2400 (2:3, high resolution)"
+msgstr "1600 × 2400 (2:3, alta resolución)"
+
+#: config.py:58
+msgid "750 × 1100 (like the paperback template)"
+msgstr "750 × 1100 (como la plantilla de bolsillo)"
+
+#: dialog.py:1006
+#, python-format
+msgid "Could not import %s: %s"
+msgstr "No se pudo importar %s: %s"
+
+#: dialog.py:1011
+#, python-format
+msgid "%d template(s) imported."
+msgstr "Se importaron %d plantilla(s)."
+
+#: dialog.py:1020
+msgid "Export template"
+msgstr "Exportar plantilla"
+
+#: dialog.py:1022
+msgid "Template (*.zip)"
+msgstr "Plantilla (*.zip)"
+
+#: dialog.py:1027
+msgid "Template exported. It can be shared and imported on another computer with “Import…”."
+msgstr "Plantilla exportada. Se puede compartir e importar en otra computadora con «Importar…»."
+
+#: dialog.py:1034
+#, python-format
+msgid "The cover of %d books will be replaced with the “%s” style. Continue?"
+msgstr "Se va a reemplazar la portada de %d libros con el estilo «%s». ¿Continuar?"
+
+#: dialog.py:1040
+msgid "Generating covers…"
+msgstr "Generando portadas…"
+
+#: dialog.py:1076
+#, python-format
+msgid "Done: %d covers updated."
+msgstr "Listo: se actualizaron %d portadas."
+
+#: dialog.py:1090
+msgid "Ex libris page"
+msgstr "Hoja ex libris"
+
+#: dialog.py:1097
+msgid "The ribbon and seal are the ones configured in the “Stamp over the cover” style."
+msgstr "La cinta y el sello son los que configuraste en el estilo «Sello sobre la portada»."
+
+#: dialog.py:1110
+msgid "Adding the ex libris page…"
+msgstr "Agregando la hoja ex libris…"
+
+#: dialog.py:1110 dialog.py:1040
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: dialog.py:1127
+msgid "The ex libris page could not be added to some books."
+msgstr "No se pudo agregar la hoja ex libris a algunos libros."
+
+#: dialog.py:1130
+msgid "These books have no EPUB or KEPUB format, so they did not get the ex libris page:"
+msgstr "Estos libros no tienen formato EPUB ni KEPUB, así que no recibieron la hoja ex libris:"
+
+#: dialog.py:1147
+msgid "The cover could not be written inside some books."
+msgstr "No se pudo escribir la portada dentro de algunos libros."
+
+#: dialog.py:1163
+msgid "There is no saved copy of the original cover of this book."
+msgstr "No hay copia guardada de la portada original de este libro."
+
+#: dialog.py:1177
+msgid "The original cover was restored."
+msgstr "Se restauró la portada original."
+
+#: dialog.py:1196
+msgid "Export cover"
+msgstr "Exportar portada"
+
+#: dialog.py:1198
+msgid "PNG image (*.png);;JPEG image (*.jpg *.jpeg)"
+msgstr "Imagen PNG (*.png);;Imagen JPEG (*.jpg *.jpeg)"
+
+#: dialog.py:1205
+msgid "Could not save the image."
+msgstr "No se pudo guardar la imagen."
+
+#: dialog.py:134
+msgid " and "
+msgstr " y "
+
+#: dialog.py:174
+msgid "Choose colour"
+msgstr "Elegir color"
+
+#: dialog.py:199 dialog.py:1177 dialog.py:1127 dialog.py:1130 dialog.py:1147 dialog.py:1163 dialog.py:1205 dialog.py:645 dialog.py:878 dialog.py:1033 dialog.py:1062 dialog.py:1076 ui.py:18 ui.py:30
+msgid "Cover Styles"
+msgstr "Estilos de portada"
+
+#: dialog.py:288
+msgid "Texts for this book"
+msgstr "Textos de este libro"
+
+#: dialog.py:292
+msgid "Only changes the text on the cover, not the book metadata."
+msgstr "Solo cambia el texto de la portada, no los metadatos del libro."
+
+#: dialog.py:294
+msgid "Title:"
+msgstr "Título:"
+
+#: dialog.py:296
+msgid "Author:"
+msgstr "Autor:"
+
+#: dialog.py:298
+msgid "Reset from metadata"
+msgstr "Restablecer desde los metadatos"
+
+#: dialog.py:305
+msgid "Style"
+msgstr "Estilo"
+
+#: dialog.py:318
+msgid "New…"
+msgstr "Nueva…"
+
+#: dialog.py:318
+msgid "Edit…"
+msgstr "Editar…"
+
+#: dialog.py:319
+msgid "Duplicate"
+msgstr "Duplicar"
+
+#: dialog.py:319
+msgid "Delete"
+msgstr "Eliminar"
+
+#: dialog.py:320
+msgid "Import…"
+msgstr "Importar…"
+
+#: dialog.py:320
+msgid "Export…"
+msgstr "Exportar…"
+
+#: dialog.py:345 template_editor.py:288
+msgid "Bottom"
+msgstr "Abajo"
+
+#: dialog.py:345 template_editor.py:284 template_editor.py:288
+msgid "Centre"
+msgstr "Centro"
+
+#: dialog.py:345 template_editor.py:288
+msgid "Top"
+msgstr "Arriba"
+
+#: dialog.py:350 dialog.py:400
+msgid "Empty = no text"
+msgstr "Vacío = sin texto"
+
+#: dialog.py:353
+msgid "Ribbon and seal"
+msgstr "Cinta y sello"
+
+#: dialog.py:353
+msgid "Ribbon only"
+msgstr "Solo cinta"
+
+#: dialog.py:353
+msgid "Seal only"
+msgstr "Solo sello"
+
+#: dialog.py:359
+msgid "For example, the name of your library or group"
+msgstr "Por ejemplo, el nombre de tu biblioteca o grupo"
+
+#: dialog.py:360
+msgid "Short texts work best: one or two words, or initials."
+msgstr "Funcionan mejor los textos cortos: una o dos palabras, o iniciales."
+
+#: dialog.py:364
+msgid "Automatic (calmest corner)"
+msgstr "Automática (la esquina más despejada)"
+
+#: dialog.py:364 dialog.py:371
+msgid "Bottom right"
+msgstr "Abajo a la derecha"
+
+#: dialog.py:365 dialog.py:371
+msgid "Bottom left"
+msgstr "Abajo a la izquierda"
+
+#: dialog.py:365 dialog.py:372
+msgid "Top right"
+msgstr "Arriba a la derecha"
+
+#: dialog.py:365 dialog.py:372
+msgid "Top left"
+msgstr "Arriba a la izquierda"
+
+#: dialog.py:370
+msgid "Automatic (avoids text)"
+msgstr "Automática (evita los textos)"
+
+#: dialog.py:370
+msgid "Bottom centre"
+msgstr "Abajo al centro"
+
+#: dialog.py:372
+msgid "Top centre"
+msgstr "Arriba al centro"
+
+#: dialog.py:381
+msgid "Choose…"
+msgstr "Elegir…"
+
+#: dialog.py:383 template_editor.py:187
+msgid "Remove"
+msgstr "Quitar"
+
+#: dialog.py:392
+#, python-format
+msgid "Width of the logo, or diameter of the seal, as a % of the cover width."
+msgstr "Ancho del logo, o diámetro del sello, en % del ancho de la portada."
+
+#: dialog.py:396
+msgid "For example, an award, or {series}"
+msgstr "Por ejemplo, un premio, o {series}"
+
+#: dialog.py:397
+msgid "Accepts calibre templates, for example {series} or {#award}."
+msgstr "Acepta plantillas de calibre, por ejemplo {series} o {#premio}."
+
+#: dialog.py:406
+msgid "Title in capitals"
+msgstr "Título en mayúsculas"
+
+#: dialog.py:406
+msgid "Show the series"
+msgstr "Mostrar la serie"
+
+#: dialog.py:407
+msgid "Use the current cover as artwork"
+msgstr "Usar la portada actual como ilustración"
+
+#: dialog.py:408
+msgid "Author above the title"
+msgstr "Autor arriba del título"
+
+#: dialog.py:409
+msgid "Automatic colour (white or black depending on the background)"
+msgstr "Color automático (blanco o negro según el fondo)"
+
+#: dialog.py:410
+msgid "Title in italics"
+msgstr "Título en cursiva"
+
+#: dialog.py:426 template_editor.py:178
+msgid "General"
+msgstr "General"
+
+#: dialog.py:434
+msgid "Size:"
+msgstr "Tamaño:"
+
+#: dialog.py:436
+msgid "Back up the original cover before replacing it"
+msgstr "Guardar copia de la portada original antes de reemplazarla"
+
+#: dialog.py:439
+msgid "When applying to several books, vary the palette per book"
+msgstr "Al aplicar a varios libros, variar la paleta según cada libro"
+
+#: dialog.py:443
+msgid "Don't touch the book files"
+msgstr "No tocar los archivos del libro"
+
+#: dialog.py:444
+msgid "Add an ex libris page (ribbon and seal only)"
+msgstr "Agregar una hoja ex libris (solo cinta y sello)"
+
+#: dialog.py:445
+msgid "Replace the cover inside the book (EPUB, KEPUB, AZW3)"
+msgstr "Reemplazar la portada dentro del libro (EPUB, KEPUB, AZW3)"
+
+#: dialog.py:449
+msgid "Ex libris page: a new page with the ribbon and seal configured in “Stamp over the cover” is added to the EPUB/KEPUB; the cover of the book is not changed and applying again does not duplicate it. Replace the cover: calibre embeds the metadata, so the new cover becomes the first page. Neither option creates an ORIGINAL_EPUB copy."
+msgstr "Hoja ex libris: se agrega al EPUB/KEPUB una hoja nueva con la cinta y el sello configurados en «Sello sobre la portada»; la portada del libro no cambia y al volver a aplicar no se duplica. Reemplazar la portada: calibre incrusta los metadatos y la portada nueva pasa a ser la primera hoja. Ninguna de las dos opciones crea una copia ORIGINAL_EPUB."
+
+#: dialog.py:454
+msgid "Inside the book:"
+msgstr "Dentro del libro:"
+
+#: dialog.py:457
+msgid "After the cover"
+msgstr "Después de la portada"
+
+#: dialog.py:457
+msgid "As the first page"
+msgstr "Como primera hoja"
+
+#: dialog.py:460
+msgid "Ex libris page:"
+msgstr "Hoja ex libris:"
+
+#: dialog.py:462
+msgid "Preview the ex libris page…"
+msgstr "Ver la hoja ex libris…"
+
+#: dialog.py:469
+msgid "Finish"
+msgstr "Acabado"
+
+#: dialog.py:472
+msgid "Hardcover effect (spine with hinge)"
+msgstr "Efecto tapa dura (lomo con bisagra)"
+
+#: dialog.py:476
+msgid "Soft"
+msgstr "Suave"
+
+#: dialog.py:476
+msgid "Normal"
+msgstr "Normal"
+
+#: dialog.py:476
+msgid "Strong"
+msgstr "Marcado"
+
+#: dialog.py:479
+msgid "Strength:"
+msgstr "Intensidad:"
+
+#: dialog.py:48
+msgid "Template:"
+msgstr "Plantilla:"
+
+#: dialog.py:481
+msgid "Spine on the right (Arabic, Hebrew, Persian)"
+msgstr "Lomo a la derecha (árabe, hebreo, persa)"
+
+#: dialog.py:484
+msgid "Present as a 3D book (hardcover with spine and pages)"
+msgstr "Presentar como libro 3D (tapa dura con lomo y páginas)"
+
+#: dialog.py:486
+msgid "The cover becomes the picture of a book seen at an angle. Uses the engine of the 3D Cover plugin."
+msgstr "La portada se convierte en la imagen de un libro visto en ángulo. Usa el motor del complemento 3D Cover."
+
+#: dialog.py:49
+msgid "Marks:"
+msgstr "Marcas:"
+
+#: dialog.py:493
+msgid "Angle:"
+msgstr "Ángulo:"
+
+#: dialog.py:499
+#, python-format
+msgid "Thickness of the book, as a % of the cover width."
+msgstr "Grosor del libro, en % del ancho de la portada."
+
+#: dialog.py:50
+msgid "Subtitle:"
+msgstr "Subtítulo:"
+
+#: dialog.py:500
+msgid "Thickness:"
+msgstr "Grosor:"
+
+#: dialog.py:503
+msgid "Classic (raised bands, gold lettering)"
+msgstr "Clásico (nervios y letras doradas)"
+
+#: dialog.py:503
+msgid "With title"
+msgstr "Con el título"
+
+#: dialog.py:504
+msgid "Continues the artwork"
+msgstr "Continúa la ilustración"
+
+#: dialog.py:504
+msgid "Plain"
+msgstr "Liso"
+
+#: dialog.py:507
+msgid "Spine:"
+msgstr "Lomo:"
+
+#: dialog.py:509
+msgid "Rounded corners (like reading apps)"
+msgstr "Esquinas redondeadas (como en las apps de lectura)"
+
+#: dialog.py:516
+#, python-format
+msgid "Radius of the corners, as a % of the cover width."
+msgstr "Radio de las esquinas, en % del ancho de la portada."
+
+#: dialog.py:517
+msgid "Radius:"
+msgstr "Radio:"
+
+#: dialog.py:52
+msgid "Ribbon text:"
+msgstr "Texto de la cinta:"
+
+#: dialog.py:520
+msgid "Cover grid colour"
+msgstr "Color de la cuadrícula de portadas"
+
+#: dialog.py:520
+msgid "Transparent (PNG)"
+msgstr "Transparente (PNG)"
+
+#: dialog.py:521
+msgid "Chosen colour"
+msgstr "Color elegido"
+
+#: dialog.py:526
+msgid "Background (3D / corners):"
+msgstr "Fondo (3D / esquinas):"
+
+#: dialog.py:529 template_editor.py:303
+msgid "Shadow"
+msgstr "Sombra"
+
+#: dialog.py:53
+msgid "Ribbon corner:"
+msgstr "Esquina de la cinta:"
+
+#: dialog.py:54
+msgid "Seal text:"
+msgstr "Texto del sello:"
+
+#: dialog.py:548
+msgid "About"
+msgstr "Acerca de"
+
+#: dialog.py:55
+msgid "Seal / logo position:"
+msgstr "Posición del sello / logo:"
+
+#: dialog.py:551
+msgid "Restore original cover"
+msgstr "Restaurar portada original"
+
+#: dialog.py:554
+msgid "Export image…"
+msgstr "Exportar imagen…"
+
+#: dialog.py:558
+msgid "Apply to this book"
+msgstr "Aplicar a este libro"
+
+#: dialog.py:56
+msgid "Own logo (PNG):"
+msgstr "Logo propio (PNG):"
+
+#: dialog.py:561
+#, python-format
+msgid "Apply to the %d selected"
+msgstr "Aplicar a los %d seleccionados"
+
+#: dialog.py:565 dialog.py:1100
+msgid "Close"
+msgstr "Cerrar"
+
+#: dialog.py:57
+msgid "Seal / logo size:"
+msgstr "Tamaño del sello / logo:"
+
+#: dialog.py:58
+msgid "Palette:"
+msgstr "Paleta:"
+
+#: dialog.py:59
+msgid "Cloth colour:"
+msgstr "Color de la tela:"
+
+#: dialog.py:59 dialog.py:68
+msgid "Band colour:"
+msgstr "Color de las bandas:"
+
+#: dialog.py:593
+msgid "— Choose a palette —"
+msgstr "— Elegir una paleta —"
+
+#: dialog.py:60 dialog.py:60 dialog.py:62 template_editor.py:205
+msgid "Background colour:"
+msgstr "Color de fondo:"
+
+#: dialog.py:60
+msgid "Cover colour:"
+msgstr "Color de la tapa:"
+
+#: dialog.py:61 dialog.py:61 dialog.py:62
+msgid "Background if there is no cover:"
+msgstr "Fondo si no hay portada:"
+
+#: dialog.py:63
+msgid "Foil:"
+msgstr "Metal del estampado:"
+
+#: dialog.py:633
+msgid "(none: a seal with the text is drawn)"
+msgstr "(ninguno: se dibuja un sello con el texto)"
+
+#: dialog.py:637
+msgid "Choose logo"
+msgstr "Elegir logo"
+
+#: dialog.py:638
+msgid "Images (*.png *.jpg *.jpeg *.webp *.svg)"
+msgstr "Imágenes (*.png *.jpg *.jpeg *.webp *.svg)"
+
+#: dialog.py:64 dialog.py:64
+msgid "Solid colour:"
+msgstr "Color liso:"
+
+#: dialog.py:64 dialog.py:65 dialog.py:65 dialog.py:66
+msgid "Text colour:"
+msgstr "Color del texto:"
+
+#: dialog.py:645 template_editor.py:456
+msgid "Could not read that image."
+msgstr "No se pudo leer esa imagen."
+
+#: dialog.py:65
+msgid "Ribbon text colour:"
+msgstr "Color del texto de la cinta:"
+
+#: dialog.py:67
+msgid "Spine text colour:"
+msgstr "Color del texto del lomo:"
+
+#: dialog.py:67
+msgid "Seal colour:"
+msgstr "Color del sello:"
+
+#: dialog.py:68
+msgid "Accent colour:"
+msgstr "Color de acento:"
+
+#: dialog.py:68
+msgid "Strip colour:"
+msgstr "Color de las franjas:"
+
+#: dialog.py:69
+msgid "Ribbon colour:"
+msgstr "Color de la cinta:"
+
+#: dialog.py:70
+msgid "Band opacity:"
+msgstr "Opacidad de la banda:"
+
+#: dialog.py:71
+msgid "Band position:"
+msgstr "Posición de la banda:"
+
+#: dialog.py:72
+msgid "Top band text:"
+msgstr "Texto de la banda superior:"
+
+#: dialog.py:75
+msgid "Pattern:"
+msgstr "Estampado:"
+
+#: dialog.py:758
+#, python-format
+msgid "Book %d of %d: %s"
+msgstr "Libro %d de %d: %s"
+
+#: dialog.py:76
+msgid "Pattern size:"
+msgstr "Tamaño del estampado:"
+
+#: dialog.py:77
+msgid "Title label:"
+msgstr "Etiqueta del título:"
+
+#: dialog.py:78 dialog.py:78 dialog.py:79 dialog.py:80
+msgid "Collection text:"
+msgstr "Texto de colección:"
+
+#: dialog.py:79
+msgid "Vertical spine text:"
+msgstr "Texto vertical del lomo:"
+
+#: dialog.py:81
+msgid "Serif font:"
+msgstr "Tipografía con serifa:"
+
+#: dialog.py:82
+msgid "Sans-serif font:"
+msgstr "Tipografía sin serifa:"
+
+#: dialog.py:878 dialog.py:1062
+#, python-format
+msgid "Could not generate the cover: %s"
+msgstr "No se pudo generar la portada: %s"
+
+#: dialog.py:984 dialog.py:1014 dialog.py:1027 dialog.py:1006 renderer.py:38
+msgid "My templates"
+msgstr "Mis plantillas"
+
+#: dialog.py:984
+#, python-format
+msgid "Delete the template “%s”?"
+msgstr "¿Eliminar la plantilla «%s»?"
+
+#: dialog.py:990
+msgid "Import templates"
+msgstr "Importar plantillas"
+
+#: dialog.py:991
+msgid "Templates or Generate Cover settings (*.zip *.json)"
+msgstr "Plantillas o ajustes de Generate Cover (*.zip *.json)"
+
+#: gc_import.py:112
+msgid "Imported from a Generate Cover setting"
+msgstr "Importada de un ajuste de Generate Cover"
+
+#: gc_import.py:189
+msgid "No Generate Cover settings were found in the file."
+msgstr "No se encontraron ajustes de Generate Cover en el archivo."
+
+#: gc_import.py:197
+#, python-format
+msgid "“%s”: image %s not found (the template keeps only the background colour)."
+msgstr "«%s»: no se encontró la imagen %s (la plantilla queda solo con el color de fondo)."
+
+#: gc_import.py:204
+#, python-format
+msgid "“%s”: could not read image %s."
+msgstr "«%s»: no se pudo leer la imagen %s."
+
+#: gc_import.py:28
+msgid "Book {series_index} of {series}"
+msgstr "Libro {series_index} de {series}"
+
+#: renderer.py:100
+msgid "Green (crime)"
+msgstr "Verde (novela negra)"
+
+#: renderer.py:101
+msgid "Cherry (travel and adventure)"
+msgstr "Cereza (viajes y aventura)"
+
+#: renderer.py:102
+msgid "Dark blue (biography)"
+msgstr "Azul oscuro (biografías)"
+
+#: renderer.py:103
+msgid "Red (drama)"
+msgstr "Rojo (teatro)"
+
+#: renderer.py:104
+msgid "Purple (essays)"
+msgstr "Morado (ensayo)"
+
+#: renderer.py:105
+msgid "Grey (world affairs)"
+msgstr "Gris (actualidad)"
+
+#: renderer.py:106
+msgid "Yellow (miscellaneous)"
+msgstr "Amarillo (varios)"
+
+#: renderer.py:107
+msgid "Sky blue (classics)"
+msgstr "Celeste (clásicos)"
+
+#: renderer.py:108 renderer.py:120 renderer.py:152
+msgid "Black"
+msgstr "Negro"
+
+#: renderer.py:111
+msgid "Sand"
+msgstr "Arena"
+
+#: renderer.py:112
+msgid "Mint green"
+msgstr "Verde menta"
+
+#: renderer.py:113 renderer.py:146
+msgid "Pale pink"
+msgstr "Rosa pálido"
+
+#: renderer.py:114
+msgid "Sky blue"
+msgstr "Celeste"
+
+#: renderer.py:115 renderer.py:147
+msgid "Yellow"
+msgstr "Amarillo"
+
+#: renderer.py:116
+msgid "Lilac"
+msgstr "Lila"
+
+#: renderer.py:117
+msgid "Light grey"
+msgstr "Gris claro"
+
+#: renderer.py:118 renderer.py:134
+msgid "Night blue"
+msgstr "Azul noche"
+
+#: renderer.py:119
+msgid "Dark green"
+msgstr "Verde oscuro"
+
+#: renderer.py:123
+msgid "Cream and red"
+msgstr "Crema y rojo"
+
+#: renderer.py:124
+msgid "Cream and royal blue"
+msgstr "Crema y azul real"
+
+#: renderer.py:125
+msgid "Cream and green"
+msgstr "Crema y verde"
+
+#: renderer.py:126
+msgid "Cream and purple"
+msgstr "Crema y púrpura"
+
+#: renderer.py:127 renderer.py:142 template_editor.py:318
+msgid "Black and white"
+msgstr "Blanco y negro"
+
+#: renderer.py:128
+msgid "Parchment and old gold"
+msgstr "Pergamino y oro viejo"
+
+#: renderer.py:131
+msgid "Translucent black"
+msgstr "Negra translúcida"
+
+#: renderer.py:132
+msgid "Soft black"
+msgstr "Negra suave"
+
+#: renderer.py:133
+msgid "Translucent white"
+msgstr "Blanca translúcida"
+
+#: renderer.py:135
+msgid "Burgundy"
+msgstr "Bordó"
+
+#: renderer.py:136
+msgid "Forest green"
+msgstr "Verde bosque"
+
+#: renderer.py:139
+msgid "Black strip, white text"
+msgstr "Negro y blanco"
+
+#: renderer.py:140
+msgid "Red and white"
+msgstr "Rojo y blanco"
+
+#: renderer.py:141
+msgid "Blue and cream"
+msgstr "Azul y crema"
+
+#: renderer.py:143
+msgid "Green and gold"
+msgstr "Verde y dorado"
+
+#: renderer.py:148
+msgid "Cream"
+msgstr "Crema"
+
+#: renderer.py:149
+msgid "Sea green"
+msgstr "Verde agua"
+
+#: renderer.py:150
+msgid "Pale blue"
+msgstr "Celeste pálido"
+
+#: renderer.py:151
+msgid "Pearl grey"
+msgstr "Gris perla"
+
+#: renderer.py:155
+msgid "Blue ribbon"
+msgstr "Cinta azul"
+
+#: renderer.py:156
+msgid "Red ribbon"
+msgstr "Cinta roja"
+
+#: renderer.py:157
+msgid "Green ribbon"
+msgstr "Cinta verde"
+
+#: renderer.py:158
+msgid "Black ribbon"
+msgstr "Cinta negra"
+
+#: renderer.py:159
+msgid "Gold ribbon"
+msgstr "Cinta dorada"
+
+#: renderer.py:163
+msgid "Navy and gold"
+msgstr "Azul marino y oro"
+
+#: renderer.py:1631
+msgid "No templates."
+msgstr "Sin plantillas."
+
+#: renderer.py:1631
+msgid "Use “New…” to create one."
+msgstr "Usá «Nueva…» para crear una."
+
+#: renderer.py:164
+msgid "Forest green and gold"
+msgstr "Verde bosque y oro"
+
+#: renderer.py:166
+msgid "Midnight blue and silver"
+msgstr "Azul medianoche y plata"
+
+#: renderer.py:167
+msgid "Plum and gold"
+msgstr "Ciruela y oro"
+
+#: renderer.py:168
+msgid "Leather brown and copper"
+msgstr "Marrón cuero y cobre"
+
+#: renderer.py:169
+msgid "Emerald and gold"
+msgstr "Esmeralda y oro"
+
+#: renderer.py:196 templates.py:40 templates.py:186
+msgid "CLASSICS"
+msgstr "CLÁSICOS"
+
+#: renderer.py:201
+msgid "MODERN"
+msgstr "MODERNOS"
+
+#: renderer.py:208 renderer.py:209
+msgid "Fiction"
+msgstr "Narrativa"
+
+#: renderer.py:208
+msgid "LIBRARY"
+msgstr "BIBLIOTECA"
+
+#: renderer.py:212
+msgid "My library"
+msgstr "Mi biblioteca"
+
+#: renderer.py:212
+msgid "EX LIBRIS"
+msgstr "EX LIBRIS"
+
+#: renderer.py:29
+msgid "Classic cloth"
+msgstr "Tela clásica"
+
+#: renderer.py:30
+msgid "Three bands (classic paperback)"
+msgstr "Tres bandas (bolsillo clásico)"
+
+#: renderer.py:31
+msgid "Minimalist modern"
+msgstr "Moderno minimalista"
+
+#: renderer.py:32
+msgid "Monarchs"
+msgstr "Monarcas"
+
+#: renderer.py:33
+msgid "Golden collector"
+msgstr "Coleccionista dorado"
+
+#: renderer.py:34
+msgid "Band over the artwork"
+msgstr "Banda sobre la ilustración"
+
+#: renderer.py:35
+msgid "Publisher style with side strip"
+msgstr "Editorial con franja lateral"
+
+#: renderer.py:36
+msgid "Stamp over the cover"
+msgstr "Sello sobre la portada"
+
+#: renderer.py:37
+msgid "Framed artwork"
+msgstr "Ilustración enmarcada"
+
+#: renderer.py:394
+#, python-format
+msgid "%s no. %s"
+msgstr "%s n.º %s"
+
+#: renderer.py:43
+msgid "Cloth cover with a repeating metallic-foil pattern and the title on a label."
+msgstr "Tapa de tela con un estampado repetido en relieve metálico y el título en una etiqueta."
+
+#: renderer.py:44
+msgid "Coloured bands at the top and bottom with the title on the white band, like 1940s paperbacks."
+msgstr "Bandas de color arriba y abajo con el título en la franja blanca, como los bolsillos de los años 40."
+
+#: renderer.py:46
+msgid "Solid colour, left-aligned sans-serif type and plenty of white space."
+msgstr "Color liso, tipografía de palo seco alineada a la izquierda y mucho aire."
+
+#: renderer.py:47
+msgid "Cream background, a round medallion with the current cover in sepia and a large serif title."
+msgstr "Fondo crema, medallón redondo con la portada actual en sepia y título grande con serifa."
+
+#: renderer.py:49
+msgid "Dark cover with a double gold frame, ornaments and the current cover engraved in gold."
+msgstr "Tapa oscura con doble marco dorado, ornamentos y la portada actual grabada en oro."
+
+#: renderer.py:51
+msgid "The current cover full-bleed, with the title and author on a translucent dark band."
+msgstr "La portada actual a sangre, con el título y el autor en una banda oscura translúcida."
+
+#: renderer.py:52
+msgid "The current cover full-bleed, with a vertical spine strip, a top band and the author and title at the top left."
+msgstr "La portada actual a sangre, con una franja vertical de lomo, una banda superior y el autor y el título arriba a la izquierda."
+
+#: renderer.py:54
+msgid "Pale background, author and a thin rule at the top, a large italic title with an optional subtitle, the current cover framed in the lower half and the collection at the foot."
+msgstr "Fondo pálido, autor y un filete fino arriba, título grande en cursiva con un subtítulo opcional, la portada actual enmarcada en la mitad de abajo y la colección al pie."
+
+#: renderer.py:56
+msgid "The original cover untouched, with your group's marks on top: a diagonal corner ribbon with text and a seal or your own logo (PNG). Click on the preview to move the seal on this book; right-click returns it to its position."
+msgstr "La portada original intacta, con las marcas de tu grupo encima: una cinta diagonal en una esquina con texto y un sello o tu propio logo (PNG). Hacé clic en la vista previa para mover el sello en este libro; con clic derecho vuelve a su posición."
+
+#: renderer.py:59
+msgid "Your own designs: a background image (PNG/JPG) with zones for the title, author, series, a free text and the current cover. Create or edit templates with the buttons."
+msgstr "Tus propios diseños: una imagen de fondo (PNG/JPG) con zonas para el título, el autor, la serie, un texto libre y la portada actual. Creá o editá plantillas con los botones."
+
+#: renderer.py:70
+msgid "Gold"
+msgstr "Dorado"
+
+#: renderer.py:70
+msgid "Silver"
+msgstr "Plateado"
+
+#: renderer.py:70
+msgid "Copper"
+msgstr "Cobre"
+
+#: renderer.py:71
+msgid "Bronze"
+msgstr "Bronce"
+
+#: renderer.py:71
+msgid "Solid colour (chosen below)"
+msgstr "Color liso (elegido abajo)"
+
+#: renderer.py:74
+msgid "Diamonds"
+msgstr "Rombos"
+
+#: renderer.py:74
+msgid "Dots"
+msgstr "Lunares"
+
+#: renderer.py:74
+msgid "Leaves"
+msgstr "Hojas"
+
+#: renderer.py:75
+msgid "Stars"
+msgstr "Estrellas"
+
+#: renderer.py:75
+msgid "Scales"
+msgstr "Escamas"
+
+#: renderer.py:75
+msgid "Art deco fans"
+msgstr "Abanicos art déco"
+
+#: renderer.py:76
+msgid "Flowers"
+msgstr "Flores"
+
+#: renderer.py:76
+msgid "Waves"
+msgstr "Olas"
+
+#: renderer.py:76
+msgid "Crosses"
+msgstr "Cruces"
+
+#: renderer.py:77
+msgid "Lattice"
+msgstr "Enrejado"
+
+#: renderer.py:77
+msgid "No pattern"
+msgstr "Sin estampado"
+
+#: renderer.py:79 template_editor.py:314
+msgid "Rectangle"
+msgstr "Rectángulo"
+
+#: renderer.py:79
+msgid "Oval"
+msgstr "Óvalo"
+
+#: renderer.py:79
+msgid "Full band"
+msgstr "Banda completa"
+
+#: renderer.py:80
+msgid "Small"
+msgstr "Chico"
+
+#: renderer.py:80
+msgid "Medium"
+msgstr "Mediano"
+
+#: renderer.py:80
+msgid "Large"
+msgstr "Grande"
+
+#: renderer.py:85
+msgid "Sage green and gold"
+msgstr "Verde salvia y oro"
+
+#: renderer.py:86
+msgid "Terracotta and gold"
+msgstr "Terracota y oro"
+
+#: renderer.py:87
+msgid "Petrol blue and gold"
+msgstr "Azul petróleo y oro"
+
+#: renderer.py:88 renderer.py:162
+msgid "Burgundy and gold"
+msgstr "Bordó y oro"
+
+#: renderer.py:89
+msgid "Mustard and black"
+msgstr "Mostaza y negro"
+
+#: renderer.py:90
+msgid "Dusty pink and gold"
+msgstr "Rosa viejo y oro"
+
+#: renderer.py:91
+msgid "Lavender and silver"
+msgstr "Lavanda y plata"
+
+#: renderer.py:92
+msgid "Slate grey and copper"
+msgstr "Gris pizarra y cobre"
+
+#: renderer.py:93
+msgid "Bottle green and gold"
+msgstr "Verde botella y oro"
+
+#: renderer.py:94
+msgid "Sky blue and silver"
+msgstr "Celeste y plata"
+
+#: renderer.py:95 renderer.py:165
+msgid "Black and gold"
+msgstr "Negro y oro"
+
+#: renderer.py:96
+msgid "Coral and cream"
+msgstr "Coral y crema"
+
+#: renderer.py:99
+msgid "Orange (fiction)"
+msgstr "Naranja (ficción)"
+
+#: template_editor.py:134 template_editor.py:456
+msgid "Template editor"
+msgstr "Editor de plantillas"
+
+#: template_editor.py:169
+msgid "Choose a zone on the right and drag over the preview to draw it. Dragging from inside the zone moves it."
+msgstr "Elegí una zona a la derecha y arrastrá sobre la vista previa para dibujarla. Arrastrando desde adentro de la zona, la movés."
+
+#: template_editor.py:181
+msgid "Name:"
+msgstr "Nombre:"
+
+#: template_editor.py:185
+msgid "Choose image…"
+msgstr "Elegir imagen…"
+
+#: template_editor.py:189
+msgid "Background:"
+msgstr "Fondo:"
+
+#: template_editor.py:196
+msgid "Crop to fill"
+msgstr "Recortar para llenar"
+
+#: template_editor.py:196
+msgid "Stretch"
+msgstr "Estirar"
+
+#: template_editor.py:196
+msgid "Fit whole"
+msgstr "Encajar entera"
+
+#: template_editor.py:200
+msgid "Fit:"
+msgstr "Ajuste:"
+
+#: template_editor.py:207
+msgid "Use the image as the background of the whole cover"
+msgstr "Usar la imagen como fondo de toda la portada"
+
+#: template_editor.py:209
+msgid "If unchecked, the image only appears in the “Image” zone when its source is “Template image”."
+msgstr "Si lo desmarcás, la imagen solo aparece en la zona «Imagen» eligiendo como origen «Imagen de la plantilla»."
+
+#: template_editor.py:223
+msgid "Frame:"
+msgstr "Marco:"
+
+#: template_editor.py:226
+msgid "<small>Ideal: a portrait 2:3 image (e.g. 1200×1800). If the design is an SVG/EPS, export it to PNG (for example with Inkscape).</small>"
+msgstr "<small>Ideal: imagen vertical 2:3 (p. ej. 1200×1800). Si el diseño es un SVG/EPS, exportalo a PNG (por ejemplo con Inkscape).</small>"
+
+#: template_editor.py:232
+msgid "Zone"
+msgstr "Zona"
+
+#: template_editor.py:239
+msgid "Show this zone"
+msgstr "Mostrar esta zona"
+
+#: template_editor.py:243
+#, python-format
+msgid "X %"
+msgstr "X %"
+
+#: template_editor.py:243
+#, python-format
+msgid "Y %"
+msgstr "Y %"
+
+#: template_editor.py:243
+#, python-format
+msgid "Width %"
+msgstr "Ancho %"
+
+#: template_editor.py:243
+#, python-format
+msgid "Height %"
+msgstr "Alto %"
+
+#: template_editor.py:255
+msgid "Text"
+msgstr "Texto"
+
+#: template_editor.py:258
+msgid "You can use {title}, {authors}, {series} and {series_index}, or any calibre template, for example {tags}, {publisher} or {#my_column}."
+msgstr "Podés usar {titulo}, {autor}, {serie} y {numero}, o cualquier plantilla de calibre, por ejemplo {tags}, {publisher} o {#mi_columna}."
+
+#: template_editor.py:261 template_editor.py:374
+msgid "Text:"
+msgstr "Texto:"
+
+#: template_editor.py:264
+msgid "Automatic font"
+msgstr "Tipografía automática"
+
+#: template_editor.py:274
+#, python-format
+msgid "Maximum size, as a % of the cover width. If the text does not fit, it shrinks automatically."
+msgstr "Tamaño máximo, en % del ancho de la portada. Si no entra, se achica solo."
+
+#: template_editor.py:277
+msgid "Max. size:"
+msgstr "Tamaño máx.:"
+
+#: template_editor.py:281
+msgid "Colour:"
+msgstr "Color:"
+
+#: template_editor.py:284
+msgid "Left"
+msgstr "Izquierda"
+
+#: template_editor.py:284
+msgid "Right"
+msgstr "Derecha"
+
+#: template_editor.py:291
+msgid "Horizontal:"
+msgstr "Horizontal:"
+
+#: template_editor.py:293
+msgid "Vertical:"
+msgstr "Vertical:"
+
+#: template_editor.py:299
+msgid "Spacing:"
+msgstr "Espaciado:"
+
+#: template_editor.py:302
+msgid "Bold"
+msgstr "Negrita"
+
+#: template_editor.py:302
+msgid "Italic"
+msgstr "Cursiva"
+
+#: template_editor.py:303
+msgid "Capitals"
+msgstr "Mayúsculas"
+
+#: template_editor.py:311
+msgid "Image"
+msgstr "Imagen"
+
+#: template_editor.py:314
+msgid "Oval / circle"
+msgstr "Óvalo / círculo"
+
+#: template_editor.py:318
+msgid "Original colour"
+msgstr "Color original"
+
+#: template_editor.py:318
+msgid "Sepia"
+msgstr "Sepia"
+
+#: template_editor.py:322
+msgid "Book's current cover"
+msgstr "Portada actual del libro"
+
+#: template_editor.py:322
+msgid "Template image"
+msgstr "Imagen de la plantilla"
+
+#: template_editor.py:325
+msgid "Source:"
+msgstr "Origen:"
+
+#: template_editor.py:327
+msgid "Shape:"
+msgstr "Forma:"
+
+#: template_editor.py:329
+msgid "Tone:"
+msgstr "Tono:"
+
+#: template_editor.py:331
+msgid "Under the background (for PNG frames with a transparent centre)"
+msgstr "Debajo del fondo (para marcos PNG con el centro transparente)"
+
+#: template_editor.py:334
+msgid "Border:"
+msgstr "Borde:"
+
+#: template_editor.py:374
+msgid "Format:"
+msgstr "Formato:"
+
+#: template_editor.py:375
+msgid "Empty = “Series no. 1”"
+msgstr "Vacío = «Serie n.º 1»"
+
+#: template_editor.py:448
+msgid "Choose background image"
+msgstr "Elegir imagen de fondo"
+
+#: template_editor.py:449
+msgid "Images (*.png *.jpg *.jpeg *.webp *.bmp)"
+msgstr "Imágenes (*.png *.jpg *.jpeg *.webp *.bmp)"
+
+#: template_editor.py:465 templates.py:46
+msgid "New template"
+msgstr "Plantilla nueva"
+
+#: template_editor.py:472 template_editor.py:183
+msgid "No image"
+msgstr "Sin imagen"
+
+#: template_editor.py:497 templates.py:74
+msgid "Template"
+msgstr "Plantilla"
+
+#: templates.py:164
+msgid "The ZIP does not contain template.json"
+msgstr "El ZIP no contiene template.json"
+
+#: templates.py:185
+msgid "Green and gold frame (sample)"
+msgstr "Marco verde y oro (ejemplo)"
+
+#: templates.py:24
+msgid "Title"
+msgstr "Título"
+
+#: templates.py:24
+msgid "Author"
+msgstr "Autor"
+
+#: templates.py:24
+msgid "Series"
+msgstr "Serie"
+
+#: templates.py:24
+msgid "Free text"
+msgstr "Texto libre"
+
+#: templates.py:25
+msgid "Image (current cover or template image)"
+msgstr "Imagen (portada actual o de la plantilla)"
+
+#: ui.py:19
+msgid "Generate a new cover for the selected books in one of many styles"
+msgstr "Generar una portada nueva para los libros seleccionados en uno de muchos estilos"
+
+#: ui.py:30
+msgid "Select one or more books first."
+msgstr "Primero seleccioná uno o más libros."
+

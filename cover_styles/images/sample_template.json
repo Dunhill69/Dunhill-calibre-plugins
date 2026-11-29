@@ -1,0 +1,78 @@
+{
+  "name": "Marco verde y oro (ejemplo)",
+  "image": "background.png",
+  "fit": "crop",
+  "bg": "#16402e",
+  "zones": {
+    "series": {
+      "enabled": true,
+      "rect": [
+        0.2,
+        0.29,
+        0.6,
+        0.05
+      ],
+      "size": 3.0,
+      "italic": true,
+      "color": "#8a6623",
+      "align": "center",
+      "valign": "center"
+    },
+    "title": {
+      "enabled": true,
+      "rect": [
+        0.2,
+        0.34,
+        0.6,
+        0.18
+      ],
+      "size": 9.5,
+      "color": "#16402e",
+      "align": "center",
+      "valign": "center",
+      "uppercase": false
+    },
+    "author": {
+      "enabled": true,
+      "rect": [
+        0.2,
+        0.53,
+        0.6,
+        0.07
+      ],
+      "size": 3.8,
+      "color": "#16402e",
+      "uppercase": true,
+      "spacing": 16,
+      "align": "center",
+      "valign": "center"
+    },
+    "text": {
+      "enabled": true,
+      "rect": [
+        0.2,
+        0.775,
+        0.6,
+        0.05
+      ],
+      "size": 3.0,
+      "color": "#d4af5f",
+      "uppercase": true,
+      "spacing": 24,
+      "value": "CLÁSICOS",
+      "align": "center",
+      "valign": "center"
+    },
+    "cover": {
+      "enabled": false,
+      "rect": [
+        0.3,
+        0.62,
+        0.4,
+        0.18
+      ],
+      "shape": "oval",
+      "tone": "sepia"
+    }
+  }
+}
