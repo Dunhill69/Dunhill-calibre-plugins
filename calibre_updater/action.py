@@ -182,7 +182,9 @@ def system_description():
                     continue
                 if name:
                     break
-            return '%s (%s)' % (name or 'Linux ' + platform.release(), machine)
+            glibc = linux_glibc_version()
+            extra = ', glibc %d.%d' % glibc if glibc else ''
+            return '%s (%s%s)' % (name or 'Linux ' + platform.release(), machine, extra)
     except Exception:
         pass
     return platform.platform()
@@ -328,6 +330,94 @@ def cleanup_optin():
         print('Calibre Updater: could not clean up the update permission: %r' % e)
 
 
+# --- Requisitos del sistema en Linux ---
+# Desde la 9.20 (y su Beta 9.19.100) calibre para Linux necesita glibc 2.38 y GLIBCXX_3.4.32.
+# En un sistema más viejo la instalación termina bien, pero después calibre no arranca, y el
+# complemento ya no puede ayudar a volver atrás: por eso se comprueba ANTES de instalar.
+LINUX_REQUIREMENTS = [
+    # (desde la versión, glibc mínima, símbolo de libstdc++ necesario)
+    ((9, 19, 100), (2, 38), 'GLIBCXX_3.4.32'),
+]
+_LIBSTDCXX_DIRS = ('/usr/lib/x86_64-linux-gnu', '/lib/x86_64-linux-gnu', '/usr/lib/aarch64-linux-gnu',
+                   '/lib/aarch64-linux-gnu', '/usr/lib64', '/lib64', '/usr/lib', '/lib')
+
+
+def linux_glibc_version():
+    """Versión de glibc del sistema como tupla (2, 39), o None si no se puede saber."""
+    try:
+        txt = os.confstr('CS_GNU_LIBC_VERSION') or ''          # "glibc 2.39"
+    except (AttributeError, ValueError, OSError):
+        txt = ''
+    if not txt.lower().startswith('glibc'):
+        try:
+            lib, ver = platform.libc_ver()
+            txt = 'glibc ' + ver if lib == 'glibc' else ''
+        except Exception:
+            txt = ''
+    m = re.search(r'(\d+)\.(\d+)', txt)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def _libstdcxx_path():
+    try:
+        out = subprocess.run(['ldconfig', '-p'], capture_output=True, text=True, timeout=5).stdout
+        for line in out.splitlines():
+            if 'libstdc++.so.6 ' in line and '=>' in line:
+                path = line.split('=>', 1)[1].strip()
+                if os.path.exists(path) and (linux_arch() != 'x86_64' or 'x86-64' in line or 'x86_64' in line):
+                    return path
+    except Exception:
+        pass
+    for d in _LIBSTDCXX_DIRS:
+        path = os.path.join(d, 'libstdc++.so.6')
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def linux_has_symbol(symbol):
+    """True/False si la libstdc++ del sistema tiene ese símbolo de versión; None si no se encontró."""
+    path = _libstdcxx_path()
+    if not path:
+        return None
+    try:
+        with open(os.path.realpath(path), 'rb') as f:
+            return (symbol.encode('ascii') + b'\0') in f.read()
+    except OSError:
+        return None
+
+
+def linux_requirements_problem(version):
+    """Texto que explica por qué esta versión de calibre no puede funcionar en este Linux, o ''.
+    Si algún dato no se puede leer, no se bloquea (mejor no impedir una instalación válida)."""
+    if platform.system().lower() != 'linux' or not version:
+        return ''
+    try:
+        target = parse_v(version)
+    except Exception:
+        return ''
+    need = None
+    for since, glibc, symbol in LINUX_REQUIREMENTS:
+        if target >= since:
+            need = (glibc, symbol)
+    if not need:
+        return ''
+    glibc_need, symbol = need
+    have = linux_glibc_version()
+    faltan = []
+    if have is not None and have < glibc_need:
+        faltan.append('glibc %d.%d' % have)
+    if linux_has_symbol(symbol) is False:
+        faltan.append('libstdc++ \u2717 %s' % symbol)
+    if not faltan:
+        return ''
+    return _('calibre {v} requires glibc {glibc} or later and libstdc++ with {cxx} (Linux distributions from '
+             '2024 onward, such as Ubuntu 24.04, Linux Mint 22, Fedora 39 or Debian 13). This system does not '
+             'meet these requirements ({detail}), so calibre {v} will not be installed. Your current version '
+             'of calibre will keep working; to use the new version, update your Linux system first.').format(
+        v=version, glibc='%d.%d' % glibc_need, cxx=symbol, detail=' \u00b7 '.join(faltan))
+
+
 def linux_arch():
     """Arquitectura con el nombre que usa calibre en sus archivos para Linux, o None."""
     m = platform.machine().lower()
@@ -454,7 +544,7 @@ class LogWindow(QDialog):
 # --- DIÁLOGO DE AVISO ---
 class UpdateNoticeDialog(QDialog):
     def __init__(self, parent, version_nueva, icon_pixmap, cl_translated, cl_original,
-                 beta_version_text="", is_beta_alert=False, tr_error="", notify_only=False):
+                 beta_version_text="", is_beta_alert=False, tr_error="", notify_only=False, sys_problem=""):
         super().__init__(parent)
         self.cl_translated = cl_translated
         self.cl_original = cl_original
@@ -486,8 +576,10 @@ class UpdateNoticeDialog(QDialog):
         title_row.addStretch()
         hero.addLayout(title_row)
 
-        self.can_install_beta = bool(is_beta_alert and beta_install_enabled())
-        if self.can_install_beta:
+        self.can_install_beta = bool(is_beta_alert and beta_install_enabled() and not sys_problem)
+        if sys_problem:
+            msg_text = sys_problem
+        elif self.can_install_beta:
             msg_text = _("A new Beta version of calibre (<b>{v}</b>) is available. Beta versions are for testing "
                          "and may contain bugs. Do you want to install it now?").format(v=version_nueva)
         elif is_beta_alert:
@@ -783,6 +875,8 @@ class CalibreUpdaterAction(InterfaceAction):
             return None
         if self.latest_v and parse_v(b) <= parse_v(self.latest_v) and not TEST_BETA_IGNORE_STABLE:
             return None
+        if linux_requirements_problem(b):
+            return None
         return b
 
     def _refresh_beta_action(self):
@@ -881,6 +975,12 @@ class CalibreUpdaterAction(InterfaceAction):
         if is_beta and target == (prefs['skipped_beta'] or ''):
             log(state + ' -> Beta %s was skipped by the user' % target)
             return
+        if linux_requirements_problem(target):
+            if target == (prefs['sysreq_notified'] or ''):
+                log(state + ' -> %s cannot run on this system (%s); already notified' % (target, system_description()))
+                return
+            prefs['sysreq_notified'] = target
+            log(state + ' -> %s cannot run on this system (%s): notice only' % (target, system_description()))
         log(state + ' -> notice for %s' % target)
 
         cl_tr, cl_orig, tr_error = self._build_changelog(target, is_beta)
@@ -891,11 +991,12 @@ class CalibreUpdaterAction(InterfaceAction):
 
     @pyqtSlot(str, str, bool, str, str, str)
     def notify_update_available(self, version_nueva, beta_text, is_beta_alert, cl_tr, cl_orig, tr_error):
-        notify_only = manual_update_only()
+        sys_problem = linux_requirements_problem(version_nueva)
+        notify_only = manual_update_only() or bool(sys_problem)
         if getattr(self, '_notice_open', False) or self.update_in_progress:
             return
         dlg = UpdateNoticeDialog(self.gui, version_nueva, self.icon_pix, cl_tr, cl_orig,
-                                 beta_text, is_beta_alert, tr_error, notify_only)
+                                 beta_text, is_beta_alert, tr_error, notify_only, sys_problem)
         if not hasattr(self, '_last_notice'):
             self._last_notice = {}
         self._last_notice[version_nueva] = time.time()
@@ -1020,6 +1121,13 @@ class CalibreUpdaterAction(InterfaceAction):
                           'There are no updates pending.').format(v=current_v), show=True)
             return
 
+        problem = linux_requirements_problem(latest_v)
+        if problem:
+            _file_logger(os.path.join(self.get_download_path(), 'calibre-updater.log'))(
+                'update to %s cancelled: system requirements not met (%s)' % (latest_v, system_description()))
+            error_dialog(self.gui, _('Calibre Updater'), problem, show=True, show_copy_button=False)
+            return
+
         if latest_v:
             header_msg = _('Do you want to update Calibre from version <b>v{curr}</b> to version <b>v{latest}</b>?').format(
                 curr=current_v, latest=latest_v)
@@ -1081,6 +1189,11 @@ class CalibreUpdaterAction(InterfaceAction):
         log = _file_logger(os.path.join(self.get_download_path(), 'calibre-updater.log'))
         log('Beta install requested (plugin %s, %s): installed %s, Beta %s, type %s' % (
             plugin_version(), system_description(), current_version_str(), v, case))
+        problem = linux_requirements_problem(v)
+        if problem:
+            log('Beta install cancelled: system requirements not met')
+            error_dialog(self.gui, _('Calibre Updater'), problem, show=True, show_copy_button=False)
+            return
         msg = ('<div style="min-width: 450px">' +
                _('Do you want to install the Beta version <b>v{v}</b>?').format(v=v) + '<br><br>' +
                _('The copy of calibre in this folder will be updated:<br><b>{folder}</b>').format(
@@ -1509,7 +1622,7 @@ class CalibreUpdaterAction(InterfaceAction):
         info_dialog(self.gui, _('Calibre Updater'),
                     _('calibre will now close, install the new version and reopen automatically.<br><br>'
                       'If calibre is installed in a folder that requires administrator permissions, '
-                      'macOS will ask for your password.'), show=True)
+                      'macOS will ask for your password.'), show=True, show_copy_button=False)
         log('closing calibre')
         self.gui.quit()
 
