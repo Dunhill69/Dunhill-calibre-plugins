@@ -28,6 +28,8 @@ prefs.defaults['beta_install_folders'] = []
 prefs.defaults['beta_download_dir'] = ''
 # Beta que el usuario pidió no volver a avisar (una más nueva sí se avisa)
 prefs.defaults['skipped_beta'] = ''
+# Última versión avisada que este Linux no puede ejecutar (se avisa una sola vez por versión)
+prefs.defaults['sysreq_notified'] = ''
 # macOS: copia del ícono personalizado de calibre elegido por el usuario
 prefs.defaults['mac_custom_icon'] = ''
 
