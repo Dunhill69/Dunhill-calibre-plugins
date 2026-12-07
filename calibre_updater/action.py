@@ -723,10 +723,18 @@ class CalibreUpdaterAction(InterfaceAction):
 
         self.icon_pix = QPixmap()
         self.icon = QIcon()
-        data = self.load_resources(self.PLUGIN_ICONS).get('images/icon.png')
-        if data:
-            self.icon_pix.loadFromData(data)
-            self.icon = QIcon(self.icon_pix)
+        # Ícono reemplazable por el usuario o por un tema de íconos (mismo criterio que los
+        # complementos de kiwidude): ver _themed_plugin_icon(). Si no hay reemplazo, el del ZIP.
+        themed = _themed_plugin_icon()
+        if themed is not None and not themed.isNull():
+            self.icon = themed
+            self.icon_pix = themed.pixmap(128, 128)
+        if self.icon_pix.isNull():
+            data = self.load_resources(self.PLUGIN_ICONS).get('images/icon.png')
+            if data:
+                self.icon_pix.loadFromData(data)
+                self.icon = QIcon(self.icon_pix)
+        if not self.icon.isNull():
             self.qaction.setIcon(self.icon)
 
         self.qaction.triggered.connect(self.ejecutar_actualizacion)
@@ -1629,6 +1637,45 @@ class CalibreUpdaterAction(InterfaceAction):
 
 _CALIBRE_EXE_EXTRA = ('lrfviewer.exe', 'lrf2lrs.exe', 'lrs2lrf.exe', 'web2disk.exe',
                       'fetch-ebook-metadata.exe', 'markdown-calibre.exe')
+
+
+def _themed_plugin_icon():
+    """Ícono de Calibre Updater puesto por el usuario o por un tema de íconos, o None.
+    Se busca, en este orden:
+      1. calibre/resources/images/Calibre Updater/: icon-for-dark-theme.png o icon-for-light-theme.png
+         (según el modo; también icon_dark.png / icon_light.png) y luego icon.png, la carpeta de
+         personalización que usan los complementos de kiwidude;
+      2. el tema de íconos de calibre, por el nombre del complemento (get_icons) y por QIcon.ic."""
+    from calibre.utils.config import config_dir
+    folder = os.path.join(config_dir, 'resources', 'images', 'Calibre Updater')
+    mode = 'dark' if T.is_dark() else 'light'
+    # icon-for-dark-theme.png es la forma de calibre para las variantes clara/oscura de los temas
+    names = ['icon-for-%s-theme.png' % mode, 'icon_%s.png' % mode, 'icon.png']
+    for name in names:
+        path = os.path.join(folder, name)
+        if os.path.isfile(path):
+            pix = QPixmap(path)
+            if not pix.isNull():
+                return QIcon(pix)
+    try:
+        icon = get_icons('images/icon.png', 'Calibre Updater', print_tracebacks_for_missing_resources=False)
+    except TypeError:
+        try:
+            icon = get_icons('images/icon.png', 'Calibre Updater')
+        except Exception:
+            icon = None
+    except Exception:
+        icon = None
+    # get_icons devuelve el del ZIP si el tema no trae uno: eso lo resuelve genesis igual
+    if icon is not None and not icon.isNull():
+        return icon
+    try:
+        icon = QIcon.ic('images/icon.png')
+        if icon is not None and not icon.isNull():
+            return icon
+    except Exception:
+        pass
+    return None
 
 
 def _is_calibre_exe(name):
