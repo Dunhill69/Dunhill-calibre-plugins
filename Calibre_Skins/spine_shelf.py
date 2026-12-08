@@ -31,9 +31,21 @@ MARGIN = 22        # space before the first and after the last spine
 # Spines stand side by side, with no gap. Their widths follow this pattern
 # along the shelf, so any position is found with simple arithmetic, even in
 # a list of hundreds of thousands of books.
-PATTERN = (33, 36, 31, 38, 34, 30, 37, 32, 35, 39, 31, 34, 36, 30, 38, 33)
+BASE_PATTERN = (33, 36, 31, 38, 34, 30, 37, 32, 35, 39, 31, 34, 36, 30, 38, 33)
+PATTERN = BASE_PATTERN
 PERIOD = sum(PATTERN)
 PREFIX = tuple(sum(PATTERN[:i]) for i in range(len(PATTERN) + 1))
+WIDTH_SCALES = {'narrow': 0.8, 'normal': 1.0, 'wide': 1.3, 'xwide': 1.6}
+
+
+def set_spine_width(name):
+    """Wider or narrower spines: the whole pattern is scaled, so positions
+    are still found with simple arithmetic."""
+    global PATTERN, PERIOD, PREFIX
+    k = WIDTH_SCALES.get(name, 1.0)
+    PATTERN = tuple(int(round(w * k)) for w in BASE_PATTERN)
+    PERIOD = sum(PATTERN)
+    PREFIX = tuple(sum(PATTERN[:i]) for i in range(len(PATTERN) + 1))
 
 
 def row_x(row):
@@ -162,6 +174,7 @@ def _make_class():
         # ------------------------------------------------------- set up
         def configure(self, tokens, titles, opts=None):
             opts = dict(self.opts, **(opts or {}))
+            set_spine_width(opts.get('width', 'normal'))
             if tokens != self.tokens or titles != self.titles or opts != self.opts:
                 self.tokens, self.titles, self.opts = tokens, titles, opts
                 self.cache.clear()
@@ -169,6 +182,7 @@ def _make_class():
                 self.open_t.clear()
                 self._open_anims.clear()
                 self.lift.clear()
+                self._clamp()
                 self.update()
 
         def connect_model(self):
@@ -364,6 +378,15 @@ def _make_class():
                 h = int(h * (0.84 + ((_hash(key) >> 8) % 17) / 100.0))
             return h
 
+        def _open_height(self, row, bid, h):
+            """Height of the fully opened cover. With several shelves it can be
+            larger than its shelf, so it can be read better: it grows over the
+            shelf above (or below, on the top shelf)."""
+            multi, per, line_h = self._layout()
+            if not multi or self.opts.get('zoom') != 'large':
+                return h
+            return max(h, min(self.height() - 12, line_h * 1.75 - SHELF_H))
+
         # --- opening books -------------------------------------------------
         # Every opening or closing lasts the same short time and slows down
         # at the end (ease-out). An opened book takes a quarter of its extra
@@ -385,7 +408,8 @@ def _make_class():
             bid = self.book_id(row)
             line, local, base_left, bottom = self._place(row)
             w = row_w(local)
-            extra = max(0.0, (self._front_w(self._height(row, bid)) - w) * v)
+            h = self._height(row, bid)
+            extra = max(0.0, (self._front_w(self._open_height(row, bid, h)) - w) * v)
             left = extra * 0.25
             right_limit = self.width() - 4 - (VBAR_W if self._layout()[0] else 0)
             # keep the opened book inside the shelf
@@ -413,6 +437,15 @@ def _make_class():
                         w += pl + pr
             raised += 7 * self.lift.get(row, 0.0)
             h = self._height(row, bid)
+            v = self.open_t.get(row, 0.0) if expand else 0.0
+            if v > 0:
+                big = self._open_height(row, bid, h)
+                if big > h:
+                    h = h + (big - h) * v
+                    top = bottom - h - raised
+                    if top < 6:
+                        top = 6       # top shelf: grow downwards instead
+                    return QRectF(x, top, w, h), bid
             return QRectF(x, bottom - h - raised, w, h), bid
 
         def _content_row(self, cx):
@@ -906,11 +939,11 @@ def _make_class():
                 p.end()
                 return
             first, last = self._visible_rows()
-            hover_mode = self.opts.get('hover', 'cover')
+            opened = []
             for row in range(first, last + 1):
                 raised = 10 if row == self.current_row else 0
                 if self.open_t.get(row, 0.0) > 0:
-                    self._paint_front(p, row, c)
+                    opened.append(row)
                     continue
                 r, bid = self._spine_rect(row, raised)
                 if bid is None:
@@ -947,6 +980,10 @@ def _make_class():
                 g.setColorAt(1.0, QColor(c['wood2']))
                 p.fillRect(board, g)
                 p.fillRect(QRectF(0, board.top(), w, 1), QColor(255, 255, 255, 60))
+            # opened covers on top of everything, so a larger one can reach
+            # over the neighbouring shelf
+            for row in opened:
+                self._paint_front(p, row, c)
             # scroll position
             mx = self._max_offset()
             if mx > 0:

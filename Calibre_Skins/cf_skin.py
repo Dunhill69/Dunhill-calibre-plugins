@@ -199,6 +199,8 @@ class CoverFlowSkin(object):
                 round=bool(skin.get('cf_spine_round', False)),
                 fill=skin.get('cf_spine_fill', 'cover'),
                 lines=skin.get('cf_shelf_lines', 'one'),
+                width=skin.get('cf_spine_width', 'normal'),
+                zoom=skin.get('cf_spine_zoom', 'shelf'),
                 bg=skin.get('cf_shelf_bg', 'dark'),
                 status=skin.get('cf_spine_status', 'auto'),
                 hover=skin.get('cf_spine_hover', 'cover'),

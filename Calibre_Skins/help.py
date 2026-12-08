@@ -181,7 +181,9 @@ título de costado. <b>Los lomos muestran</b> una franja de la portada, el color
 se corren para hacerle lugar), solo levantarse o no hacer nada; <b>Al hacer clic</b> elige si un clic
 selecciona el libro o lo abre directamente. También podés elegir <b>lomos de distintas alturas</b>, <b>lomos redondeados
 arriba</b>, <b>Repisas:</b> un estante largo o <i>varias repisas según la altura</i> (al agrandar el recuadro
-aparecen más repisas en lugar de estirarse los lomos, y se recorre hacia abajo), el <b>fondo del
+aparecen más repisas en lugar de estirarse los lomos, y se recorre hacia abajo), el <b>ancho de los lomos</b>
+(normal, angostos, anchos o muy anchos), la <b>portada abierta</b> con varias repisas (del alto de su repisa o
+<i>más grande, sobre la repisa de arriba</i>, para leerla mejor), el <b>fondo del
 estante</b> (oscuro, colores de la máscara o madera clara) y un
 <b>indicador de estado</b>: un punto de color al pie de cada lomo, según la columna "Leído"
 (detectada sola) o cualquier columna tuya de sí/no o de lista de valores (leído verde, leyendo
@@ -408,7 +410,9 @@ sideways. <b>Spines show</b> a slice of the cover, the colour of the cover or pl
 <b>Under the mouse</b> (after a short pause) a spine can show its cover from the front (the others move
 aside), just lift, or do nothing; <b>Click on a spine</b> chooses whether a click selects the book
 or opens it at once. You can also choose <b>spines of different heights</b>, <b>rounded heads</b>, <b>Shelves:</b> one long shelf or <i>several shelves as the height allows</i> (a taller area adds
-shelves instead of stretching the spines, and scrolls down), the <b>shelf background</b> (dark, skin colours or light wood) and a <b>status indicator</b>: a
+shelves instead of stretching the spines, and scrolls down), the <b>width of the spines</b> (normal, narrow, wide
+or very wide), the <b>opened cover</b> with several shelves (as high as its shelf or <i>larger, over the shelf
+above</i>, easier to read), the <b>shelf background</b> (dark, skin colours or light wood) and a <b>status indicator</b>: a
 coloured dot at the foot of each spine from the "Read" column (found automatically) or any
 yes/no or list-of-values column of yours (read green, reading blue, want to read amber,
 abandoned red). The effects below are for the covers.</li>
