@@ -618,6 +618,9 @@ def tokens_from_palette(pal):
         on_accent=on_accent,
         # calibre's own selection colour, kept for selected rows
         select=highlight or acc,
+        # text inside views and documents (Book details, lists): a palette
+        # may give it a colour of its own, apart from the window text
+        doc_text=g('Text') or text,
     )
 
 
@@ -646,6 +649,8 @@ def resolve_tokens(skin, current_palette=None):
     sel = t.get('select') if skin['colors'] == 'calibre' else None
     t['select'] = sel if sel and _is_hex(sel) else t['accent']
     t['select_rgb'] = '%d,%d,%d' % _rgb(t['select'])
+    if not _is_hex(t.get('doc_text') or '') or skin['colors'] != 'calibre':
+        t['doc_text'] = t['text']
     t['raise_top'] = mix(t['base'], '#ffffff', 0.07 if dark else 0.6)
     t['raise_bottom'] = mix(t['subtle'], '#000000', 0.10 if dark else 0.04)
     t['edge_dark'] = mix(t['border_strong'], '#000000', 0.25)
@@ -778,6 +783,7 @@ def build_qss(t, s):
                    else '%dpx solid %s' % (max(1, b), t['border_strong'])),
         face=t['subtle'],
     )
+    v.setdefault('doc_text', t['text'])
     v['alt_base'] = mix(t['base'], t['subtle'], 0.6)
     parts = []
     if is_room(s['colors']):
@@ -917,8 +923,9 @@ FormatList::item:hover, QDialog QListWidget::item:hover { background: %(hover)s;
 FormatList::item:selected, QDialog QListWidget::item:selected {
     background: rgba(%(accent_rgb)s, 70); color: %(text)s;
 }
-/* the book details panel and other read-only browsers stay frameless */
-QTextBrowser { border: none; padding: 0; background: transparent; }
+/* the book details panel and other read-only browsers stay frameless,
+   in the palette's text colour (it can differ from the window text) */
+QTextBrowser { border: none; padding: 0; background: transparent; color: %(doc_text)s; }
 /* line edits living inside other controls must not draw a second frame */
 QComboBox QLineEdit, QAbstractSpinBox QLineEdit {
     border: none; background: transparent; padding: 0; border-radius: 0;

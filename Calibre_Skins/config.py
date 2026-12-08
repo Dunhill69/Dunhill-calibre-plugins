@@ -16,7 +16,7 @@ try:
 except NameError:
     pass
 
-PLUGIN_VERSION = (1, 1, 15)
+PLUGIN_VERSION = (1, 1, 16)
 
 # The "current" skin is a plain dict so it can be saved, exported and
 # shared as JSON. See skins.DEFAULT_SKIN for every key.
