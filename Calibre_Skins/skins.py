@@ -621,6 +621,7 @@ def tokens_from_palette(pal):
         # text inside views and documents (Book details, lists): a palette
         # may give it a colour of its own, apart from the window text
         doc_text=g('Text') or text,
+        doc_link=g('Link'),
     )
 
 
@@ -651,6 +652,8 @@ def resolve_tokens(skin, current_palette=None):
     t['select_rgb'] = '%d,%d,%d' % _rgb(t['select'])
     if not _is_hex(t.get('doc_text') or '') or skin['colors'] != 'calibre':
         t['doc_text'] = t['text']
+    if not _is_hex(t.get('doc_link') or '') or skin['colors'] != 'calibre':
+        t['doc_link'] = None
     t['raise_top'] = mix(t['base'], '#ffffff', 0.07 if dark else 0.6)
     t['raise_bottom'] = mix(t['subtle'], '#000000', 0.10 if dark else 0.04)
     t['edge_dark'] = mix(t['border_strong'], '#000000', 0.25)
