@@ -1417,7 +1417,15 @@ class SkinEngine(object):
             self._win_pal_had_own = gui.testAttribute(Qt.WidgetAttribute.WA_SetPalette)
             from qt.core import QPalette
             self._win_pal_saved = QPalette(gui.palette())
-        gui.setPalette(qpalette(self.tokens))
+        pal = qpalette(self.tokens)
+        # links keep the colour of the palette the user chose in calibre:
+        # calibre and other plugins may paint text with it (the synopsis in
+        # the Book details, for example), and the accent would flatten it
+        from qt.core import QApplication, QPalette
+        app_pal = QApplication.instance().palette()
+        for role in (QPalette.ColorRole.Link, QPalette.ColorRole.LinkVisited):
+            pal.setColor(role, app_pal.color(role))
+        gui.setPalette(pal)
         self._win_pal_owned = True
 
     def _restore_window_palette(self):
