@@ -99,6 +99,14 @@ td.cs-v {
 }
 td.cs-fmts { padding: 4px 10px 10px 10px; line-height: 170%%; }
 td.cs-syn { padding: 2px 12px 10px 12px; line-height: 140%%; }
+td.cs-syn-title {
+    font-weight: 700; color: %(link)s;
+    padding: 8px 10px 4px 10px;
+}
+/* headings written inside the synopsis keep their own colour, like in calibre */
+.comments h1, .comments h2, .comments h4, .comments h5, .comments h6 {
+    color: %(link)s; font-weight: 700;
+}
 a.cs-fmt { background-color: %(fmt)s; color: %(fmt_text)s; font-weight: 600; }
 """ % v]
     stars = o.get('stars', 'gold')
@@ -167,7 +175,7 @@ p.cs-pg-title { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif; font-
     font-weight: 700; margin: 0 0 6px 0; color: %(text)s; }
 p.cs-pg-by { margin: 0 0 12px 0; }
 span.cs-pg-sep { color: %(rule)s; }
-p.cs-pg-syn-h { font-weight: 700; margin: 4px 0 4px 0; color: %(text)s; }
+p.cs-pg-syn-h { font-weight: 700; margin: 4px 0 4px 0; color: %(link)s; }
 div.cs-pg-syn { line-height: 150%%; }
 p.cs-pg-tags { margin: 12px 0 4px 0; line-height: 170%%; }
 
@@ -645,7 +653,7 @@ def _wrap_synopsis(html):
     inner = html[m.end():end - len('</div>')]
     inner = re.sub(r'<h3 class="comments-heading">.*?</h3>', '', inner, count=1, flags=re.DOTALL)
     card = ('<table class="cs-card" width="100%%" cellspacing="0" cellpadding="0">'
-            '<tr><td class="cs-card-title">%s</td></tr>'
+            '<tr><td class="cs-syn-title">%s</td></tr>'
             '<tr><td class="cs-syn"><div class="comments">%s</div></td></tr></table>') % (
                 _('Synopsis'), inner)
     return html[:m.start()] + card + html[end:]
