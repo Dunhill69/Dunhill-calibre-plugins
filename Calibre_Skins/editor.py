@@ -1306,6 +1306,8 @@ class SkinEditor(QDialog):
         f3.addRow(_('Under the mouse:'), self._choice_combo(g3, 'cf_spine_hover'))
         f3.addRow(_('Click on a spine:'), self._choice_combo(g3, 'cf_spine_click'))
         f3.addRow(_('Shelves:'), self._choice_combo(g3, 'cf_shelf_lines'))
+        f3.addRow(_('Width of the spines:'), self._choice_combo(g3, 'cf_spine_width'))
+        f3.addRow(_('Opened cover (several shelves):'), self._choice_combo(g3, 'cf_spine_zoom'))
         f3.addRow(_('Shelf background:'), self._choice_combo(g3, 'cf_shelf_bg'))
         self.cf_spine_status = QComboBox(g3)
         self.cf_spine_status.addItem(_('No indicator'), '')
@@ -1362,7 +1364,8 @@ class SkinEditor(QDialog):
         spines = self.cf_mode.currentData() == 'spines'
         for c in (self.cf_spine_titles, self.cf_spine_heights, self.cf_spine_round,
                   self.cf_shelf_bg, self.cf_spine_status, self.cf_spine_hover,
-                  self.cf_spine_click, self.cf_spine_fill, self.cf_shelf_lines):
+                  self.cf_spine_click, self.cf_spine_fill, self.cf_shelf_lines,
+                  self.cf_spine_width, self.cf_spine_zoom):
             c.setEnabled(spines)
         for c in (self.cf_spotlight, self.cf_glow, self.cf_glow_strength):
             c.setEnabled(not spines)

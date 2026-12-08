@@ -186,6 +186,8 @@ DEFAULT_SKIN = dict(
     cf_spine_fill='cover',    # 'cover' (slice), 'cover_color' (its colour), 'plain' (colours)
     cf_shelf_bg='dark',       # 'dark', 'skin' or 'wood'
     cf_shelf_lines='one',     # 'one' long shelf or 'auto' (several shelves as height allows)
+    cf_spine_width='normal',  # 'narrow', 'normal', 'wide', 'xwide'
+    cf_spine_zoom='shelf',    # with several shelves, the opened cover: 'shelf' high or 'large'
     cf_spine_status='auto',   # status dot: '' none, 'auto' (Read column) or '#column'
     cf_spine_hover='cover',   # under the mouse: 'cover' (front), 'lift' or 'none'
     cf_spine_click='select',  # click on a spine: 'select' or 'open'
@@ -209,6 +211,10 @@ VIEW_CHOICES = {
                        ('none', 'Nothing')],
     'cf_spine_click': [('select', 'Select the book'), ('open', 'Open the book')],
     'cf_shelf_lines': [('one', 'One long shelf'), ('auto', 'Several shelves, as the height allows')],
+    'cf_spine_width': [('normal', 'Normal'), ('narrow', 'Narrow'), ('wide', 'Wide'),
+                       ('xwide', 'Very wide')],
+    'cf_spine_zoom': [('shelf', 'As high as its shelf'),
+                      ('large', 'Larger, over the shelf above')],
     'cf_shelf_bg': [('dark', 'Dark'), ('skin', 'Skin colours'), ('wood', 'Light wood')],
     'cf_mode': [('covers', "Covers (calibre's cover browser)"), ('spines', 'Shelf of spines')],
     'bd_align': [('auto', 'Automatic (the best for each layout)'), ('left', 'Everything left'),

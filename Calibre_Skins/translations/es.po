@@ -2,7 +2,7 @@
 # Dunhill, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Calibre Skins 1.1.18\n"
+"Project-Id-Version: Calibre Skins 1.1.19\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1351,3 +1351,24 @@ msgstr "Tablas y selección redondeadas también en los diálogos"
 
 msgid "Lists and tables in calibre's windows, such as Get plugins or Preferences: rounded box and rounded selection"
 msgstr "Listas y tablas de las ventanas de calibre, como Complementos o Preferencias: recuadro y selección redondeados"
+
+msgid "Width of the spines:"
+msgstr "Ancho de los lomos:"
+
+msgid "Opened cover (several shelves):"
+msgstr "Portada abierta (varias repisas):"
+
+msgid "Narrow"
+msgstr "Angostos"
+
+msgid "Wide"
+msgstr "Anchos"
+
+msgid "Very wide"
+msgstr "Muy anchos"
+
+msgid "As high as its shelf"
+msgstr "Del alto de su repisa"
+
+msgid "Larger, over the shelf above"
+msgstr "Más grande, sobre la repisa de arriba"
