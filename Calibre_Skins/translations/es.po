@@ -2,7 +2,7 @@
 # Dunhill, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Calibre Skins 1.1.8\n"
+"Project-Id-Version: Calibre Skins 1.1.12\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1252,3 +1252,102 @@ msgstr "Claro"
 
 msgid "Same as the system"
 msgstr "Igual que el sistema"
+
+msgid "&Splash screen..."
+msgstr "&Pantalla de inicio..."
+
+msgid "Splash screen"
+msgstr "Pantalla de inicio"
+
+msgid "Choose the image calibre shows while it starts. As in calibre 1.46, it floats on the desktop and calibre writes its loading messages on it."
+msgstr "Elegí la imagen que muestra calibre mientras arranca. Como en calibre 1.46, flota sobre el escritorio y calibre escribe encima sus mensajes de carga."
+
+msgid "calibre's own (no change)"
+msgstr "La de calibre (sin cambios)"
+
+msgid "The classic one of calibre 1.46 (the books)"
+msgstr "La clásica de calibre 1.46 (los libros)"
+
+msgid "An image of mine"
+msgstr "Una imagen mía"
+
+msgid "C&hoose image..."
+msgstr "&Elegir imagen..."
+
+msgid "Tip: a PNG with a transparent background floats on the desktop, like the classic one. Large images are made smaller to fit the screen."
+msgstr "Consejo: un PNG con fondo transparente flota sobre el escritorio, como la clásica. Las imágenes grandes se achican para que entren en la pantalla."
+
+msgid "Black"
+msgstr "Negro"
+
+msgid "White"
+msgstr "Blanco"
+
+msgid "Text &colour:"
+msgstr "&Color del texto:"
+
+msgid "Top left (as in calibre 1.46)"
+msgstr "Arriba a la izquierda (como en calibre 1.46)"
+
+msgid "Bottom, centred"
+msgstr "Abajo, centrado"
+
+msgid "Text &position:"
+msgstr "&Posición del texto:"
+
+msgid "&Try it"
+msgstr "&Probar"
+
+msgid "Shows the splash screen for a few seconds, as calibre will at its next start"
+msgstr "Muestra la pantalla de inicio unos segundos, como la verá calibre la próxima vez que arranque"
+
+msgid "(the image you chose before)"
+msgstr "(la imagen que elegiste antes)"
+
+msgid "No image chosen yet"
+msgstr "Todavía no elegiste ninguna imagen"
+
+msgid "calibre's own splash screen"
+msgstr "La pantalla de inicio de calibre"
+
+msgid "You will see it the next time calibre starts. Holding Shift while calibre starts, or choosing \"No skin\", shows calibre's own splash screen."
+msgstr "La vas a ver la próxima vez que arranque calibre. Si mantenés apretada Mayús al arrancar, o elegís \"Sin máscara\", se muestra la pantalla de inicio de calibre."
+
+msgid "calibre is set not to show a splash screen at all: turn on \"Show splash screen at startup\" in Preferences > Look & feel > Main interface."
+msgstr "calibre está configurado para no mostrar ninguna pantalla de inicio: activá \"Mostrar pantalla de inicio al arrancar\" en Preferencias > Apariencia > Interfaz principal."
+
+msgid "The skin is turned off right now, so calibre will show its own splash screen until you pick a skin again."
+msgstr "La máscara está desactivada en este momento, así que calibre va a mostrar su propia pantalla de inicio hasta que vuelvas a elegir una máscara."
+
+msgid "Choose the splash screen image"
+msgstr "Elegí la imagen de la pantalla de inicio"
+
+msgid "Not an image"
+msgstr "No es una imagen"
+
+msgid "This file could not be opened as an image:"
+msgstr "Este archivo no se pudo abrir como imagen:"
+
+msgid "Could not save the image"
+msgstr "No se pudo guardar la imagen"
+
+msgid "No image"
+msgstr "Sin imagen"
+
+msgid "Choose an image first, or pick another option."
+msgstr "Primero elegí una imagen, o marcá otra opción."
+
+msgid "Show calibre's &version (top right)"
+msgstr "Mostrar la &versión de calibre (arriba a la derecha)"
+
+msgid "The version of calibre that is starting, small, in the top right corner of the image, in the text colour"
+msgstr "La versión de calibre que está arrancando, chica, en la esquina superior derecha de la imagen y en el color del texto"
+
+msgid "Selection and highlight as rounded bands"
+msgstr "Selección y resaltado como bandas redondeadas"
+
+msgid "Rounded tables and selection in dialogs too"
+msgstr "Tablas y selección redondeadas también en los diálogos"
+
+msgid "Lists and tables in calibre's windows, such as Get plugins or Preferences: rounded box and rounded selection"
+msgstr "Listas y tablas de las ventanas de calibre, como Complementos o Preferencias: recuadro y selección redondeados"

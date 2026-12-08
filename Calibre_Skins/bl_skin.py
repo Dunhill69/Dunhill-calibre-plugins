@@ -71,7 +71,19 @@ def list_sheet(t, o):
     parts = [BL_MARK_BEGIN, '''
 QTableView { gridline-color: %(soft_border)s; outline: 0; }
 ''' % v]
-    if o['soft_selection']:
+    if o.get('round_rows'):
+        # calibre's square selection is made invisible: the overlay draws
+        # rounded bands instead. A small inner margin keeps the rows off the
+        # rounded border of the box.
+        parts.append('''
+QTableView {
+    selection-background-color: transparent;
+    selection-color: %(text)s;
+    padding: 0px 4px 4px 4px;
+}
+QTableView::item:selected { background: transparent; color: %(text)s; }
+''' % v)
+    elif o['soft_selection']:
         parts.append('''
 QTableView {
     selection-background-color: rgba(%(select_rgb)s, 70);
@@ -133,8 +145,48 @@ QTableCornerButton::section { background: %(base)s; border: none;
     return '\n'.join(parts)
 
 
+def paint_round_rows(p, view, model, w, h, tk, hover, bar):
+    """Selected rows as rounded bands in the palette's selection colour, the
+    hovered row as a softer one, and the accent bar inside the band."""
+    from qt.core import QColor, QModelIndex, QPainter, QRectF, Qt
+    p.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+    p.setPen(Qt.PenStyle.NoPen)
+    sm = view.selectionModel()
+    first = view.rowAt(0)
+    last = view.rowAt(h - 1)
+    if first < 0:
+        first = 0
+    if last < 0:
+        last = model.rowCount(QModelIndex()) - 1
+    if last - first > 2000:
+        return
+    root = view.rootIndex()
+    sel_rgb = tk.get('select_rgb') or tk.get('accent_rgb', '0,0,0')
+    sel = QColor(*[int(x) for x in sel_rgb.split(',')])
+    sel.setAlpha(85)
+    hov = QColor(tk['accent'])
+    hov.setAlpha(26)
+    acc = QColor(tk['accent'])
+    for row in range(first, last + 1):
+        selected = sm is not None and sm.isRowSelected(row, root)
+        if not selected and row != hover:
+            continue
+        y = view.rowViewportPosition(row)
+        rh = view.rowHeight(row)
+        r = QRectF(2, y + 1, w - 4, rh - 2)
+        rad = min(10.0, r.height() / 2.0)
+        p.setBrush(sel if selected else hov)
+        p.drawRoundedRect(r, rad, rad)
+        if selected and bar:
+            # a short, soft mark: a full-height bar read like a text cursor
+            acc.setAlpha(140)
+            p.setBrush(acc)
+            bh = max(4.0, r.height() * 0.45)
+            p.drawRoundedRect(QRectF(r.x() + 4, r.center().y() - bh / 2.0, 2.5, bh), 1.25, 1.25)
+
+
 def _make_overlay_class():
-    from qt.core import QColor, QEvent, QPainter, QRectF, Qt, QWidget
+    from qt.core import QColor, QEvent, QModelIndex, QPainter, QRectF, Qt, QWidget
 
     class RowOverlay(QWidget):
 
@@ -200,12 +252,17 @@ def _make_overlay_class():
                 return
             view = self.view
             model = view.model()
-            if model is None or model.rowCount() == 0:
+            if model is None or model.rowCount(QModelIndex()) == 0:
                 return
             self._connect_selection()
             p = QPainter(self)
             w = self.width()
             hover = self.skin.hover_row
+            if o.get('round_rows'):
+                paint_round_rows(p, view, model, w, self.height(), tk, hover if o['hover'] else -1,
+                                 o['accent_bar'] and self.draw_bar)
+                p.end()
+                return
             if o['hover'] and hover >= 0:
                 y = view.rowViewportPosition(hover)
                 h = view.rowHeight(hover)
@@ -220,7 +277,7 @@ def _make_overlay_class():
                 if first < 0:
                     first = 0
                 if last < 0:
-                    last = model.rowCount() - 1
+                    last = model.rowCount(QModelIndex()) - 1
                 if sm is not None and last - first < 2000:
                     c = QColor(tk['accent'])
                     for row in range(first, last + 1):
@@ -465,6 +522,7 @@ class BookListSkin(object):
                          header=skin.get('bl_header', 'pills'),
                          two_line=skin.get('bl_two_line', True),
                          rounded=skin.get('bl_rounded', True),
+                         round_rows=skin.get('bl_round_rows', True),
                          pill_size=skin.get('bl_pill_size', 'normal'),
                          align=skin.get('bl_header_align', 'center'),
                          radius=min(int(skin.get('radius', 8)), 14) + 4,
@@ -626,9 +684,9 @@ class BookListSkin(object):
         self._header_changed(model)
 
     def _header_changed(self, model):
-        from qt.core import Qt
+        from qt.core import QModelIndex, Qt
         try:
-            n = model.columnCount()
+            n = model.columnCount(QModelIndex())
             if n > 0:
                 model.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, n - 1)
         except Exception:
@@ -678,7 +736,7 @@ class BookListSkin(object):
         self.header_overlays = []
 
     def _apply_overlays(self, views):
-        want = self.opts['hover'] or self.opts['accent_bar']
+        want = self.opts['hover'] or self.opts['accent_bar'] or self.opts.get('round_rows')
         if not want:
             self._remove_overlays()
             return
