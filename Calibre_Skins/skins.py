@@ -1013,16 +1013,17 @@ QProgressBar {
     border: 1px solid %(border)s; border-radius: %(r_in)spx; min-height: 12px;
 }
 QProgressBar::chunk { background: %(accent)s; border-radius: %(r_in)spx; }
+/* the border adds to the size: 10 + 2 + 2 = a 14 px knob */
 QSlider::groove:horizontal { height: 4px; background: %(border_strong)s; border-radius: 2px; }
 QSlider::sub-page:horizontal { background: %(accent)s; border-radius: 2px; }
 QSlider::handle:horizontal {
-    width: 14px; height: 14px; margin: -6px 0; border-radius: 7px;
+    width: 10px; height: 10px; margin: -5px 0; border-radius: 7px;
     background: %(base)s; border: 2px solid %(accent)s;
 }
 QSlider::groove:vertical { width: 4px; background: %(border_strong)s; border-radius: 2px; }
 QSlider::add-page:vertical { background: %(accent)s; border-radius: 2px; }
 QSlider::handle:vertical {
-    width: 14px; height: 14px; margin: 0 -6px; border-radius: 7px;
+    width: 10px; height: 10px; margin: 0 -5px; border-radius: 7px;
     background: %(base)s; border: 2px solid %(accent)s;
 }
 
