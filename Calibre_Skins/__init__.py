@@ -14,7 +14,7 @@ class CalibreSkinsPlugin(InterfaceActionBase):
                    'and more, with a live editor.')
     supported_platforms = ['windows', 'osx', 'linux']
     author = 'Dunhill'
-    version = (1, 1, 16)
+    version = (1, 1, 17)
     minimum_calibre_version = (6, 0, 0)
 
     actual_plugin = 'calibre_plugins.calibre_skins.action:CalibreSkinsAction'

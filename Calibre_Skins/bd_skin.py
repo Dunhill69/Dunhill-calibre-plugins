@@ -58,7 +58,10 @@ def details_css(t, o=None):
     """Rich-text CSS for the header, the fields table and the comments."""
     from calibre_plugins.calibre_skins.skins import mix
     o = o or {}
-    link = t['accent'] if t['mode'] == 'light' else mix(t['accent'], '#ffffff', 0.25)
+    # links in the palette's own link colour when the colours come from
+    # calibre (the user chose it); otherwise derived from the accent
+    link = t.get('doc_link') or (t['accent'] if t['mode'] == 'light'
+                                  else mix(t['accent'], '#ffffff', 0.25))
     v = dict(b=BD_MARK_BEGIN, e=BD_MARK_END, text=t.get('doc_text', t['text']), link=link,
              accent=t['accent'], on_accent=t['on_accent'],
              border=t['border'], muted=t['muted'],
@@ -134,7 +137,7 @@ a.cs-fmt { background-color: %(fmt)s; color: %(fmt_text)s; font-weight: 600; }
     if o.get('comments_size') == 'large':
         css.append('.comments { font-size: large; }')
     css.append(_MODELS_CSS % dict(
-        text=t['text'], muted=t['muted'], link=link, accent=t['accent'],
+        text=t.get('doc_text', t['text']), muted=t['muted'], link=link, accent=t['accent'],
         on_accent=t['on_accent'], window=t['window'],
         rule=mix(t['base'], t['text'], 0.20),
         rule2=mix(t['base'], t['text'], 0.12),
