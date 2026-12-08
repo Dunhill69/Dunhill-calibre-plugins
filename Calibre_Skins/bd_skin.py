@@ -59,7 +59,7 @@ def details_css(t, o=None):
     from calibre_plugins.calibre_skins.skins import mix
     o = o or {}
     link = t['accent'] if t['mode'] == 'light' else mix(t['accent'], '#ffffff', 0.25)
-    v = dict(b=BD_MARK_BEGIN, e=BD_MARK_END, text=t['text'], link=link,
+    v = dict(b=BD_MARK_BEGIN, e=BD_MARK_END, text=t.get('doc_text', t['text']), link=link,
              accent=t['accent'], on_accent=t['on_accent'],
              border=t['border'], muted=t['muted'],
              chip=mix(t['base'], t['accent'], 0.18 if t['mode'] == 'dark' else 0.12),
