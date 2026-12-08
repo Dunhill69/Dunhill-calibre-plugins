@@ -35,6 +35,7 @@ internet. Con <i>Sin máscara</i> calibre vuelve a verse como siempre, al instan
 <a href="#avanzado">Avanzado</a> ·
 <a href="#paginas">Ficha del libro y Página del autor</a> ·
 <a href="#angosto">Paneles angostos</a> ·
+<a href="#inicio_calibre">Pantalla de inicio</a> ·
 <a href="#problemas">Si algo falla</a></p>
 
 <h2 id="inicio"><a name="inicio"></a>Para empezar</h2>
@@ -161,6 +162,12 @@ chica, normal o grande. <b>Alineación del título:</b> centrado, a la izquierda
 <li><b>Títulos de dos o más palabras en dos líneas.</b> Si la columna es angosta, el título se
 abrevia con "...".</li>
 <li><b>Esquinas redondeadas.</b> Los colores de tus reglas de colores de columnas se respetan.</li>
+<li><b>Selección y resaltado como bandas redondeadas.</b> La fila elegida y la fila bajo el ratón se ven como
+bandas redondeadas con un pequeño margen, y la barra de acento queda dentro de la banda.</li>
+<li><b>Tablas y selección redondeadas también en los diálogos.</b> Las listas de ventanas como
+<i>Complementos de usuario</i> o <i>Preferencias</i> llevan recuadro redondeado y la selección como banda redondeada.
+Los marcos exteriores de las ventanas los dibuja el sistema (en Linux Mint: Configuración del sistema &gt; Temas &gt;
+Bordes de ventana).</li>
 </ul>
 
 <h2 id="portadas"><a name="portadas"></a>Navegador de portadas</h2>
@@ -214,6 +221,22 @@ absoluto, poné el Aspecto en <i>Aspecto normal de calibre</i>.</li>
 angostas, desmarcá los títulos en dos líneas.</li>
 </ul>
 
+<h2 id="inicio_calibre"><a name="inicio_calibre"></a>Pantalla de inicio</h2>
+<ul>
+<li>Se elige desde el menú del botón, en <b>Pantalla de inicio...</b>, o desde la configuración del complemento.</li>
+<li><b>La de calibre</b> no cambia nada. <b>La clásica de calibre 1.46</b> trae de vuelta la imagen de los
+libros que calibre usaba hasta la serie 1.x. <b>Una imagen mía</b> usa la que elijas: se guarda una copia en la
+carpeta de configuración de calibre, así que podés mover o borrar el archivo original.</li>
+<li>Como en la 1.46, la imagen flota sobre el escritorio y calibre escribe encima sus mensajes de carga. Podés
+elegir el color del texto (negro o blanco) y si va arriba a la izquierda o abajo al centro. Un PNG con fondo
+transparente queda flotando; las imágenes muy grandes se achican para que entren en la pantalla.</li>
+<li><b>Mostrar la versión de calibre</b> escribe la versión que está arrancando (por ejemplo "calibre 9.19"),
+chica, en la esquina superior derecha de la imagen y en el color del texto.</li>
+<li><b>Probar</b> la muestra unos segundos sin reiniciar calibre.</li>
+<li>No aparece si mantenés apretada <b>Mayús</b> al arrancar, si elegís <i>Sin máscara</i> o si está
+desactivada la opción de calibre <i>Mostrar pantalla de inicio al arrancar</i> (Apariencia → Interfaz principal).</li>
+</ul>
+
 <h2 id="problemas"><a name="problemas"></a>Si algo falla</h2>
 <ul>
 <li>Elegí <i>Sin máscara</i> en el menú, o arrancá calibre con <b>Mayús (Shift)</b> apretada.</li>
@@ -249,6 +272,7 @@ With <i>No skin</i> calibre looks as always, at once.</p>
 <a href="#advanced">Advanced</a> ·
 <a href="#pages">Book page and Author page</a> ·
 <a href="#narrow">Narrow panels</a> ·
+<a href="#splash">Splash screen</a> ·
 <a href="#problems">If something goes wrong</a></p>
 
 <h2 id="start"><a name="start"></a>Getting started</h2>
@@ -367,6 +391,11 @@ large. <b>Title alignment:</b> centred, left or right.</li>
 <li><b>Titles of two or more words on two lines.</b> When the column is narrow the title is
 shortened with "...".</li>
 <li><b>Rounded corners.</b> The colours of your own column colouring rules are kept.</li>
+<li><b>Selection and highlight as rounded bands.</b> The selected row and the row under the mouse show as
+rounded bands with a small margin, and the accent bar sits inside the band.</li>
+<li><b>Rounded tables and selection in dialogs too.</b> Lists in windows such as <i>User plugins</i> or
+<i>Preferences</i> get a rounded box and a rounded selection band. The outer window frames are drawn by the
+operating system (on Linux Mint: System Settings &gt; Themes &gt; Window borders).</li>
 </ul>
 
 <h2 id="covers"><a name="covers"></a>Cover browser</h2>
@@ -416,6 +445,22 @@ alignment, and the synopsis aligned left.</li>
 untouched, set its Look to <i>calibre</i>.</li>
 <li>Book list: <i>small</i> pills, titles <i>left</i> and, for narrow columns, turn off titles
 on two lines.</li>
+</ul>
+
+<h2 id="splash"><a name="splash"></a>Splash screen</h2>
+<ul>
+<li>Chosen from the button's menu, in <b>Splash screen...</b>, or from the plugin's settings.</li>
+<li><b>calibre's own</b> changes nothing. <b>The classic one of calibre 1.46</b> brings back the books
+calibre showed up to the 1.x series. <b>An image of mine</b> uses the one you pick: a copy is kept in calibre's
+settings folder, so the original file can be moved or deleted.</li>
+<li>As in 1.46, the image floats on the desktop and calibre writes its loading messages on it. The text can be
+black or white, top left or bottom centred. A PNG with a transparent background floats; very large images are
+made smaller to fit the screen.</li>
+<li><b>Show calibre's version</b> writes the version that is starting (for example "calibre 9.19") small in the
+top right corner of the image, in the text colour.</li>
+<li><b>Try it</b> shows it for a few seconds without restarting calibre.</li>
+<li>It does not show when Shift is held while calibre starts, with <i>No skin</i>, or when calibre's
+<i>Show splash screen at startup</i> (Look &amp; feel → Main interface) is off.</li>
 </ul>
 
 <h2 id="problems"><a name="problems"></a>If something goes wrong</h2>

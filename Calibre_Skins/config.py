@@ -16,7 +16,7 @@ try:
 except NameError:
     pass
 
-PLUGIN_VERSION = (1, 1, 8)
+PLUGIN_VERSION = (1, 1, 12)
 
 # The "current" skin is a plain dict so it can be saved, exported and
 # shared as JSON. See skins.DEFAULT_SKIN for every key.
@@ -35,6 +35,11 @@ prefs.defaults['page_layout_was_wide'] = False # calibre layout before that
 prefs.defaults['editor_splitter'] = None   # widths of the three editor columns
 prefs.defaults['editor_size'] = None       # editor window size
 prefs.defaults['imported_palettes'] = {}  # name -> colour tokens from .calibre-palette files
+prefs.defaults['splash_mode'] = 'calibre'   # startup splash: calibre, classic or custom
+prefs.defaults['splash_custom_file'] = ''   # the user's image, copied into calibre's settings folder
+prefs.defaults['splash_text_color'] = 'black'   # black or white
+prefs.defaults['splash_text_position'] = 'top_left'   # top_left (as calibre 1.46) or bottom_center
+prefs.defaults['splash_show_version'] = True   # calibre's version in the top right corner
 
 
 def current_skin():
@@ -77,6 +82,9 @@ class ConfigWidget(QWidget):
         b = QPushButton(_('Open the skin &editor...'))
         b.clicked.connect(self.open_editor)
         row.addWidget(b)
+        b = QPushButton(_('&Splash screen...'))
+        b.clicked.connect(self.open_splash)
+        row.addWidget(b)
         row.addStretch(1)
         lay.addLayout(row)
         lay.addStretch(1)
@@ -87,6 +95,10 @@ class ConfigWidget(QWidget):
         ac = gui.iactions.get('Calibre Skins') if gui is not None else None
         if ac is not None:
             ac.show_editor()
+
+    def open_splash(self):
+        from calibre_plugins.calibre_skins.splash_dialog import SplashDialog
+        SplashDialog(self).exec()
 
     def save_settings(self):
         prefs['enabled'] = self.enabled.isChecked()

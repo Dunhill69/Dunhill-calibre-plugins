@@ -166,6 +166,8 @@ DEFAULT_SKIN = dict(
     bl_soft_selection=True,   # accent tint instead of a solid block
     bl_hover=True,            # band over the whole hovered row
     bl_rounded=True,          # rounded corners on the book list box
+    bl_round_rows=True,       # selection and hover as rounded bands in the book list
+    dlg_round_lists=True,     # rounded box and selection for tables in dialogs
     bl_pill_size='normal',    # 'small', 'normal', 'large' (column title pills)
     bl_header_align='center', # 'left', 'center' (calibre's), 'right'
     bl_accent_bar=True,       # accent bar on the left of selected rows
@@ -194,7 +196,8 @@ TB_STYLES = [('card', 'Card'), ('calibre', "calibre's normal look")]
 TB_BOOL_KEYS = ('tb_icons', 'tb_accent_bar', 'tb_arrows', 'tb_find_top', 'tb_title')
 BD_BOOL_KEYS = ('bd_text', 'bd_header', 'bd_unjustify')
 CF_BOOL_KEYS = ('cf_rounded', 'cf_spine_titles', 'cf_spine_heights', 'cf_spine_round')
-BL_BOOL_KEYS = ('bl_soft_selection', 'bl_hover', 'bl_accent_bar', 'bl_two_line', 'bl_rounded')
+BL_BOOL_KEYS = ('bl_soft_selection', 'bl_hover', 'bl_accent_bar', 'bl_two_line', 'bl_rounded',
+                'bl_round_rows', 'dlg_round_lists')
 # choice keys: key -> [(value, label)], first value is the default
 VIEW_CHOICES = {
     'tb_counts': [('inline', 'Next to the name: "Authors (463)"'),
@@ -787,6 +790,8 @@ def build_qss(t, s):
     if s.get('window_bg') == 'grey':
         v['backdrop'] = backdrop_color(t)
         parts.append(_GREY_WINDOWS % v)
+    if s.get('dlg_round_lists', True):
+        parts.append(_DIALOG_LISTS % v)
     if s['scroll_style'] == 'classic':
         parts.append(_CLASSIC_SCROLL % v)
     if s['input_style'] == 'sunken':
@@ -801,6 +806,17 @@ def build_qss(t, s):
     if extra:
         parts.append('/* --- user QSS --- */\n' + extra)
     return MARK_BEGIN + '\n' + '\n'.join(parts) + '\n' + MARK_END
+
+
+# Tables and trees inside dialogs (Get plugins, Preferences...): a rounded
+# box with a little padding so the list stays inside the curve. The rounded
+# selection is drawn by dialog_lists.py.
+_DIALOG_LISTS = '''
+QDialog QTableView, QDialog QTreeView {
+    border: %(b_in)spx solid %(border_strong)s; border-radius: %(r_in)spx;
+    padding: 3px;
+}
+'''
 
 
 MARK_BEGIN = '/* >>> Calibre Skins >>> */'
@@ -1335,6 +1351,12 @@ class SkinEngine(object):
         except Exception:
             import traceback
             traceback.print_exc()
+        try:
+            from calibre_plugins.calibre_skins.dialog_lists import dialog_lists
+            dialog_lists.apply(self.gui, self.tokens, bool(self.skin.get('dlg_round_lists', True)))
+        except Exception:
+            import traceback
+            traceback.print_exc()
 
     def _remove_views(self):
         try:
@@ -1369,6 +1391,12 @@ class SkinEngine(object):
         try:
             from calibre_plugins.calibre_skins.bl_skin import bl_skin
             bl_skin.remove()
+        except Exception:
+            import traceback
+            traceback.print_exc()
+        try:
+            from calibre_plugins.calibre_skins.dialog_lists import dialog_lists
+            dialog_lists.remove()
         except Exception:
             import traceback
             traceback.print_exc()

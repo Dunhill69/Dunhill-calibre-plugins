@@ -392,6 +392,7 @@ class CalibreSkinsAction(InterfaceAction):
         m.addSeparator()
         m.addAction(get_icons('images/icon.png', 'Calibre Skins'),
                     _('&Customize skin...'), self.show_editor)
+        m.addAction(_('&Splash screen...'), self.show_splash_dialog)
         m.addAction(_('&Help'), self.show_help)
         m.addAction(_('&About Calibre Skins'), self.show_about)
 
@@ -413,6 +414,10 @@ class CalibreSkinsAction(InterfaceAction):
         from calibre_plugins.calibre_skins.editor import SkinEditor
         d = SkinEditor(self.gui, self)
         d.exec()
+
+    def show_splash_dialog(self):
+        from calibre_plugins.calibre_skins.splash_dialog import SplashDialog
+        SplashDialog(self.gui).exec()
 
     def show_help(self, parent=None):
         from calibre_plugins.calibre_skins.help import show_help
