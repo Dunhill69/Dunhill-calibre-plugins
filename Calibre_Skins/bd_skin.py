@@ -37,6 +37,23 @@ def _strip(css):
     return css.strip()
 
 
+def _guard(base):
+    """calibre's details CSS can be a user's own copy of book_details.css.
+    If that copy has a rule left open (a missing "}") everything after it,
+    our rules included, is swallowed by that rule. Close what is left open
+    and add a throwaway rule that absorbs any leftover parse error, so our
+    rules are read as written. The user's file is not changed."""
+    import re
+    clean = re.sub(r'/\*.*?\*/', '', base or '', flags=re.DOTALL)
+    depth = 0
+    for ch in clean:
+        if ch == '{':
+            depth += 1
+        elif ch == '}' and depth > 0:
+            depth -= 1
+    return '}' * depth + '\ncs-guard { }\n'
+
+
 def details_css(t, o=None):
     """Rich-text CSS for the header, the fields table and the comments."""
     from calibre_plugins.calibre_skins.skins import mix
@@ -905,7 +922,7 @@ QSplitter#%(n)s::handle { background: transparent; }
     def _set_css(self, bi, ours):
         doc = bi.document()
         base = _strip(doc.defaultStyleSheet())
-        bi.setDefaultStyleSheet(base + ('\n' + ours if ours else ''))
+        bi.setDefaultStyleSheet(base + ('\n' + _guard(base) + ours if ours else ''))
         self._rerender(bi)
 
     def _rerender(self, bi):
