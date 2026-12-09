@@ -793,6 +793,8 @@ def build_qss(t, s):
         face=t['subtle'],
     )
     v.setdefault('doc_text', t['text'])
+    # scroll handles a little darker than the borders, so they are easy to find
+    v['sb_handle'] = mix(t['border_strong'], t['muted'], 0.45)
     v['alt_base'] = mix(t['base'], t['subtle'], 0.6)
     parts = []
     if is_room(s['colors']):
@@ -896,10 +898,10 @@ QMenuBar::item:selected { background: %(hover)s; }
 QScrollBar:vertical { background: transparent; width: %(sb)spx; margin: 0; }
 QScrollBar:horizontal { background: transparent; height: %(sb)spx; margin: 0; }
 QScrollBar::handle:vertical {
-    background: %(border_strong)s; min-height: 30px; border-radius: %(sb_r)spx; margin: 2px;
+    background: %(sb_handle)s; min-height: 40px; border-radius: %(sb_r)spx; margin: 2px;
 }
 QScrollBar::handle:horizontal {
-    background: %(border_strong)s; min-width: 30px; border-radius: %(sb_r)spx; margin: 2px;
+    background: %(sb_handle)s; min-width: 40px; border-radius: %(sb_r)spx; margin: 2px;
 }
 QScrollBar::handle:hover { background: %(faint)s; }
 QScrollBar::handle:pressed { background: %(accent)s; }
@@ -1369,6 +1371,12 @@ class SkinEngine(object):
             import traceback
             traceback.print_exc()
         try:
+            from calibre_plugins.calibre_skins.scroll_jump import scroll_jump
+            scroll_jump.apply(self.gui)
+        except Exception:
+            import traceback
+            traceback.print_exc()
+        try:
             from calibre_plugins.calibre_skins.dialog_lists import dialog_lists
             dialog_lists.apply(self.gui, self.tokens, bool(self.skin.get('dlg_round_lists', True)))
         except Exception:
@@ -1408,6 +1416,12 @@ class SkinEngine(object):
         try:
             from calibre_plugins.calibre_skins.bl_skin import bl_skin
             bl_skin.remove()
+        except Exception:
+            import traceback
+            traceback.print_exc()
+        try:
+            from calibre_plugins.calibre_skins.scroll_jump import scroll_jump
+            scroll_jump.remove()
         except Exception:
             import traceback
             traceback.print_exc()
