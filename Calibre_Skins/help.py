@@ -162,6 +162,8 @@ chica, normal o grande. <b>Alineación del título:</b> centrado, a la izquierda
 <li><b>Títulos de dos o más palabras en dos líneas.</b> Si la columna es angosta, el título se
 abrevia con "...".</li>
 <li><b>Esquinas redondeadas.</b> Los colores de tus reglas de colores de columnas se respetan.</li>
+<li><b>Barra de desplazamiento.</b> Un clic en la barra de la lista salta directo a ese lugar: clic arriba de todo
+para volver al principio de la lista.</li>
 <li><b>Selección y resaltado como bandas redondeadas.</b> La fila elegida y la fila bajo el ratón se ven como
 bandas redondeadas con un pequeño margen, y la barra de acento queda dentro de la banda.</li>
 <li><b>Tablas y selección redondeadas también en los diálogos.</b> Las listas de ventanas como
@@ -393,6 +395,8 @@ large. <b>Title alignment:</b> centred, left or right.</li>
 <li><b>Titles of two or more words on two lines.</b> When the column is narrow the title is
 shortened with "...".</li>
 <li><b>Rounded corners.</b> The colours of your own column colouring rules are kept.</li>
+<li><b>Scroll bar.</b> A click on the list's scroll bar jumps straight to that spot: click at the very top to go
+back to the start of the list.</li>
 <li><b>Selection and highlight as rounded bands.</b> The selected row and the row under the mouse show as
 rounded bands with a small margin, and the accent bar sits inside the band.</li>
 <li><b>Rounded tables and selection in dialogs too.</b> Lists in windows such as <i>User plugins</i> or
