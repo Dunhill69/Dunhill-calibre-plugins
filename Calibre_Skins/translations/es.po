@@ -2,7 +2,7 @@
 # Dunhill, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Calibre Skins 1.1.20\n"
+"Project-Id-Version: Calibre Skins 1.1.21\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
