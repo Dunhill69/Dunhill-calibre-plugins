@@ -735,7 +735,13 @@ def glyph(kind, color, size=12):
             pa = QPainter(img)
             pa.setRenderHint(QPainter.RenderHint.Antialiasing, True)
             col = QColor(color)
-            if kind == 'dot':
+            if kind == 'vdots':
+                # three dots, one above the other (toolbar overflow button)
+                pa.setPen(Qt.PenStyle.NoPen)
+                pa.setBrush(col)
+                for fy in (0.24, 0.5, 0.76):
+                    pa.drawEllipse(QPointF(px / 2.0, px * fy), px * 0.09, px * 0.09)
+            elif kind == 'dot':
                 pa.setPen(Qt.PenStyle.NoPen)
                 pa.setBrush(col)
                 pa.drawEllipse(QPointF(px / 2.0, px / 2.0), px * 0.23, px * 0.23)
@@ -752,6 +758,21 @@ def glyph(kind, color, size=12):
         return path.replace('\\', '/')
     except Exception:
         return ''
+
+
+def _tb_ext(t):
+    """The button at the end of a toolbar too short for all its icons (the
+    one that shows the rest). With the skin's padding Qt's own arrow was
+    squeezed out of sight, so it gets no padding and its own three dots."""
+    p = glyph('vdots', t['text'], 16)
+    icon = ('qproperty-icon: url("%s");' % p) if p else ''
+    return '''
+QToolButton#qt_toolbar_ext_button {
+    %s padding: 0px; margin: 0px; border: none; min-width: 14px;
+    background: transparent; border-radius: %dpx;
+}
+QToolButton#qt_toolbar_ext_button:hover { background: %s; }
+''' % (icon, 6, t.get('hover') or t.get('subtle', 'transparent'))
 
 
 def _img(kind, color, size=12):
@@ -788,6 +809,7 @@ def build_qss(t, s):
         img_up_small=_img('up', t['muted'], 10),
         img_right=_img('right', t['muted'], 12),
         img_tb_menu=_img('down', t['muted'], 10),
+        tb_ext=_tb_ext(t),
         in_border=('2px inset %s' % t['subtle'] if s['input_style'] == 'sunken'
                    else '%dpx solid %s' % (max(1, b), t['border_strong'])),
         face=t['subtle'],
@@ -1209,6 +1231,7 @@ QToolButton::menu-indicator {
     %(img_tb_menu)s width: 9px; height: 9px;
     subcontrol-origin: padding; subcontrol-position: center right; right: 4px;
 }
+%(tb_ext)s
 '''
 
 _TOOLBARS = {
