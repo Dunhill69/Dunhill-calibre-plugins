@@ -360,7 +360,7 @@ class TagBrowserSkin(object):
             return
         self._connect_once(tv)
         for step in (self._apply_card, self._apply_layout, self._apply_delegate,
-                     self._apply_icons):
+                     self._apply_icons, self._apply_text_color):
             try:
                 step(tbw, tv)
             except Exception:
@@ -373,7 +373,7 @@ class TagBrowserSkin(object):
         if tbw is None or tv is None:
             self.applied = False
             return
-        for step in (self._remove_icons, self._remove_delegate,
+        for step in (self._remove_text_color, self._remove_icons, self._remove_delegate,
                      self._remove_layout, self._remove_card):
             try:
                 step(tbw, tv)
@@ -442,17 +442,23 @@ QTreeView::item:selected {
                 rim_b='rgba(255,255,255,%d)' % (60 if light else 25)))
         if o.get('glass'):
             # the band under the mouse is what you see most in the Tag browser:
-            # glass too. In a dark calibre it stays light, because calibre paints
-            # the hovered text black there
-            base_h = mix(t['accent'], '#ffffff', 0.62) if dark_app else mix(t['base'], t['accent'], 0.22)
+            # the same glass as the book list selection, a little softer. The
+            # hovered text keeps its colour (see _apply_text_color)
+            from calibre_plugins.calibre_skins.skins import _rgb as _rgb2
+            sel2 = '%d,%d,%d' % _rgb2(t.get('select') or t['accent'])
+            light2 = t['mode'] == 'light'
             parts.append("""
 QTreeView::item:hover:!selected {
+    color: %(text)s;
     background: qradialgradient(cx:0.5, cy:1.3, radius:1.1, fx:0.5, fy:1.05,
-        stop:0 rgba(255,255,255,230), stop:0.35 %(h)s, stop:0.75 %(h)s, stop:1 %(top)s);
+        stop:0 rgba(255,255,255,%(glow)d), stop:0.35 rgba(%(sel)s,95),
+        stop:0.7 rgba(%(sel)s,65), stop:1 rgba(255,255,255,%(sheen)d));
     border: 1px solid;
-    border-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255,255,255,240), stop:1 %(edge)s);
+    border-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255,255,255,%(rim)d),
+        stop:1 rgba(255,255,255,%(rimb)d));
 }
-""" % dict(h=base_h, top=mix(base_h, '#ffffff', 0.55), edge=mix(base_h, '#000000', 0.18)))
+""" % dict(text=t['text'], sel=sel2, glow=140 if light2 else 60, sheen=130 if light2 else 40,
+               rim=220 if light2 else 110, rimb=50 if light2 else 20))
         if o['accent_bar']:
             parts.append("""
 QTreeView::item:selected {
@@ -677,6 +683,32 @@ QFrame#%(name)s QLabel#calibre_skins_tb_title {
         painter.setPen(QColor(t['text']))
         painter.drawText(rect, int(Qt.AlignmentFlag.AlignCenter), count)
         painter.restore()
+
+    def _apply_text_color(self, tbw, tv):
+        """With a glass hover band in the selection colour, the hovered text
+        keeps the normal text colour. calibre turns it black in a dark theme
+        (made for its own light hover band), which would not read on a dark
+        glass band. Only this delegate instance is touched; removed with the
+        skin."""
+        d = tv.itemDelegate()
+        if d is None or not hasattr(d, 'text_color'):
+            return
+        if not self.opts.get('glass'):
+            self._remove_text_color(tbw, tv)
+            return
+        if 'text_color' not in d.__dict__:
+            from qt.core import QPalette
+
+            def text_color(hover, palette):
+                return palette.color(QPalette.ColorRole.WindowText)
+            d.text_color = text_color
+            tv.viewport().update()
+
+    def _remove_text_color(self, tbw, tv):
+        d = tv.itemDelegate()
+        if d is not None and 'text_color' in d.__dict__:
+            del d.text_color
+            tv.viewport().update()
 
     def _remove_delegate(self, tbw, tv):
         d = tv.itemDelegate()
