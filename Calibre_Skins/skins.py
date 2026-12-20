@@ -157,6 +157,7 @@ DEFAULT_SKIN = dict(
     bd_layout='list',         # 'list' (fields in a list) or 'cards' (Reading Nook-like)
     bd_tag_style='pill',      # 'pill', 'pill_solid', 'soft', 'solid', 'hashtag', 'dots', 'plain'
     bd_stars='gold',          # 'gold', 'accent', 'normal'
+    bd_series_num='link',     # series number: 'link' (like the name), 'accent', 'text', 'muted'
     bd_comments_font='normal',  # 'normal', 'serif'
     bd_comments_size='normal',  # 'normal', 'large'
     bd_shadow='soft',         # 'off', 'soft', 'strong'
@@ -239,6 +240,8 @@ VIEW_CHOICES = {
                      ('dots', 'Separated by dots: Essay · History'),
                      ('plain', "Separated by commas, as in calibre")],
     'bd_stars': [('gold', 'Gold'), ('accent', 'Accent colour'), ('normal', 'Text colour')],
+    'bd_series_num': [('link', 'Same colour as the series name'), ('accent', 'Accent colour'),
+                      ('text', 'Text colour'), ('muted', 'Soft, like the field names')],
     'bd_comments_font': [('normal', "calibre's font"), ('serif', 'Serif (book-like)')],
     'bd_comments_size': [('normal', 'Normal'), ('large', 'Larger')],
     'bd_shadow': [('soft', 'Soft'), ('strong', 'Strong'), ('off', 'None')],

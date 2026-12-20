@@ -135,6 +135,15 @@ a.cs-fmt { background-color: %(fmt)s; color: %(fmt_text)s; font-weight: 600; }
     stars = o.get('stars', 'gold')
     if stars != 'normal':
         css.append('td.rating, span.rating { color: %s; }' % ('#e0a526' if stars == 'gold' else link))
+    num = o.get('series_num', 'link')
+    if num != 'link':
+        # the number ("II of") in another colour of the palette; the field
+        # name keeps its own colour
+        col = {'accent': t['accent'], 'text': t.get('doc_text', t['text']),
+               'muted': t['muted']}.get(num, link)
+        css.append('tr.datatype_series td { color: %s; }\n'
+                   'tr.datatype_series td.title { color: %s; }\n'
+                   'tr.datatype_series a, .series_name { color: %s; }' % (col, t['muted'], link))
     if o.get('comments_font') == 'serif':
         css.append('.comments { font-family: "Georgia", "Noto Serif", "DejaVu Serif", serif; }')
     if o.get('comments_size') == 'large':
@@ -814,6 +823,7 @@ class BookDetailsSkin(object):
                          layout=skin.get('bd_layout', 'list'),
                          tag_style=skin.get('bd_tag_style', 'soft'),
                          stars=skin.get('bd_stars', 'gold'),
+                         series_num=skin.get('bd_series_num', 'link'),
                          comments_font=skin.get('bd_comments_font', 'normal'),
                          comments_size=skin.get('bd_comments_size', 'normal'),
                          shadow=skin.get('bd_shadow', 'soft'),
