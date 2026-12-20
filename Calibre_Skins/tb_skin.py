@@ -440,6 +440,19 @@ QTreeView::item:selected {
                 text=t['text'], sel=sel, glow=170 if light else 80, sheen=150 if light else 50,
                 rim_t='rgba(255,255,255,%d)' % (235 if light else 130),
                 rim_b='rgba(255,255,255,%d)' % (60 if light else 25)))
+        if o.get('glass'):
+            # the band under the mouse is what you see most in the Tag browser:
+            # glass too. In a dark calibre it stays light, because calibre paints
+            # the hovered text black there
+            base_h = mix(t['accent'], '#ffffff', 0.62) if dark_app else mix(t['base'], t['accent'], 0.22)
+            parts.append("""
+QTreeView::item:hover:!selected {
+    background: qradialgradient(cx:0.5, cy:1.3, radius:1.1, fx:0.5, fy:1.05,
+        stop:0 rgba(255,255,255,230), stop:0.35 %(h)s, stop:0.75 %(h)s, stop:1 %(top)s);
+    border: 1px solid;
+    border-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255,255,255,240), stop:1 %(edge)s);
+}
+""" % dict(h=base_h, top=mix(base_h, '#ffffff', 0.55), edge=mix(base_h, '#000000', 0.18)))
         if o['accent_bar']:
             parts.append("""
 QTreeView::item:selected {
