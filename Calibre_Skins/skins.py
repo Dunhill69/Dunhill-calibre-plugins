@@ -1087,6 +1087,11 @@ def glass_tokens(t):
     from the user's palette): a translucent body lit from the top, a bright
     rim fading downwards and a glow at the foot, tinted with the accent."""
     light = t['mode'] == 'light'
+    # solid version of the pane for the toolbar: when a crowded toolbar is
+    # unfolded (the three dots) or dragged off, it floats over the window and
+    # a translucent background would let what is behind show through
+    solid = dict(gl_bar_t=mix(t['window'], '#ffffff', 0.45 if light else 0.07),
+                 gl_bar_b=mix(t['window'], t['accent'], 0.07 if light else 0.10))
     acc = '%d,%d,%d' % _rgb(t['accent'])
     sel = '%d,%d,%d' % _rgb(t['select'])
     base = '%d,%d,%d' % _rgb(t['base'])
@@ -1100,7 +1105,7 @@ def glass_tokens(t):
             gl_pane_t='rgba(255,255,255,120)', gl_pane_b='rgba(%s,60)' % base,
             gl_in_t='rgba(%s,55)' % edge, gl_in_b='rgba(255,255,255,170)',
             gl_sel_t='rgba(%s,150)' % sel, gl_sel_b='rgba(%s,90)' % sel,
-        )
+            **solid)
     return dict(
         gl_top='rgba(255,255,255,46)', gl_bot='rgba(%s,34)' % acc,
         gl_mid='rgba(255,255,255,16)', gl_glow='rgba(255,255,255,90)',
@@ -1109,7 +1114,7 @@ def glass_tokens(t):
         gl_pane_t='rgba(255,255,255,22)', gl_pane_b='rgba(255,255,255,6)',
         gl_in_t='rgba(0,0,0,60)', gl_in_b='rgba(255,255,255,20)',
         gl_sel_t='rgba(%s,140)' % sel, gl_sel_b='rgba(%s,80)' % sel,
-    )
+        **solid)
 
 
 # A body lit from the top with a glow at the foot: a radial gradient whose
@@ -1369,7 +1374,8 @@ _TOOLBARS = {
     'card': ('QToolBar { background: %(base)s; border-bottom: 1px solid %(border)s; }'
              + _TB_COMMON),
     'tinted': 'QToolBar { background: %(subtle)s; }' + _TB_COMMON,
-    'glass': ('QToolBar { background: PANE; border-bottom: 1px solid %(gl_rim_t)s; }'
+    'glass': ('QToolBar { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, '
+              'stop:0 %(gl_bar_t)s, stop:1 %(gl_bar_b)s); border-bottom: 1px solid %(gl_rim_t)s; }'
               + _TB_COMMON + '''
 QToolButton:hover { background: BODY; border: 1px solid; border-color: RIM; }
 QToolButton:pressed, QToolButton:checked { background: PRESSED; border: 1px solid; border-color: RIM; }
