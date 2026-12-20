@@ -923,6 +923,7 @@ class SkinEditor(QDialog):
         self.window_bg = QComboBox(w)
         self.window_bg.addItem(_('Room colour'), 'room')
         self.window_bg.addItem(_('Grey, with the panels in the room colour'), 'grey')
+        self.window_bg.addItem(_('Soft gradient in the palette colours (shows off glass)'), 'gradient')
         self.window_bg.currentIndexChanged.connect(self.changed)
         f.addRow(_('Window background:'), self.window_bg)
 

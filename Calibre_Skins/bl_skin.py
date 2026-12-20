@@ -145,10 +145,10 @@ QTableCornerButton::section { background: %(base)s; border: none;
     return '\n'.join(parts)
 
 
-def paint_round_rows(p, view, model, w, h, tk, hover, bar):
+def paint_round_rows(p, view, model, w, h, tk, hover, bar, glass=False):
     """Selected rows as rounded bands in the palette's selection colour, the
     hovered row as a softer one, and the accent bar inside the band."""
-    from qt.core import QColor, QModelIndex, QPainter, QRectF, Qt
+    from qt.core import QColor, QLinearGradient, QModelIndex, QPainter, QPen, QRadialGradient, QRectF, Qt
     p.setRenderHint(QPainter.RenderHint.Antialiasing, True)
     p.setPen(Qt.PenStyle.NoPen)
     sm = view.selectionModel()
@@ -175,14 +175,58 @@ def paint_round_rows(p, view, model, w, h, tk, hover, bar):
         rh = view.rowHeight(row)
         r = QRectF(2, y + 1, w - 4, rh - 2)
         rad = min(10.0, r.height() / 2.0)
-        p.setBrush(sel if selected else hov)
-        p.drawRoundedRect(r, rad, rad)
+        if glass and selected:
+            _glass_band(p, r, rad, sel, tk)
+        else:
+            p.setBrush(sel if selected else hov)
+            p.drawRoundedRect(r, rad, rad)
         if selected and bar:
             # a short, soft mark: a full-height bar read like a text cursor
             acc.setAlpha(140)
             p.setBrush(acc)
             bh = max(4.0, r.height() * 0.45)
             p.drawRoundedRect(QRectF(r.x() + 4, r.center().y() - bh / 2.0, 2.5, bh), 1.25, 1.25)
+
+
+def _glass_band(p, r, rad, sel, tk):
+    """A selected row as a strip of glass: the palette's selection colour,
+    lit from the top, a bright rim fading downwards and a glow at the foot."""
+    from qt.core import QColor, QLinearGradient, QPen, QRadialGradient, Qt
+    light = tk.get('mode') == 'light'
+    top, bottom = QColor(sel), QColor(sel)
+    top.setAlpha(70)
+    bottom.setAlpha(105)
+    g = QLinearGradient(r.topLeft(), r.bottomLeft())
+    g.setColorAt(0, top)
+    g.setColorAt(1, bottom)
+    p.setPen(Qt.PenStyle.NoPen)
+    p.setBrush(g)
+    p.drawRoundedRect(r, rad, rad)
+    # sheen on the upper half
+    sheen = QLinearGradient(r.topLeft(), r.bottomLeft())
+    sheen.setColorAt(0, QColor(255, 255, 255, 120 if light else 60))
+    sheen.setColorAt(0.5, QColor(255, 255, 255, 0))
+    p.setBrush(sheen)
+    p.drawRoundedRect(r, rad, rad)
+    # glow at the foot
+    c = r.center()
+    glow = QRadialGradient(c.x(), r.bottom() + 2, r.width() * 0.28)
+    glow.setColorAt(0, QColor(255, 255, 255, 150 if light else 80))
+    glow.setColorAt(1, QColor(255, 255, 255, 0))
+    p.save()
+    p.setClipRect(r)
+    p.setBrush(glow)
+    p.drawRoundedRect(r, rad, rad)
+    p.restore()
+    # rim
+    rim = QLinearGradient(r.topLeft(), r.bottomLeft())
+    rim.setColorAt(0, QColor(255, 255, 255, 230 if light else 130))
+    rim.setColorAt(1, QColor(255, 255, 255, 50 if light else 25))
+    pen = QPen(rim, 1.2)
+    p.setPen(pen)
+    p.setBrush(Qt.BrushStyle.NoBrush)
+    p.drawRoundedRect(r.adjusted(0.6, 0.6, -0.6, -0.6), rad, rad)
+    p.setPen(Qt.PenStyle.NoPen)
 
 
 def _make_overlay_class():
@@ -260,7 +304,7 @@ def _make_overlay_class():
             hover = self.skin.hover_row
             if o.get('round_rows'):
                 paint_round_rows(p, view, model, w, self.height(), tk, hover if o['hover'] else -1,
-                                 o['accent_bar'] and self.draw_bar)
+                                 o['accent_bar'] and self.draw_bar, glass=o.get('glass', False))
                 p.end()
                 return
             if o['hover'] and hover >= 0:
@@ -523,6 +567,7 @@ class BookListSkin(object):
                          two_line=skin.get('bl_two_line', True),
                          rounded=skin.get('bl_rounded', True),
                          round_rows=skin.get('bl_round_rows', True),
+                         glass=skin.get('button_style') == 'glass',
                          pill_size=skin.get('bl_pill_size', 'normal'),
                          align=skin.get('bl_header_align', 'center'),
                          radius=min(int(skin.get('radius', 8)), 14) + 4,

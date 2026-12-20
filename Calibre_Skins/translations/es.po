@@ -2,7 +2,7 @@
 # Dunhill, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Calibre Skins 1.1.21\n"
+"Project-Id-Version: Calibre Skins 1.1.22\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1372,3 +1372,15 @@ msgstr "Del alto de su repisa"
 
 msgid "Larger, over the shelf above"
 msgstr "Más grande, sobre la repisa de arriba"
+
+msgid "Glass"
+msgstr "Cristal"
+
+msgid "Calibre colours, glass"
+msgstr "Colores de calibre, cristal"
+
+msgid "%s, gradient windows"
+msgstr "%s, ventanas con degradado"
+
+msgid "Soft gradient in the palette colours (shows off glass)"
+msgstr "Degradado suave con los colores de la paleta (luce el cristal)"
