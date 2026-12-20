@@ -94,8 +94,12 @@ paleta nueva y conserva la forma y las vistas.</li>
 
 <h2 id="forma"><a name="forma"></a>Forma</h2>
 <ul>
-<li><b>Forma base:</b> redondeada, suave, píldora, plana, clásica o compacta. Al tocar
+<li><b>Forma base:</b> redondeada, suave, píldora, plana, clásica, compacta o <b>cristal</b>. Al tocar
 cualquier medida pasa a <i>Personalizada</i>.</li>
+<li><b>Cristal:</b> botones, pestañas, barra de herramientas, deslizadores, casillas y la selección de la lista
+como vidrio esmerilado: cuerpo translúcido iluminado desde arriba, canto brillante y un resplandor al pie.
+Todos los colores salen de tu paleta. Se luce más con el <b>fondo de las ventanas</b> en <i>degradado suave
+con los colores de la paleta</i>. Es un vidrio pintado: Qt no puede desenfocar lo que hay detrás.</li>
 <li><b>Redondeo de esquinas, relleno de los botones, grosor del borde y ancho de las barras de
 desplazamiento.</b></li>
 <li><b>Botones, Barra de herramientas, Pestañas, Campos de texto y Barras de desplazamiento:</b>
@@ -333,8 +337,12 @@ to the new palette and keeps its shape and views.</li>
 
 <h2 id="shape"><a name="shape"></a>Shape</h2>
 <ul>
-<li><b>Base shape:</b> rounded, soft, pill, flat, classic or compact. Changing any measure
+<li><b>Base shape:</b> rounded, soft, pill, flat, classic, compact or <b>glass</b>. Changing any measure
 switches it to <i>Custom</i>.</li>
+<li><b>Glass:</b> buttons, tabs, toolbar, sliders, check boxes and the book list selection as frosted glass:
+a translucent body lit from the top, a bright rim and a glow at the foot. Every colour comes from your
+palette. It looks best with the <b>window background</b> set to <i>soft gradient in the palette colours</i>.
+It is painted glass: Qt cannot blur what lies behind.</li>
 <li><b>Corner radius, button padding, border width, scrollbar width.</b></li>
 <li><b>Buttons, Toolbar, Tabs, Text fields and Scrollbars:</b> the style of each.</li>
 <li><b>Own font:</b> a font for buttons, menus, fields and labels.</li>

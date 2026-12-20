@@ -99,20 +99,23 @@ SHAPES = {
     'compact': dict(label='Compact', radius=5, pad_v=2, pad_h=8, border=1,
                     scrollbar=8, button_style='outline', toolbar_style='card',
                     tab_style='underline', input_style='flat', scroll_style='modern'),
+    'glass': dict(label='Glass', radius=14, pad_v=6, pad_h=18, border=1,
+                  scrollbar=10, button_style='glass', toolbar_style='glass',
+                  tab_style='pill', input_style='flat', scroll_style='modern'),
 }
 
-SHAPE_ORDER = ['rounded', 'soft', 'pill', 'flat', 'classic', 'compact']
+SHAPE_ORDER = ['rounded', 'soft', 'pill', 'flat', 'classic', 'compact', 'glass']
 SHAPE_KEYS = ('radius', 'pad_v', 'pad_h', 'border', 'scrollbar',
               'button_style', 'toolbar_style', 'tab_style', 'input_style',
               'scroll_style')
 
 BUTTON_STYLES = [('outline', 'Outline'), ('filled', 'Filled'),
                  ('flat', 'Flat'), ('raised', 'Raised (relief)'),
-                 ('bevel', 'Bevel (retro)')]
+                 ('bevel', 'Bevel (retro)'), ('glass', 'Glass')]
 INPUT_STYLES = [('flat', 'Flat border'), ('sunken', 'Sunken (retro)')]
 SCROLL_STYLES = [('modern', 'Slim and rounded'), ('classic', 'Classic with relief')]
 TOOLBAR_STYLES = [('plain', 'Transparent'), ('card', 'Card with bottom line'),
-                  ('tinted', 'Tinted')]
+                  ('tinted', 'Tinted'), ('glass', 'Glass')]
 TAB_STYLES = [('underline', 'Underline'), ('pill', 'Pill'),
               ('classic', 'Classic tabs')]
 
@@ -267,6 +270,8 @@ PRESET_SKINS = [
     make_skin('Calibre colours, soft', 'calibre', 'soft', group='calibre'),
     dict(make_skin('Calibre colours, grey windows', 'calibre', 'soft', group='calibre'),
          window_bg='grey'),
+    dict(make_skin('Calibre colours, glass', 'calibre', 'glass', group='calibre'),
+         window_bg='gradient'),
     # colour rooms: the skin brings its own colours
     make_skin('Walnut', 'walnut', 'rounded'),
     make_skin('Briar', 'briar', 'classic'),
@@ -287,6 +292,8 @@ def preset_label(sk):
     shape = shape_label(sk['shape'])
     if sk.get('window_bg') == 'grey':
         shape = _('%s, grey windows') % shape
+    elif sk.get('window_bg') == 'gradient':
+        shape = _('%s, gradient windows') % shape
     return '%s  ·  %s' % (room_label(sk['colors']), shape)
 
 
@@ -308,7 +315,7 @@ def normalize(skin):
         out['colors'] = 'calibre'
     if not isinstance(out.get('custom_name'), str):
         out['custom_name'] = ''
-    if out.get('window_bg') not in ('room', 'grey'):
+    if out.get('window_bg') not in ('room', 'grey', 'gradient'):
         out['window_bg'] = 'room'
     for k, (lo, hi) in LIMITS.items():
         try:
@@ -815,6 +822,7 @@ def build_qss(t, s):
         face=t['subtle'],
     )
     v.setdefault('doc_text', t['text'])
+    v.update(glass_tokens(t))
     # scroll handles a little darker than the borders, so they are easy to find
     v['sb_handle'] = mix(t['border_strong'], t['muted'], 0.45)
     v['alt_base'] = mix(t['base'], t['subtle'], 0.6)
@@ -829,6 +837,12 @@ def build_qss(t, s):
     if s.get('window_bg') == 'grey':
         v['backdrop'] = backdrop_color(t)
         parts.append(_GREY_WINDOWS % v)
+    elif s.get('window_bg') == 'gradient':
+        v['grad_a'] = mix(t['window'], t['accent'], 0.20 if t['mode'] == 'light' else 0.16)
+        v['grad_b'] = mix(t['window'], t['select'], 0.24 if t['mode'] == 'light' else 0.18)
+        parts.append(_GRADIENT_WINDOWS % v)
+    if s['button_style'] == 'glass':
+        parts.append(_GLASS_CONTROLS % v)
     if s.get('dlg_round_lists', True):
         parts.append(_DIALOG_LISTS % v)
     if s['scroll_style'] == 'classic':
@@ -1065,6 +1079,102 @@ QStatusBar { border-top: 1px solid %(border)s; }
 QStatusBar::item { border: none; }
 '''
 
+def glass_tokens(t):
+    """Colours for the glass look, all taken from the skin's tokens (that is,
+    from the user's palette): a translucent body lit from the top, a bright
+    rim fading downwards and a glow at the foot, tinted with the accent."""
+    light = t['mode'] == 'light'
+    acc = '%d,%d,%d' % _rgb(t['accent'])
+    sel = '%d,%d,%d' % _rgb(t['select'])
+    base = '%d,%d,%d' % _rgb(t['base'])
+    edge = '%d,%d,%d' % _rgb(mix(t['border_strong'], t['accent'], 0.25))
+    if light:
+        return dict(
+            gl_top='rgba(255,255,255,200)', gl_bot='rgba(%s,40)' % acc,
+            gl_mid='rgba(%s,150)' % base, gl_glow='rgba(255,255,255,245)',
+            gl_rim_t='rgba(255,255,255,250)', gl_rim_b='rgba(%s,200)' % edge,
+            gl_hover='rgba(255,255,255,235)', gl_press='rgba(%s,70)' % acc,
+            gl_pane_t='rgba(255,255,255,120)', gl_pane_b='rgba(%s,60)' % base,
+            gl_in_t='rgba(%s,55)' % edge, gl_in_b='rgba(255,255,255,170)',
+            gl_sel_t='rgba(%s,150)' % sel, gl_sel_b='rgba(%s,90)' % sel,
+        )
+    return dict(
+        gl_top='rgba(255,255,255,46)', gl_bot='rgba(%s,34)' % acc,
+        gl_mid='rgba(255,255,255,16)', gl_glow='rgba(255,255,255,90)',
+        gl_rim_t='rgba(255,255,255,120)', gl_rim_b='rgba(255,255,255,28)',
+        gl_hover='rgba(255,255,255,70)', gl_press='rgba(%s,70)' % acc,
+        gl_pane_t='rgba(255,255,255,22)', gl_pane_b='rgba(255,255,255,6)',
+        gl_in_t='rgba(0,0,0,60)', gl_in_b='rgba(255,255,255,20)',
+        gl_sel_t='rgba(%s,140)' % sel, gl_sel_b='rgba(%s,80)' % sel,
+    )
+
+
+# A body lit from the top with a glow at the foot: a radial gradient whose
+# centre sits just below the bottom edge.
+_GLASS_BODY = ('qradialgradient(cx:0.5, cy:1.25, radius:1.05, fx:0.5, fy:1.02, '
+               'stop:0 %(gl_glow)s, stop:0.30 %(gl_bot)s, stop:0.62 %(gl_mid)s, stop:1 %(gl_top)s)')
+_GLASS_BODY_HOVER = ('qradialgradient(cx:0.5, cy:1.25, radius:1.05, fx:0.5, fy:1.02, '
+                     'stop:0 %(gl_glow)s, stop:0.30 %(gl_bot)s, stop:0.62 %(gl_mid)s, stop:1 %(gl_hover)s)')
+_GLASS_PRESSED = ('qlineargradient(x1:0, y1:0, x2:0, y2:1, '
+                  'stop:0 %(gl_press)s, stop:1 %(gl_top)s)')
+_GLASS_RIM = ('qlineargradient(x1:0, y1:0, x2:0, y2:1, '
+              'stop:0 %(gl_rim_t)s, stop:1 %(gl_rim_b)s)')
+_GLASS_PANE = ('qlineargradient(x1:0, y1:0, x2:0, y2:1, '
+               'stop:0 %(gl_pane_t)s, stop:1 %(gl_pane_b)s)')
+_GLASS_INSET = ('qlineargradient(x1:0, y1:0, x2:0, y2:1, '
+                'stop:0 %(gl_in_t)s, stop:1 %(gl_in_b)s)')
+_GLASS_SEL = ('qlineargradient(x1:0, y1:0, x2:0, y2:1, '
+              'stop:0 %(gl_sel_t)s, stop:1 %(gl_sel_b)s)')
+
+_GLASS_CONTROLS = ('''
+/* ---- glass ---- */
+QTabBar::tab:selected, QToolButton:checked {
+    background: BODY; border: 1px solid; border-color: RIM;
+}
+QTabBar::tab:hover:!selected { background: PANE; }
+QTabWidget::pane, QGroupBox {
+    background: PANE; border: 1px solid; border-color: RIM;
+}
+QLineEdit, QComboBox, QAbstractSpinBox {
+    background: INSET; border: 1px solid; border-color: RIM;
+}
+QLineEdit:focus, QComboBox:focus, QAbstractSpinBox:focus { border-color: %(accent)s; }
+QComboBox QAbstractItemView { background: %(base)s; }
+QCheckBox::indicator:unchecked, QRadioButton::indicator:unchecked {
+    background: BODY; border: 1px solid; border-color: RIM;
+}
+QSlider::groove:horizontal, QSlider::groove:vertical {
+    background: INSET; border: 1px solid; border-color: RIM;
+}
+QSlider::groove:horizontal { height: 8px; border-radius: 5px; }
+QSlider::groove:vertical { width: 8px; border-radius: 5px; }
+QSlider::sub-page:horizontal { background: SEL; border-radius: 5px; }
+QSlider::add-page:vertical { background: SEL; border-radius: 5px; }
+QSlider::handle:horizontal, QSlider::handle:vertical {
+    background: BODY; border: 1px solid; border-color: RIM;
+}
+QSlider::handle:horizontal { width: 26px; height: 16px; margin: -5px 0; border-radius: 9px; }
+QSlider::handle:vertical { width: 16px; height: 26px; margin: 0 -5px; border-radius: 9px; }
+QSlider::handle:hover { background: BODY_HOVER; }
+QProgressBar { background: INSET; border: 1px solid; border-color: RIM; }
+QProgressBar::chunk { background: SEL; border-radius: %(r_in)spx; }
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: BODY; border: 1px solid; border-color: RIM;
+}
+QMenu { background: %(base)s; border: 1px solid; border-color: RIM; }
+''').replace('BODY_HOVER', _GLASS_BODY_HOVER).replace('BODY', _GLASS_BODY).replace(
+    'RIM', _GLASS_RIM).replace('PANE', _GLASS_PANE).replace('INSET', _GLASS_INSET).replace(
+    'SEL', _GLASS_SEL)
+
+_GRADIENT_WINDOWS = '''
+/* windows with a soft gradient in the palette's colours, so glass shows */
+QMainWindow, QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 %(grad_a)s, stop:1 %(grad_b)s);
+}
+QStatusBar { background: transparent; }
+'''
+
+
 _BTN_COMMON = '''
 QPushButton { padding: %(pv)spx %(ph)spx; border-radius: %(r)spx; min-height: 1.2em; }
 QPushButton:default, QPushButton[default="true"] {
@@ -1124,6 +1234,23 @@ QPushButton:pressed, QPushButton:checked {
 QPushButton:focus { border-color: %(accent)s; }
 ''' + _BTN_COMMON,
 }
+
+_BUTTONS['glass'] = ('''
+QPushButton {
+    color: %(text)s; background: BODY;
+    border: %(b_in)spx solid; border-color: RIM;
+}
+QPushButton:hover { background: BODY_HOVER; border-color: %(accent)s; }
+QPushButton:pressed, QPushButton:checked { background: PRESSED; }
+QPushButton:focus { border-color: %(accent)s; }
+''' + _BTN_COMMON + '''
+QPushButton:default, QPushButton[default="true"] {
+    color: %(on_accent)s; border: %(b_in)spx solid; border-color: RIM;
+    background: qradialgradient(cx:0.5, cy:1.25, radius:1.05, fx:0.5, fy:1.02,
+                stop:0 %(gl_glow)s, stop:0.35 %(accent)s, stop:1 %(accent_hover)s);
+}
+''').replace('BODY_HOVER', _GLASS_BODY_HOVER).replace('BODY', _GLASS_BODY).replace(
+    'RIM', _GLASS_RIM).replace('PRESSED', _GLASS_PRESSED)
 
 _BUTTONS['bevel'] = '''
 QPushButton {
@@ -1239,6 +1366,13 @@ _TOOLBARS = {
     'card': ('QToolBar { background: %(base)s; border-bottom: 1px solid %(border)s; }'
              + _TB_COMMON),
     'tinted': 'QToolBar { background: %(subtle)s; }' + _TB_COMMON,
+    'glass': ('QToolBar { background: PANE; border-bottom: 1px solid %(gl_rim_t)s; }'
+              + _TB_COMMON + '''
+QToolButton:hover { background: BODY; border: 1px solid; border-color: RIM; }
+QToolButton:pressed, QToolButton:checked { background: PRESSED; border: 1px solid; border-color: RIM; }
+QToolButton#qt_toolbar_ext_button:hover { border: none; }
+''').replace('BODY', _GLASS_BODY).replace('RIM', _GLASS_RIM).replace(
+        'PANE', _GLASS_PANE).replace('PRESSED', _GLASS_PRESSED),
 }
 
 _TABS = {
