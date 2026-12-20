@@ -146,6 +146,8 @@ DEFAULT_SKIN = dict(
     tb_icon_set='line',       # 'line', 'duotone' or 'badge'
     tb_counts='inline',       # 'right' (calibre), 'inline' "Authors (463)", 'pill'
     tb_density='normal',      # 'compact', 'normal', 'comfortable'
+    tb_selection='auto',      # 'auto' (glass with the Glass shape), 'glass', 'flat'
+    bl_selection='auto',      # same, for the book list
     tb_accent_bar=True,       # accent bar on the left of the selected row
     tb_arrows=True,           # our own thin expand arrows
     tb_find_top=True,         # find box on top, always visible
@@ -224,6 +226,10 @@ VIEW_CHOICES = {
     'bd_align': [('auto', 'Automatic (the best for each layout)'), ('left', 'Everything left'),
                  ('right', 'Values on the right'), ('calibre', "Like calibre (names on the right)")],
     'bl_pill_size': [('small', 'Small'), ('normal', 'Normal'), ('large', 'Large')],
+    'tb_selection': [('auto', 'Glass with the Glass shape, plain otherwise'), ('glass', 'Always glass'),
+                     ('flat', 'Always plain')],
+    'bl_selection': [('auto', 'Glass with the Glass shape, plain otherwise'), ('glass', 'Always glass'),
+                     ('flat', 'Always plain')],
     'bl_header_align': [('center', "Centred (calibre's)"), ('left', 'Left'), ('right', 'Right')],
     'tb_icon_set': [('line', 'Thin line'), ('duotone', 'Duotone (soft fill)'),
                     ('badge', 'Colour badges')],

@@ -188,6 +188,15 @@ def paint_round_rows(p, view, model, w, h, tk, hover, bar, glass=False):
             p.drawRoundedRect(QRectF(r.x() + 4, r.center().y() - bh / 2.0, 2.5, bh), 1.25, 1.25)
 
 
+def _wants_glass(skin, key):
+    mode = skin.get(key, 'auto')
+    if mode == 'glass':
+        return True
+    if mode == 'flat':
+        return False
+    return skin.get('button_style') == 'glass'
+
+
 def _glass_band(p, r, rad, sel, tk):
     """A selected row as a strip of glass: the palette's selection colour,
     lit from the top, a bright rim fading downwards and a glow at the foot."""
@@ -567,7 +576,7 @@ class BookListSkin(object):
                          two_line=skin.get('bl_two_line', True),
                          rounded=skin.get('bl_rounded', True),
                          round_rows=skin.get('bl_round_rows', True),
-                         glass=skin.get('button_style') == 'glass',
+                         glass=_wants_glass(skin, 'bl_selection'),
                          pill_size=skin.get('bl_pill_size', 'normal'),
                          align=skin.get('bl_header_align', 'center'),
                          radius=min(int(skin.get('radius', 8)), 14) + 4,

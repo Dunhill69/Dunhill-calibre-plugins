@@ -332,7 +332,8 @@ class PreviewPanel(QGroupBox):
             tbs = T.TagBrowserSkin()
             tbs.tokens = t
             tbs.opts = dict(radius=min(int(skin['radius']), 14), density=skin['tb_density'],
-                            accent_bar=skin['tb_accent_bar'], arrows=skin['tb_arrows'])
+                            accent_bar=skin['tb_accent_bar'], arrows=skin['tb_arrows'],
+                            glass=T._wants_glass(skin, 'tb_selection'))
             self.tree.setStyleSheet(tbs._tv_sheet())
         else:
             self.tree.setStyleSheet('')
@@ -1179,12 +1180,13 @@ class SkinEditor(QDialog):
         f.addRow(_('Look:'), self.tb_style)
         f.addRow(_('Counts:'), self._choice_combo(g, 'tb_counts'))
         f.addRow(_('Row height:'), self._choice_combo(g, 'tb_density'))
+        f.addRow(_('Selection:'), self._choice_combo(g, 'tb_selection'))
         self.tb_title = QCheckBox(_('Show a title on top'), g)
         self.tb_find_top = QCheckBox(_('Find box on top, always visible'), g)
         self.tb_icons = QCheckBox(_('Own icons for the categories'), g)
         self.tb_accent_bar = QCheckBox(_('Accent bar on the selected row'), g)
         self.tb_arrows = QCheckBox(_('Thin expand arrows'), g)
-        self._tb_widgets = [self.tb_counts, self.tb_density]
+        self._tb_widgets = [self.tb_counts, self.tb_density, self.tb_selection]
         for c in (self.tb_title, self.tb_find_top, self.tb_icons, self.tb_accent_bar, self.tb_arrows):
             c.toggled.connect(self.changed)
             f.addRow(c)
@@ -1270,6 +1272,8 @@ class SkinEditor(QDialog):
         self._bl_widgets.append(self.bl_header)
         f4.addRow(_('Title pill size:'), self._choice_combo(g4, 'bl_pill_size'))
         self._bl_widgets.append(self.bl_pill_size)
+        f4.addRow(_('Selection:'), self._choice_combo(g4, 'bl_selection'))
+        self._bl_widgets.append(self.bl_selection)
         f4.addRow(_('Title alignment:'), self._choice_combo(g4, 'bl_header_align'))
         self._bl_widgets.append(self.bl_header_align)
         self.bl_two_line = QCheckBox(_('Titles of two or more words on two lines'), g4)

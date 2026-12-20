@@ -113,6 +113,8 @@ el estilo de cada uno.</li>
 <li><b>Contadores:</b> junto al nombre "Autores (463)", en una pastilla o a la derecha.</li>
 <li><b>Altura de las filas</b>, <b>Mostrar un título arriba</b>, <b>Buscador arriba, siempre visible</b>,
 <b>barra de acento en la fila seleccionada</b> y <b>flechas finas</b>.</li>
+<li><b>Selección:</b> de cristal con la forma base Cristal y lisa con las demás, o siempre de cristal, o
+siempre lisa. La lista de libros tiene la misma opción.</li>
 <li><b>Íconos propios para las categorías</b> y <b>Estilo de íconos:</b> línea fina, duotono
 (relleno con el acento) o insignias de color. Los íconos que elegiste vos en calibre se
 respetan.</li>
@@ -356,6 +358,8 @@ It is painted glass: Qt cannot blur what lies behind.</li>
 <li><b>Counts:</b> next to the name "Authors (463)", in a pill or on the right.</li>
 <li><b>Row height</b>, <b>title on top</b>, <b>find box on top, always visible</b>,
 <b>accent bar on the selected row</b> and <b>thin arrows</b>.</li>
+<li><b>Selection:</b> glass with the Glass base shape and plain with the others, or always glass, or always
+plain. The book list has the same option.</li>
 <li><b>Own icons for the categories</b> and <b>Icon style:</b> thin line, duotone (filled with
 the accent) or colour badges. Icons you chose yourself in calibre are kept.</li>
 </ul>

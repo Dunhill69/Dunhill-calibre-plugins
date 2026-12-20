@@ -253,6 +253,16 @@ def category_icon(name, color, icon_set='line', dark=False, size=20, accent=None
 
 # ------------------------------------------------------------------ inline counts
 
+
+def _wants_glass(skin, key):
+    """Glass selection: chosen in the Views tab, or following the base shape."""
+    mode = skin.get(key, 'auto')
+    if mode == 'glass':
+        return True
+    if mode == 'flat':
+        return False
+    return skin.get('button_style') == 'glass'
+
 class _InlineCountIndex(object):
     """Stands in for a QModelIndex inside TagDelegate.draw_text, which only
     asks it for the display text and the count: the count moves into the
@@ -337,7 +347,7 @@ class TagBrowserSkin(object):
                          density=skin.get('tb_density', 'normal'),
                          accent_bar=skin.get('tb_accent_bar', True),
                          arrows=skin.get('tb_arrows', True),
-                         glass=skin.get('button_style') == 'glass',
+                         glass=_wants_glass(skin, 'tb_selection'),
                          find_top=skin.get('tb_find_top', True),
                          title=skin.get('tb_title', True),
                          radius=min(int(skin.get('radius', 8)), 14),

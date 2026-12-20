@@ -2,7 +2,7 @@
 # Dunhill, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Calibre Skins 1.1.26\n"
+"Project-Id-Version: Calibre Skins 1.1.27\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1393,3 +1393,15 @@ msgstr "Del mismo color que la serie"
 
 msgid "Soft, like the field names"
 msgstr "Suave, como los nombres de los campos"
+
+msgid "Selection:"
+msgstr "Selección:"
+
+msgid "Glass with the Glass shape, plain otherwise"
+msgstr "Cristal con la forma Cristal, lisa con las demás"
+
+msgid "Always glass"
+msgstr "Siempre de cristal"
+
+msgid "Always plain"
+msgstr "Siempre lisa"
