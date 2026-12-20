@@ -270,6 +270,7 @@ class PreviewPanel(QGroupBox):
                     'padding-right: 6px; } td { vertical-align: top; }')
         if on:
             opts = dict(stars=skin['bd_stars'], comments_font=skin['bd_comments_font'],
+                        series_num=skin.get('bd_series_num', 'link'),
                         align=skin.get('bd_align', 'auto'),
                         comments_size=skin['bd_comments_size'],
                         custom_css=skin.get('bd_custom_css', ''))
@@ -1225,6 +1226,7 @@ class SkinEditor(QDialog):
                            ('bd_align', _('Data alignment:')),
                            ('bd_tag_style', _('Tags:')),
                            ('bd_stars', _('Rating stars:')),
+                           ('bd_series_num', _('Series number:')),
                            ('bd_comments_font', _('Synopsis font:')),
                            ('bd_comments_size', _('Synopsis size:')),
                            ('bd_shadow', _('Cover shadow:'))):

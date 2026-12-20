@@ -2,7 +2,7 @@
 # Dunhill, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Calibre Skins 1.1.23\n"
+"Project-Id-Version: Calibre Skins 1.1.24\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1384,3 +1384,12 @@ msgstr "%s, ventanas con degradado"
 
 msgid "Soft gradient in the palette colours (shows off glass)"
 msgstr "Degradado suave con los colores de la paleta (luce el cristal)"
+
+msgid "Series number:"
+msgstr "Número de serie:"
+
+msgid "Same colour as the series name"
+msgstr "Del mismo color que la serie"
+
+msgid "Soft, like the field names"
+msgstr "Suave, como los nombres de los campos"

@@ -146,6 +146,8 @@ derecha).</li>
 #etiquetas, separadas por puntos o normales.</li>
 <li><b>Estrellas de calificación</b>, <b>Fuente</b> y <b>Tamaño de la sinopsis</b>,
 <b>Sombra de la portada</b>.</li>
+<li><b>Número de serie:</b> el «II de» del mismo color que el nombre de la serie, o en el color de acento, del
+texto o suave. Siempre con los colores de tu paleta.</li>
 <li><b>CSS personalizado...:</b> tu biblioteca de estilos CSS con nombre. A la izquierda la lista
 (Nuevo, Duplicar, Renombrar, Eliminar, Importar, Exportar), a la derecha el editor con
 <i>Insertar ejemplo</i> y <i>Aplicar</i> para verlo en vivo. Se aplica después de los estilos de la
@@ -383,6 +385,8 @@ text is kept; the book is not modified.</li>
 <li><b>Tags:</b> rounded pills (soft or in the accent colour), pills, #hashtags, separated by
 dots or plain.</li>
 <li><b>Rating stars</b>, <b>Synopsis font</b> and <b>size</b>, <b>Cover shadow</b>.</li>
+<li><b>Series number:</b> the "II of" in the same colour as the series name, or in the accent, text or soft
+colour. Always in your palette's colours.</li>
 <li><b>Custom CSS...:</b> your library of named CSS styles. On the left the list (New,
 Duplicate, Rename, Delete, Import, Export), on the right the editor with <i>Insert example</i>
 and <i>Apply</i> to see it live. It is applied after the skin's styles, so it wins. calibre's
