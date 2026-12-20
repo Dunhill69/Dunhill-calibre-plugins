@@ -674,15 +674,51 @@ QFrame#%(name)s QLabel#calibre_skins_tb_title {
         w = fm.horizontalAdvance(count) + 12
         h = min(fm.height() + 2, tr.height())
         rect = QRectF(tr.right() - w, tr.center().y() - h / 2.0 + 0.5, w, h)
-        bg = QColor(t['accent'])
-        bg.setAlpha(55)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(bg)
-        painter.drawRoundedRect(rect, h / 2.0, h / 2.0)
+        if self.opts.get('glass'):
+            self._glass_pill(painter, rect, h / 2.0)
+        else:
+            bg = QColor(t['accent'])
+            bg.setAlpha(55)
+            painter.setBrush(bg)
+            painter.drawRoundedRect(rect, h / 2.0, h / 2.0)
         painter.setPen(QColor(t['text']))
         painter.drawText(rect, int(Qt.AlignmentFlag.AlignCenter), count)
         painter.restore()
+
+    def _glass_pill(self, painter, rect, rad):
+        """A small glass bead for the count: tinted body lit from the top,
+        bright rim fading downwards, a glow at the foot."""
+        from qt.core import QColor, QLinearGradient, QPen, QRadialGradient, Qt
+        t = self.tokens
+        light = t['mode'] == 'light'
+        top, bottom = QColor(t['accent']), QColor(t['accent'])
+        top.setAlpha(30 if light else 40)
+        bottom.setAlpha(70 if light else 80)
+        g = QLinearGradient(rect.topLeft(), rect.bottomLeft())
+        g.setColorAt(0, top)
+        g.setColorAt(1, bottom)
+        painter.setBrush(g)
+        painter.drawRoundedRect(rect, rad, rad)
+        sheen = QLinearGradient(rect.topLeft(), rect.bottomLeft())
+        sheen.setColorAt(0, QColor(255, 255, 255, 110 if light else 55))
+        sheen.setColorAt(0.55, QColor(255, 255, 255, 0))
+        painter.setBrush(sheen)
+        painter.drawRoundedRect(rect, rad, rad)
+        c = rect.center()
+        glow = QRadialGradient(c.x(), rect.bottom() + 1, rect.width() * 0.45)
+        glow.setColorAt(0, QColor(255, 255, 255, 140 if light else 70))
+        glow.setColorAt(1, QColor(255, 255, 255, 0))
+        painter.setBrush(glow)
+        painter.drawRoundedRect(rect, rad, rad)
+        rim = QLinearGradient(rect.topLeft(), rect.bottomLeft())
+        rim.setColorAt(0, QColor(255, 255, 255, 230 if light else 150))
+        rim.setColorAt(1, QColor(255, 255, 255, 60 if light else 35))
+        painter.setPen(QPen(rim, 1.0))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5), rad, rad)
+        painter.setPen(Qt.PenStyle.NoPen)
 
     def _apply_text_color(self, tbw, tv):
         """With a glass hover band in the selection colour, the hovered text
