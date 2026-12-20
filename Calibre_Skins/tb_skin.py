@@ -337,6 +337,7 @@ class TagBrowserSkin(object):
                          density=skin.get('tb_density', 'normal'),
                          accent_bar=skin.get('tb_accent_bar', True),
                          arrows=skin.get('tb_arrows', True),
+                         glass=skin.get('button_style') == 'glass',
                          find_top=skin.get('tb_find_top', True),
                          title=skin.get('tb_title', True),
                          radius=min(int(skin.get('radius', 8)), 14),
@@ -408,6 +409,27 @@ QTreeView::item {
 QTreeView::item:hover { background: %(hover)s; border: none; }
 QTreeView::item:selected { background: rgba(%(arg)s, 70); color: %(text)s; }
 """ % dict(text=t['text'], ri=ri, pad=pad, hover=hover, arg=t['accent_rgb'])]
+        if o.get('glass'):
+            # the selection as a strip of glass, like in the book list, in the
+            # palette's selection colour
+            from calibre_plugins.calibre_skins.skins import glass_tokens, _rgb
+            g = glass_tokens(t)
+            sel = '%d,%d,%d' % _rgb(t.get('select') or t['accent'])
+            light = t['mode'] == 'light'
+            parts.append("""
+QTreeView::item:selected {
+    color: %(text)s;
+    background: qlinearradial;
+    border: 1px solid;
+    border-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 %(rim_t)s, stop:1 %(rim_b)s);
+}
+""".replace('qlinearradial', (
+                'qradialgradient(cx:0.5, cy:1.3, radius:1.1, fx:0.5, fy:1.05, '
+                'stop:0 rgba(255,255,255,%(glow)d), stop:0.35 rgba(%(sel)s,115), '
+                'stop:0.7 rgba(%(sel)s,80), stop:1 rgba(255,255,255,%(sheen)d))')) % dict(
+                text=t['text'], sel=sel, glow=170 if light else 80, sheen=150 if light else 50,
+                rim_t='rgba(255,255,255,%d)' % (235 if light else 130),
+                rim_b='rgba(255,255,255,%d)' % (60 if light else 25)))
         if o['accent_bar']:
             parts.append("""
 QTreeView::item:selected {
