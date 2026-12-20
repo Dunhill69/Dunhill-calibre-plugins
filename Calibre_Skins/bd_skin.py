@@ -78,6 +78,9 @@ table.fields td {
     padding-top: 3px; padding-bottom: 3px;
     border-bottom: 1px solid %(border)s;
 }
+/* the series number ("I of") in the same colour as the series name, which
+   calibre makes a link: one value, one colour (series columns too) */
+tr.datatype_series td { color: %(link)s; font-weight: 600; }
 table.fields td.title {
     white-space: nowrap; text-align: left;
     color: %(muted)s; font-style: normal; font-weight: 600;
