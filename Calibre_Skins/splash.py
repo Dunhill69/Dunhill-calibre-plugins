@@ -11,6 +11,10 @@ one that shows the image the user picked instead of calibre's card:
                calibre 1.46, GPL v3; artwork by Vincent Lau, Cakeshopp and
                green-eyed-butterfly)
 * 'custom'   - an image of the user's, copied into calibre's settings folder
+* 'card'     - a card in calibre's colours, in the spirit of calibre 7's:
+               the books (calibre's logo, without its white tile) in a dark
+               column, the title band, the loading messages and calibre's
+               major version as a large number
 
 As in calibre 1.46 the image floats on the desktop with no window around it
 (transparent parts stay transparent) and calibre writes its loading messages
@@ -26,7 +30,10 @@ import os
 import sys
 
 CLASSIC_IMAGE = 'images/splash_classic.png'
-MODES = ('calibre', 'classic', 'custom')
+BOOKS_IMAGE = 'images/splash_books.png'
+MODES = ('calibre', 'classic', 'custom', 'card')
+CARD_W, CARD_H = 620, 150          # logical pixels
+CARD_DARK, CARD_LIGHT, CARD_GOLD = '#39322B', '#F6F3E9', '#D6B865'
 TEXT_COLORS = {'black': '#000000', 'white': '#ffffff'}
 TEXT_POSITIONS = ('top_left', 'bottom_center')
 MAX_SCREEN_SHARE = 0.7    # a custom image is made smaller to fit in this much of the screen
@@ -65,11 +72,148 @@ def classic_data():
         return None
 
 
+def _resource(name):
+    read = globals().get('get_resources')
+    if read is None:
+        return None
+    try:
+        return read(name)
+    except Exception:
+        return None
+
+
+def card_pixmap():
+    """An empty, transparent canvas the size of the card (the card itself is
+    painted in drawContents, so the messages can change)."""
+    from qt.core import QApplication, QPixmap, Qt
+    try:
+        dpr = QApplication.instance().devicePixelRatio()
+    except Exception:
+        dpr = 1.0
+    pmap = QPixmap(int(CARD_W * dpr), int(CARD_H * dpr))
+    pmap.setDevicePixelRatio(dpr)
+    pmap.fill(Qt.GlobalColor.transparent)
+    return pmap
+
+
+def major_version():
+    try:
+        from calibre.constants import numeric_version
+        return str(numeric_version[0])
+    except Exception:
+        return ''
+
+
+_books = None
+
+
+def books_pixmap():
+    global _books
+    if _books is None:
+        from qt.core import QPixmap
+        pm = QPixmap()
+        data = _resource(BOOKS_IMAGE)
+        if data:
+            pm.loadFromData(data)
+        _books = pm
+    return _books
+
+
+def paint_card(painter, rect, message='', show_version=True):
+    """The card: dark column with the books, dark title band, light body with
+    the messages, and calibre's major version as a large gold number."""
+    from qt.core import QColor, QFont, QPainter, QRectF, Qt
+    r = QRectF(rect)
+    x0, y0, w, h = r.x(), r.y(), r.width(), r.height()
+    dark, light, gold = QColor(CARD_DARK), QColor(CARD_LIGHT), QColor(CARD_GOLD)
+    band = round(h * 0.30)
+    col = h                                     # square column for the books
+    painter.save()
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+    painter.setRenderHint(QPainter.RenderHint.TextAntialiasing, True)
+    painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
+    painter.fillRect(r, light)
+    painter.fillRect(QRectF(x0, y0, w, band), dark)
+    painter.fillRect(QRectF(x0, y0, col, h), dark)
+
+    books = books_pixmap()
+    if books is not None and not books.isNull():
+        side = h * 0.80
+        bw, bh = books.width(), books.height()
+        k = side / float(max(bw, bh))
+        tw, th = bw * k, bh * k
+        painter.drawPixmap(QRectF(x0 + (col - tw) / 2.0, y0 + (h - th) / 2.0, tw, th), books,
+                           QRectF(0, 0, bw, bh))
+
+    # the large number, behind the texts
+    num = major_version()
+    num_w = 0
+    if num:
+        f = QFont(painter.font())
+        f.setPixelSize(int(h * 1.12))
+        f.setBold(True)
+        f.setItalic(True)
+        painter.setFont(f)
+        num_w = painter.fontMetrics().horizontalAdvance(num) + h * 0.12
+        painter.setPen(gold)
+        painter.save()
+        painter.setClipRect(r)
+        painter.drawText(QRectF(x0 + w - num_w - h * 0.06, y0 - h * 0.06, num_w, h * 1.12),
+                         int(Qt.AlignmentFlag.AlignCenter), num)
+        painter.restore()
+
+    tx = x0 + col + h * 0.10
+    tw = w - col - num_w - h * 0.22
+    # title
+    f = QFont(painter.font())
+    f.setPixelSize(int(band * 0.62))
+    f.setBold(True)
+    f.setItalic(False)
+    painter.setFont(f)
+    painter.setPen(gold)
+    title = 'CALIBRE'
+    painter.drawText(QRectF(tx, y0, tw, band), int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), title)
+    if show_version:
+        adv = painter.fontMetrics().horizontalAdvance(title + '  ')
+        v = calibre_version_text().split(' ')[-1]
+        f2 = QFont(f)
+        f2.setPixelSize(int(band * 0.34))
+        f2.setBold(False)
+        painter.setFont(f2)
+        c = QColor(gold)
+        c.setAlpha(190)
+        painter.setPen(c)
+        painter.drawText(QRectF(tx + adv, y0, max(0.0, tw - adv), band * 0.80),
+                         int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom), v)
+
+    # "Starting up, please wait..."
+    f = QFont(painter.font())
+    f.setPixelSize(int(h * 0.14))
+    f.setBold(False)
+    f.setItalic(False)
+    painter.setFont(f)
+    painter.setPen(dark)
+    painter.drawText(QRectF(tx, y0 + band + h * 0.07, tw, h * 0.22),
+                     int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter | Qt.TextFlag.TextSingleLine),
+                     calibre_text('Starting up, please wait...'))
+    # what calibre is doing now
+    if message and message.strip():
+        f.setPixelSize(int(h * 0.105))
+        f.setItalic(True)
+        painter.setFont(f)
+        painter.drawText(QRectF(tx, y0 + h - h * 0.26, tw, h * 0.20),
+                         int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter | Qt.TextFlag.TextSingleLine),
+                         painter.fontMetrics().elidedText(message.strip(), Qt.TextElideMode.ElideRight, int(tw)))
+    painter.restore()
+
+
 def load_pixmap(mode, custom_file=''):
     """The splash image for a mode, made smaller if it would not fit on the
     screen. None when there is nothing to show (calibre's splash is used)."""
     from qt.core import QApplication, QPixmap, Qt
     pmap = QPixmap()
+    if mode == 'card':
+        return card_pixmap()
     if mode == 'classic':
         data = classic_data()
         if not data or not pmap.loadFromData(data):
@@ -153,6 +297,9 @@ def make_splash_class():
 
         def drawContents(self, painter):
             self.drawn_once = True
+            if getattr(self, 'card', False):
+                paint_card(painter, self.rect(), self.message(), self.show_version)
+                return
             QSplashScreen.drawContents(self, painter)
             if self.show_version:
                 paint_version(painter, self.rect(), self.text_color)
@@ -183,16 +330,18 @@ def make_splash(settings):
     if pmap is None:
         return None
     cls = make_splash_class()
-    return cls(pmap, settings.get('splash_text_color', 'black'),
-               settings.get('splash_text_position', 'top_left'),
-               bool(settings.get('splash_show_version', True)))
+    sp = cls(pmap, settings.get('splash_text_color', 'black'),
+             settings.get('splash_text_position', 'top_left'),
+             bool(settings.get('splash_show_version', True)))
+    sp.card = settings.get('splash_mode') == 'card'
+    return sp
 
 
 def wanted_settings():
     """The splash settings, or None when calibre's own splash should show."""
     from qt.core import QApplication, Qt
     from calibre_plugins.calibre_skins.config import prefs
-    if not prefs['enabled'] or prefs['splash_mode'] not in ('classic', 'custom'):
+    if not prefs['enabled'] or prefs['splash_mode'] not in ('classic', 'custom', 'card'):
         return None
     try:   # safe start, as for the skin
         if QApplication.queryKeyboardModifiers() & Qt.KeyboardModifier.ShiftModifier:

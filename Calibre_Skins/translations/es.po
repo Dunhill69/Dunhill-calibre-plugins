@@ -2,7 +2,7 @@
 # Dunhill, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Calibre Skins 1.1.30\n"
+"Project-Id-Version: Calibre Skins 1.1.31\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1405,3 +1405,6 @@ msgstr "Siempre de cristal"
 
 msgid "Always plain"
 msgstr "Siempre lisa"
+
+msgid "A card with the books and the version number (like calibre 7)"
+msgstr "Una tarjeta con los libros y el número de versión (como calibre 7)"

@@ -60,8 +60,9 @@ class SplashDialog(QDialog):
         self.group = QButtonGroup(self)
         self.rb_calibre = QRadioButton(_("calibre's own (no change)"))
         self.rb_classic = QRadioButton(_('The classic one of calibre 1.46 (the books)'))
+        self.rb_card = QRadioButton(_('A card with the books and the version number (like calibre 7)'))
         self.rb_custom = QRadioButton(_('An image of mine'))
-        for i, rb in enumerate((self.rb_calibre, self.rb_classic, self.rb_custom)):
+        for i, rb in enumerate((self.rb_calibre, self.rb_classic, self.rb_card, self.rb_custom)):
             self.group.addButton(rb, i)
             left.addWidget(rb)
 
@@ -120,7 +121,8 @@ class SplashDialog(QDialog):
 
         # current settings
         mode = prefs['splash_mode'] if prefs['splash_mode'] in SP.MODES else 'calibre'
-        {'calibre': self.rb_calibre, 'classic': self.rb_classic, 'custom': self.rb_custom}[mode].setChecked(True)
+        {'calibre': self.rb_calibre, 'classic': self.rb_classic, 'custom': self.rb_custom,
+         'card': self.rb_card}[mode].setChecked(True)
         self.set_combo(self.color, prefs['splash_text_color'])
         self.set_combo(self.position, prefs['splash_text_position'])
         self.show_version.setChecked(bool(prefs['splash_show_version']))
@@ -141,6 +143,8 @@ class SplashDialog(QDialog):
             return 'classic'
         if self.rb_custom.isChecked():
             return 'custom'
+        if self.rb_card.isChecked():
+            return 'card'
         return 'calibre'
 
     def custom_file(self):
@@ -164,6 +168,9 @@ class SplashDialog(QDialog):
         self.file_label.setEnabled(mode == 'custom')
         for w in (self.color, self.position, self.show_version, self.test_button):
             w.setEnabled(mode != 'calibre')
+        for w in (self.color, self.position):     # the card has its own colours and layout
+            if mode == 'card':
+                w.setEnabled(False)
         self.update_preview()
         self.update_note()
 
@@ -172,7 +179,13 @@ class SplashDialog(QDialog):
         s = self.settings()
         pmap = SP.load_pixmap(s['splash_mode'], s['splash_custom_file']) if s['splash_mode'] != 'calibre' else None
         p = QPainter(board)
-        if pmap is not None and not pmap.isNull():
+        if s['splash_mode'] == 'card':
+            from qt.core import QRectF
+            cw = PREVIEW_SIZE - 16
+            ch = cw * SP.CARD_H / float(SP.CARD_W)
+            SP.paint_card(p, QRectF(8, (PREVIEW_SIZE - ch) / 2.0, cw, ch),
+                          SP.calibre_text('Initializing user interface...'), s['splash_show_version'])
+        elif pmap is not None and not pmap.isNull():
             pm = pmap.scaled(PREVIEW_SIZE - 20, PREVIEW_SIZE - 20, Qt.AspectRatioMode.KeepAspectRatio,
                              Qt.TransformationMode.SmoothTransformation)
             x, y = (PREVIEW_SIZE - pm.width()) // 2, (PREVIEW_SIZE - pm.height()) // 2

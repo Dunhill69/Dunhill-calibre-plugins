@@ -239,6 +239,10 @@ angostas, desmarcá los títulos en dos líneas.</li>
 <li><b>La de calibre</b> no cambia nada. <b>La clásica de calibre 1.46</b> trae de vuelta la imagen de los
 libros que calibre usaba hasta la serie 1.x. <b>Una imagen mía</b> usa la que elijas: se guarda una copia en la
 carpeta de configuración de calibre, así que podés mover o borrar el archivo original.</li>
+<li><b>Una tarjeta con los libros y el número de versión</b> es una tarjeta en los colores de calibre, al estilo
+de la de calibre 7: los libros sin fondo en una columna oscura, la banda con el título, los mensajes de carga
+y el número de la versión de calibre (9, 10...) en grande. Con <b>Mostrar la versión</b> agrega la versión
+completa junto al título.</li>
 <li>Como en la 1.46, la imagen flota sobre el escritorio y calibre escribe encima sus mensajes de carga. Podés
 elegir el color del texto (negro o blanco) y si va arriba a la izquierda o abajo al centro. Un PNG con fondo
 transparente queda flotando; las imágenes muy grandes se achican para que entren en la pantalla.</li>
@@ -477,6 +481,10 @@ on two lines.</li>
 <li><b>calibre's own</b> changes nothing. <b>The classic one of calibre 1.46</b> brings back the books
 calibre showed up to the 1.x series. <b>An image of mine</b> uses the one you pick: a copy is kept in calibre's
 settings folder, so the original file can be moved or deleted.</li>
+<li><b>A card with the books and the version number</b> is a card in calibre's colours, in the style of calibre
+7's: the books without their background in a dark column, the title band, the loading messages and calibre's
+major version (9, 10...) as a large number. <b>Show calibre's version</b> adds the full version next to the
+title.</li>
 <li>As in 1.46, the image floats on the desktop and calibre writes its loading messages on it. The text can be
 black or white, top left or bottom centred. A PNG with a transparent background floats; very large images are
 made smaller to fit the screen.</li>
