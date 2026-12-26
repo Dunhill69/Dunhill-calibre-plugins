@@ -33,5 +33,6 @@ To search inside the text of the books, see Comfy.n's [FTS+](https://www.mobiler
 ## Enlaces / Links
 
 - **Descargar / Download:** [Releases](https://github.com/Dunhill69/Dunhill-calibre-plugins/releases?q=all_libraries_search) · `All Libraries Search` v1.1.0
+- **Hilo en MobileRead / MobileRead thread:** [https://www.mobileread.com/forums/showthread.php?t=377026](https://www.mobileread.com/forums/showthread.php?t=377026)
 - **Reportar un problema / Report an issue:** [Issues](https://github.com/Dunhill69/Dunhill-calibre-plugins/issues)
 - **Donar / Donate:** [Ko-fi](https://ko-fi.com/dunhill69) · [PayPal](https://paypal.me/Dunhill69)
