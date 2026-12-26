@@ -1,0 +1,122 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "All Libraries Search"
+msgstr "Buscar en todas las bibliotecas"
+
+msgid "Search every calibre library at once"
+msgstr "Buscar en todas las bibliotecas de calibre a la vez"
+
+msgid "Searching {0} ({1} of {2})…"
+msgstr "Buscando en {0} ({1} de {2})…"
+
+msgid "Library"
+msgstr "Biblioteca"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Authors"
+msgstr "Autores"
+
+msgid "Series"
+msgstr "Serie"
+
+msgid "Tags"
+msgstr "Etiquetas"
+
+msgid "Formats"
+msgstr "Formatos"
+
+msgid "Publisher"
+msgstr "Editorial"
+
+msgid "Languages"
+msgstr "Idiomas"
+
+msgid "Identifiers (ISBN…)"
+msgstr "Identificadores (ISBN…)"
+
+msgid "Words to search. \"exact phrase\", -exclude"
+msgstr "Palabras a buscar. \"frase exacta\", -excluir"
+
+msgid "All fields"
+msgstr "Todos los campos"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Libraries to search:"
+msgstr "Bibliotecas donde buscar:"
+
+msgid "Add folder…"
+msgstr "Agregar carpeta…"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Go to book"
+msgstr "Ir al libro"
+
+msgid "Read"
+msgstr "Leer"
+
+msgid "Open folder"
+msgstr "Abrir carpeta"
+
+msgid "Export CSV…"
+msgstr "Exportar CSV…"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Choose a calibre library folder"
+msgstr "Elegí la carpeta de una biblioteca de calibre"
+
+msgid "Not a library"
+msgstr "No es una biblioteca"
+
+msgid "There is no metadata.db in that folder."
+msgstr "No hay ningún metadata.db en esa carpeta."
+
+msgid "Cannot remove"
+msgstr "No se puede quitar"
+
+msgid "calibre already knows this library. Uncheck it to leave it out of the search."
+msgstr "calibre ya conoce esta biblioteca. Desmarcala para dejarla fuera de la búsqueda."
+
+msgid "Type something and check at least one library."
+msgstr "Escribí algo y marcá al menos una biblioteca."
+
+msgid "{0} books found in {1} libraries."
+msgstr "Libros encontrados: {0}. Bibliotecas con resultados: {1}."
+
+msgid "Could not read {0} (hover to see why)."
+msgstr "No se pudieron leer: {0} (pasá el mouse para ver por qué)."
+
+msgid "No cover"
+msgstr "Sin portada"
+
+msgid "Book not found"
+msgstr "No se encontró el libro"
+
+msgid "The book is not visible in this library. Check whether a library restriction is active."
+msgstr "El libro no está visible en esta biblioteca. Revisá si hay una restricción de biblioteca activa."
+
+msgid "File not found"
+msgstr "No se encontró el archivo"
+
+msgid "Could not save"
+msgstr "No se pudo guardar"
+
+msgid "Author: {0}"
+msgstr "Autor: {0}"
+
+msgid "If this plugin is useful to you, you can support it:"
+msgstr "Si el complemento te resulta útil, podés apoyarlo:"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
