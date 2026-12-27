@@ -1,9 +1,11 @@
 import csv
 import os
 import traceback
+from datetime import datetime
 
 from calibre.gui2 import choose_dir, choose_save_file, error_dialog, gprefs, open_local_file
 from calibre.utils.config import JSONConfig
+from calibre.utils.filenames import sanitize_file_name
 from calibre.utils.html2text import html2text
 from qt.core import (QAbstractItemView, QAbstractTableModel, QComboBox, QDialog, QHBoxLayout,
                      QHeaderView, QKeySequence, QLabel, QLineEdit, QListWidget, QListWidgetItem,
@@ -116,6 +118,7 @@ class SearchDialog(QDialog):
         self.search_selected = search_selected
         self.cache = search.Cache()
         self.worker = None
+        self.searched = ''  # text of the search whose results are shown
         self.errors = []
         self.setWindowTitle(_('All Libraries Search'))
         self.setWindowIcon(icon)
@@ -333,6 +336,7 @@ class SearchDialog(QDialog):
         if not query or not libraries:
             self.status.setText(_('Type something and check at least one library.'))
             return self.update_buttons()
+        self.searched = query
         self.worker = Worker(self, self.cache, libraries, field, query)
         self.worker.progress.connect(self.status.setText)
         self.worker.found.connect(self.add_results)
@@ -436,22 +440,42 @@ class SearchDialog(QDialog):
         if book is not None:
             open_local_file(os.path.join(book['library'], book['path']))
 
+    def export_name(self):
+        """The searched text plus date and time, so that old exports are not overwritten."""
+        text = ' '.join(self.searched.replace('"', ' ').split())[:80].strip(' .')
+        name = sanitize_file_name(text) if text else 'search'
+        return '%s %s.csv' % (name, datetime.now().strftime('%Y-%m-%d %H%M%S'))
+
     def export_csv(self):
         path = choose_save_file(self, 'all-libraries-search-csv', _('Export CSV…'),
-                                filters=[('CSV', ['csv'])], all_files=False, initial_filename='search.csv')
+                                filters=[('CSV', ['csv'])], all_files=False, initial_filename=self.export_name())
         if not path:
             return
-        columns = list(self.model.base_columns)
+        # The ID is only unique inside its library, so both go first
+        columns = [('library_name', _('Library')), ('id', _('ID')), ('title', _('Title')),
+                   ('authors', _('Authors')), ('series', _('Series')), ('tags', _('Tags')),
+                   ('publisher', _('Publisher')), ('pubdate', _('Published')),
+                   ('timestamp', _('Date added')), ('languages', _('Languages')), ('rating', _('Rating')),
+                   ('identifiers', _('Identifiers')), ('formats', _('Formats')), ('comments', _('Comments'))]
         custom = {}
         for b in self.model.books:
             for key in b['custom']:
                 custom.setdefault(key, b['column_names'][key])
         columns += sorted(custom.items(), key=lambda x: search.normalize(x[1]))
+        comments = {}
+        for library in {b['library'] for b in self.model.books}:
+            try:
+                comments[library] = search.all_comments(library)
+            except Exception as e:  # do not write a file with silently missing data
+                traceback.print_exc()
+                error_dialog(self, _('Could not save'), '%s: %s' % (type(e).__name__, e), show=True)
+                return
+        rows = [dict(b, comments=comments[b['library']].get(b['id'], '')) for b in self.model.books]
         try:
             with open(path, 'w', newline='', encoding='utf-8-sig') as f:  # BOM: Excel reads accents right
                 writer = csv.writer(f)
                 writer.writerow([label for _k, label in columns])
-                writer.writerows([b.get(k, '') for k, _label in columns] for b in self.model.books)
+                writer.writerows([b.get(k, '') for k, _label in columns] for b in rows)
         except OSError as e:
             error_dialog(self, _('Could not save'), str(e), show=True)
     # }}}

@@ -129,3 +129,21 @@ msgstr "Buscar el título del libro seleccionado en calibre"
 
 msgid "Select a single book in calibre."
 msgstr "Seleccioná un solo libro en calibre."
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "Date added"
+msgstr "Fecha de alta"
+
+msgid "Rating"
+msgstr "Valoración"
+
+msgid "Identifiers"
+msgstr "Identificadores"
+
+msgid "Comments"
+msgstr "Comentarios"

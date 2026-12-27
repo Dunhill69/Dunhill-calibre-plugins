@@ -146,12 +146,14 @@ def read_library(library):
         for book, fmt, name in c.execute('SELECT book, format, name FROM data ORDER BY format'):
             formats.setdefault(book, []).append((fmt, name))
 
+        ratings = _multi(c, 'SELECT l.book, r.rating FROM books_ratings_link l JOIN ratings r ON r.id=l.rating')
+
         custom = _custom_values(c)
         column_names = {'#' + r[1]: r[2] for r in _custom_columns(c)}
 
         books = []
-        for book_id, title, path, series_index in c.execute(
-                'SELECT id, title, path, series_index FROM books'):
+        for book_id, title, path, series_index, added, pubdate in c.execute(
+                'SELECT id, title, path, series_index, timestamp, pubdate FROM books'):
             s = series.get(book_id, [''])[0]
             books.append({
                 'id': book_id,
@@ -167,6 +169,9 @@ def read_library(library):
                 'identifiers': ', '.join(identifiers.get(book_id, [])),
                 'languages': ', '.join(languages.get(book_id, [])),
                 'formats': ', '.join(f for f, _n in formats.get(book_id, [])),
+                'rating': _format_custom(ratings.get(book_id, [0])[0], 'rating'),
+                'pubdate': _format_custom(pubdate, 'datetime') if pubdate else '',
+                'timestamp': _format_custom(added, 'datetime') if added else '',
                 'files': [(f, n) for f, n in formats.get(book_id, [])],
                 'custom': custom.get(book_id, {}),
                 'column_names': column_names,  # shared by all books of the library
@@ -184,6 +189,16 @@ def read_comments(library, book_id):
         for (text,) in conn.cursor().execute('SELECT text FROM comments WHERE book=?', (book_id,)):
             return text or ''
         return ''
+    finally:
+        conn.close()
+
+
+def all_comments(library):
+    """Return {book_id: comments as stored (HTML)}."""
+    conn = apsw.Connection(db_path(library), flags=apsw.SQLITE_OPEN_READONLY)
+    try:
+        conn.setbusytimeout(5000)
+        return {book: text or '' for book, text in conn.cursor().execute('SELECT book, text FROM comments')}
     finally:
         conn.close()
 
