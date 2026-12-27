@@ -4,7 +4,7 @@ import os
 import re
 import shlex
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timezone
 from html import unescape
 
 import apsw
@@ -86,8 +86,13 @@ def _format_custom(value, datatype):
     if datatype == 'datetime':
         try:
             d = datetime.fromisoformat(str(value))
-            return '' if d.year <= 101 else d.astimezone().strftime('%Y-%m-%d')
-        except (ValueError, OverflowError):
+            if d.year <= 101:  # calibre's "no date"
+                return ''
+            # Not d.astimezone(): on Windows it fails with errno 22 for dates before 1970
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=timezone.utc)
+            return d.astimezone(timezone(datetime.now().astimezone().utcoffset())).strftime('%Y-%m-%d')
+        except (ValueError, OverflowError, OSError):
             return str(value)[:10]
     return str(value)
 

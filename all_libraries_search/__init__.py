@@ -6,6 +6,6 @@ class AllLibrariesSearch(InterfaceActionBase):
     description             = 'Search every calibre library at once, without building an index'
     supported_platforms     = ['windows', 'osx', 'linux']
     author                  = 'Dunhill'
-    version                 = (1, 1, 0)
+    version                 = (1, 3, 0)
     minimum_calibre_version = (6, 0, 0)
     actual_plugin           = 'calibre_plugins.all_libraries_search.ui:SearchAction'

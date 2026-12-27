@@ -1,5 +1,6 @@
 import csv
 import os
+import traceback
 
 from calibre.gui2 import choose_dir, choose_save_file, error_dialog, gprefs, open_local_file
 from calibre.utils.config import JSONConfig
@@ -50,7 +51,8 @@ class Worker(QThread):
                 hits = [b for b in self.cache.get(library)
                         if search.matches(b, self.field, self.wanted, self.excluded)]
             except Exception as e:  # one broken library must not stop the others
-                self.failed.emit(library, str(e))
+                traceback.print_exc()  # full details in calibre's debug log
+                self.failed.emit(library, '%s: %s' % (type(e).__name__, e))
                 continue
             if hits and not self.cancelled:
                 self.found.emit(hits)
@@ -108,9 +110,10 @@ class Model(QAbstractTableModel):
 
 class SearchDialog(QDialog):
 
-    def __init__(self, gui, icon):
+    def __init__(self, gui, icon, search_selected):
         super().__init__(gui)
         self.gui, self.icon = gui, icon
+        self.search_selected = search_selected
         self.cache = search.Cache()
         self.worker = None
         self.errors = []
@@ -134,6 +137,9 @@ class SearchDialog(QDialog):
         top.addWidget(self.query, 1)
         top.addWidget(self.field)
         top.addWidget(self.search_button)
+        selected = self.button(_('Selected book'), self.use_selected_book)
+        selected.setToolTip(_('Search for the title of the book selected in calibre'))
+        top.addWidget(selected)
 
         left = QWidget(self)
         ll = QVBoxLayout(left)
@@ -296,6 +302,18 @@ class SearchDialog(QDialog):
                 signal.disconnect()
             self.worker.wait()
             self.worker = None
+
+    def use_selected_book(self):
+        if not self.search_selected():
+            self.status.setText(_('Select a single book in calibre.'))
+
+    def search_title(self, title):
+        # quotes cannot be escaped in a query, so they split the title into phrases
+        phrases = [p.strip().lstrip('-').strip() for p in title.split('"')]
+        self.query.setText(' '.join('"%s"' % p for p in phrases if p))
+        self.field.setCurrentIndex(self.field.findData('title'))
+        self.query.selectAll()
+        self.start_search()
 
     def start_search(self):
         query = self.query.text().strip()

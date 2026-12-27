@@ -120,3 +120,12 @@ msgstr "Sí"
 
 msgid "No"
 msgstr "No"
+
+msgid "Selected book"
+msgstr "Libro seleccionado"
+
+msgid "Search for the title of the book selected in calibre"
+msgstr "Buscar el título del libro seleccionado en calibre"
+
+msgid "Select a single book in calibre."
+msgstr "Seleccioná un solo libro en calibre."
