@@ -13,6 +13,7 @@ This is the official home of my plugins for [calibre](https://calibre-ebook.com)
 | Complemento | Versión | Idioma / Language | Descripción | Description |
 |---|---|---|---|---|
 | [AnnasArchivePlus](annas_archive_plus/README.md) | 1.3.1 | 🇪🇸 Solo español / Spanish only | Fuente de metadatos de Anna's Archive: busca por título, autor o ISBN y guarda el identificador annasarchive. | Anna's Archive metadata source: searches by title, author or ISBN and stores the annasarchive identifier. |
+| [OpenLibraryPlus](open_library_plus/README.md) | 2.3.0 | Sin interfaz propia / No interface of its own | Fuente de metadatos de Open Library: descarga título, autor, sinopsis, editorial, fecha, idioma, valoración, etiquetas, serie y portada desde su API. | Open Library metadata source: downloads title, author, description, publisher, date, language, rating, tags, series and cover through its API. |
 
 ### Tiendas («Conseguir libros») / Stores ("Get books")
 
