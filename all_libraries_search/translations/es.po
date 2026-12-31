@@ -147,3 +147,180 @@ msgstr "Identificadores"
 
 msgid "Comments"
 msgstr "Comentarios"
+
+msgid "Copy metadata…"
+msgstr "Copiar metadatos…"
+
+msgid "Copy fields of this result to the book selected in calibre"
+msgstr "Copiar campos de este resultado al libro seleccionado en calibre"
+
+msgid "All columns"
+msgstr "Todas las columnas"
+
+msgid "The selected book has nothing to receive from this result."
+msgstr "El libro seleccionado no tiene nada para recibir de este resultado."
+
+msgid "Copy metadata"
+msgstr "Copiar metadatos"
+
+msgid "Show the library (not the device) in calibre."
+msgstr "Mostrá la biblioteca (no el dispositivo) en calibre."
+
+msgid "Select in calibre the one book that must receive the metadata."
+msgstr "Seleccioná en calibre el único libro que debe recibir los metadatos."
+
+msgid "The result and the selected book are the same book."
+msgstr "El resultado y el libro seleccionado son el mismo libro."
+
+msgid "The library changed. Nothing was copied."
+msgstr "Cambió la biblioteca. No se copió nada."
+
+msgid "{0} fields copied."
+msgstr "Campos copiados: {0}."
+
+msgid "Some fields could not be written:"
+msgstr "No se pudieron escribir algunos campos:"
+
+msgid "Not offered, the current library has no matching column: {0}"
+msgstr "No se ofrecen porque la biblioteca actual no tiene una columna equivalente: {0}"
+
+msgid "Check the empty ones"
+msgstr "Marcar los vacíos"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Field"
+msgstr "Campo"
+
+msgid "Current value"
+msgstr "Valor actual"
+
+msgid "New value"
+msgstr "Valor nuevo"
+
+msgid "Identifier: {0}"
+msgstr "Identificador: {0}"
+
+msgid "From: {0}\nTo: {1}"
+msgstr "Desde: {0}\nHacia: {1}"
+
+msgid "Columns to show in the results"
+msgstr "Columnas que se muestran en los resultados"
+
+msgid "Basic columns"
+msgstr "Columnas básicas"
+
+msgid "{0} (excluded in calibre)"
+msgstr "{0} (excluido en calibre)"
+
+msgid "Fields marked as excluded are in the calibre tweak \"Exclude fields when copy/pasting metadata\". Check them only if you want to copy them anyway."
+msgstr "Los campos marcados como excluidos están en el ajuste de calibre \"Excluir campos al copiar/pegar metadatos\". Marcalos solo si querés copiarlos igual."
+
+msgid "Reading {0} ({1} of {2})…"
+msgstr "Leyendo {0} ({1} de {2})…"
+
+msgid "Comparing {0} books…"
+msgstr "Comparando {0} libros…"
+
+msgid "Check at least one library."
+msgstr "Marcá al menos una biblioteca."
+
+msgid "Duplicates"
+msgstr "Duplicados"
+
+msgid "{0} repeated titles ({1} books) in {2} libraries."
+msgstr "Títulos repetidos: {0} ({1} libros). Bibliotecas con repetidos: {2}."
+
+msgid "Show the books with the same title and authors in the checked libraries"
+msgstr "Mostrar los libros con el mismo título y autor en las bibliotecas marcadas"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Two books are duplicates when they have:"
+msgstr "Dos libros son duplicados cuando tienen:"
+
+msgid "The same title and the same authors"
+msgstr "El mismo título y los mismos autores"
+
+msgid "An identifier in common, even if the title is different"
+msgstr "Un identificador en común, aunque el título sea distinto"
+
+msgid "Identifiers to compare:"
+msgstr "Identificadores a comparar:"
+
+msgid "Separate them with commas. Use only identifiers that are unique for each book."
+msgstr "Separalos con comas. Usá solo identificadores que sean únicos para cada libro."
+
+msgid "{0} groups of duplicates ({1} books) in {2} libraries."
+msgstr "Grupos de duplicados: {0} ({1} libros). Bibliotecas con duplicados: {2}."
+
+msgid "Show the repeated books in the checked libraries. Customize the plugin to choose how to compare them"
+msgstr "Mostrar los libros repetidos en las bibliotecas marcadas. En la configuración del complemento se elige cómo compararlos"
+
+msgid "Search…"
+msgstr "Buscar…"
+
+msgid "Customize plugin…"
+msgstr "Configurar complemento…"
+
+msgid "Show the repeated books in the checked libraries. The settings let you choose how to compare them"
+msgstr "Mostrar los libros repetidos de las bibliotecas marcadas. En la configuración se elige cómo compararlos"
+
+msgid "Copy identifier"
+msgstr "Copiar identificador"
+
+msgid "Copy the text of this cell"
+msgstr "Copiar el texto de esta celda"
+
+msgid "Columns:"
+msgstr "Columnas:"
+
+msgid "Settings…"
+msgstr "Configuración…"
+
+msgid "Window"
+msgstr "Ventana"
+
+msgid "Search for the book selected in calibre when opening"
+msgstr "Al abrir, buscar el libro seleccionado en calibre"
+
+msgid "Restore the default column widths"
+msgstr "Volver a los anchos de columna de fábrica"
+
+msgid "Look for them:"
+msgstr "Dónde buscarlos:"
+
+msgid "The widths will be restored when you accept"
+msgstr "Los anchos se restaurarán al aceptar"
+
+msgid "Upper case, accents and the order of the names do not matter"
+msgstr "No importan las mayúsculas, los acentos ni el orden de los nombres"
+
+msgid "A similar title and the same authors"
+msgstr "Un título parecido y los mismos autores"
+
+msgid "Articles, punctuation and subtitles are also ignored. Volume numbers are not"
+msgstr "Tampoco cuentan los artículos, los signos ni los subtítulos. Los números de tomo sí"
+
+msgid "In all the checked libraries"
+msgstr "En todas las bibliotecas marcadas"
+
+msgid "Only between different libraries"
+msgstr "Solo entre bibliotecas distintas"
+
+msgid "Only inside each library"
+msgstr "Solo dentro de cada biblioteca"
+
+msgid "Search all libraries"
+msgstr "Buscar en todas las bibliotecas"
+
+msgid "Search for the selected book"
+msgstr "Buscar el libro seleccionado"
+
+msgid "Find duplicates"
+msgstr "Buscar duplicados"
+
+msgid "About…"
+msgstr "Acerca de…"

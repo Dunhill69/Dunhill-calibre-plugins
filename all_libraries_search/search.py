@@ -168,6 +168,7 @@ def read_library(library):
                 'publisher': ', '.join(publishers.get(book_id, [])),
                 'identifiers': ', '.join(identifiers.get(book_id, [])),
                 'languages': ', '.join(languages.get(book_id, [])),
+                'idmap': dict(i.split(':', 1) for i in identifiers.get(book_id, [])),
                 'formats': ', '.join(f for f, _n in formats.get(book_id, [])),
                 'rating': _format_custom(ratings.get(book_id, [0])[0], 'rating'),
                 'pubdate': _format_custom(pubdate, 'datetime') if pubdate else '',
@@ -203,6 +204,80 @@ def all_comments(library):
         conn.close()
 
 
+def _date(value):
+    """A stored date as an aware datetime, or None for calibre's "no date"."""
+    try:
+        d = datetime.fromisoformat(str(value))
+    except ValueError:
+        return None
+    if d.year <= 101:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def read_raw(library, book_id):
+    """The values of one book as calibre's API takes them, to copy them into another library."""
+    conn = apsw.Connection(db_path(library), flags=apsw.SQLITE_OPEN_READONLY)
+    try:
+        conn.setbusytimeout(5000)
+        c = conn.cursor()
+
+        def q(sql):
+            return [r[0] for r in c.execute(sql, (book_id,))]
+
+        row = list(c.execute('SELECT title, series_index, pubdate FROM books WHERE id=?', (book_id,)))
+        if not row:
+            raise LookupError('book %d is no longer in the library' % book_id)
+        title, index, pubdate = row[0]
+        series = q('SELECT s.name FROM books_series_link l JOIN series s ON s.id=l.series WHERE l.book=?')
+        fields = {
+            'title': title,
+            'authors': [a.replace('|', ',') for a in q(
+                'SELECT a.name FROM books_authors_link l JOIN authors a ON a.id=l.author '
+                'WHERE l.book=? ORDER BY l.id')],
+            'series': (series[0], index or 0) if series else None,
+            'tags': q('SELECT t.name FROM books_tags_link l JOIN tags t ON t.id=l.tag WHERE l.book=? ORDER BY t.name'),
+            'publisher': next(iter(q('SELECT p.name FROM books_publishers_link l '
+                                     'JOIN publishers p ON p.id=l.publisher WHERE l.book=?')), None),
+            'pubdate': _date(pubdate),
+            'rating': next(iter(q('SELECT r.rating FROM books_ratings_link l '
+                                  'JOIN ratings r ON r.id=l.rating WHERE l.book=?')), None),
+            'languages': q('SELECT n.lang_code FROM books_languages_link l JOIN languages n ON n.id=l.lang_code '
+                           'WHERE l.book=? ORDER BY l.item_order'),
+            'identifiers': dict(c.execute('SELECT type, val FROM identifiers WHERE book=?', (book_id,))),
+            'comments': next(iter(q('SELECT text FROM comments WHERE book=?')), None),
+        }
+
+        custom = {}
+        for num, label, name, datatype, is_multiple, normalized, _display in list(_custom_columns(c)):
+            table = 'custom_column_%d' % num
+            if normalized:
+                extra = 'l.extra' if datatype == 'series' else 'NULL'
+                sql = ('SELECT c.value, %s FROM books_%s_link l JOIN %s c ON c.id=l.value '
+                       'WHERE l.book=? ORDER BY l.id' % (extra, table, table))
+            else:
+                sql = 'SELECT value, NULL FROM %s WHERE book=?' % table
+            values = [(v, e) for v, e in c.execute(sql, (book_id,)) if v is not None]
+            if not values:
+                continue
+            value, extra = values[0]
+            if is_multiple:
+                value = [v for v, _e in values]
+            elif datatype == 'series':
+                value = (value, extra if extra is not None else 1)
+            elif datatype == 'bool':
+                value = bool(value)
+            elif datatype == 'datetime':
+                value = _date(value)
+                if value is None:
+                    continue
+            custom['#' + label] = {'name': name, 'datatype': datatype,
+                                   'is_multiple': bool(is_multiple), 'value': value}
+        return {'fields': fields, 'custom': custom}
+    finally:
+        conn.close()
+
+
 class Cache:
     """Keeps each library in memory until its metadata.db changes."""
 
@@ -233,3 +308,83 @@ def matches(book, field, wanted, excluded):
     else:
         haystack = '\n'.join(book['search'][k] for k in FIELDS[field])
     return all(w in haystack for w in wanted) and not any(x in haystack for x in excluded)
+
+
+def duplicate_key(book):
+    """Same title and same authors, whatever the case, the accents or the order of the names."""
+    title = ' '.join(book['search']['title'].split())
+    authors = tuple(sorted(re.findall(r'\w+', book['search']['authors'])))
+    return (title, authors) if title and authors else None
+
+
+ARTICLES = frozenset('el la los las lo un una unos unas the a an'.split())
+SUBTITLE = re.compile(r'\s*(?::|\(|\[|\s[-–—]\s)')
+VOLUME = re.compile(r'\d+|[ivxlc]+')
+
+
+def similar_key(book):
+    """Like duplicate_key, without articles, punctuation or subtitle. Volume numbers are kept."""
+    exact = duplicate_key(book)
+    if exact is None:
+        return None
+    title = exact[0]
+    cut = SUBTITLE.search(title, 1)
+    main, rest = (title[:cut.start()], title[cut.start():]) if cut else (title, '')
+    words = re.findall(r'\w+', main)
+    if len(words) > 1 and words[0] in ARTICLES:
+        words = words[1:]
+    if not words:
+        return exact
+    words += [w for w in re.findall(r'\w+', rest) if VOLUME.fullmatch(w)]
+    return ' '.join(words), exact[1]
+
+
+def duplicates(books, key_func=duplicate_key):
+    """Return the groups of two or more books with the same key, sorted by title."""
+    groups = {}
+    for b in books:
+        key = key_func(b)
+        if key is not None:
+            groups.setdefault(key, []).append(b)
+    return [groups[k] for k in sorted(groups) if len(groups[k]) > 1]
+
+
+def filter_groups(groups, where):
+    """where: 'all', 'between' different libraries or 'within' each library."""
+    if where == 'between':
+        return [g for g in groups if len({b['library'] for b in g}) > 1]
+    if where == 'within':
+        ans = []
+        for g in groups:
+            libraries = {}
+            for b in g:
+                libraries.setdefault(b['library'], []).append(b)
+            ans += [x for x in libraries.values() if len(x) > 1]
+        return ans
+    return groups
+
+
+def duplicates_by_identifier(books, types):
+    """Return the groups of books linked by an equal identifier of any of the given types."""
+    parent = list(range(len(books)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    first = {}
+    for i, b in enumerate(books):
+        for kind, value in b['idmap'].items():
+            if kind.lower() not in types:
+                continue
+            value = value.strip().lower()
+            if kind.lower() == 'isbn':
+                value = value.replace('-', '').replace(' ', '')
+            if value:
+                parent[find(i)] = find(first.setdefault((kind.lower(), value), i))
+    groups = {}
+    for i, b in enumerate(books):
+        groups.setdefault(find(i), []).append(b)
+    return sorted((g for g in groups.values() if len(g) > 1), key=lambda g: g[0]['search']['title'])

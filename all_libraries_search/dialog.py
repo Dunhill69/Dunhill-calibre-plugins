@@ -2,24 +2,24 @@ import csv
 import os
 import traceback
 from datetime import datetime
+from html import escape
 
-from calibre.gui2 import choose_dir, choose_save_file, error_dialog, gprefs, open_local_file
-from calibre.utils.config import JSONConfig
+from calibre.gui2 import (choose_dir, choose_save_file, error_dialog, gprefs, info_dialog,
+                          open_local_file, open_url)
+from calibre.ebooks.metadata.sources.identify import urls_from_identifiers
+from calibre.library.comments import comments_to_html
 from calibre.utils.filenames import sanitize_file_name
 from calibre.utils.html2text import html2text
-from qt.core import (QAbstractItemView, QAbstractTableModel, QComboBox, QDialog, QHBoxLayout,
-                     QHeaderView, QKeySequence, QLabel, QLineEdit, QListWidget, QListWidgetItem,
-                     QPixmap, QPlainTextEdit, QPushButton, QShortcut, QSplitter, Qt, QTableView,
-                     QThread, QVBoxLayout, QWidget, pyqtSignal)
+from qt.core import (QAbstractItemView, QAbstractTableModel, QApplication, QComboBox, QDialog, QHBoxLayout,
+                     QHeaderView, QIcon, QKeySequence, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMenu,
+                     QPixmap, QPushButton, QShortcut, QSplitter, Qt, QTableView, QTextBrowser,
+                     QThread, QTimer, QVBoxLayout, QWidget, pyqtSignal)
 
-from calibre_plugins.all_libraries_search import search
+from calibre_plugins.all_libraries_search import copy_metadata, search
+from calibre_plugins.all_libraries_search.config import identifier_types, prefs
 
 load_translations()
 search.YES, search.NO = _('Yes'), _('No')
-
-prefs = JSONConfig('plugins/all_libraries_search')
-prefs.defaults['extra_libraries'] = []
-prefs.defaults['unchecked'] = []
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
 
@@ -60,11 +60,85 @@ class Worker(QThread):
                 self.found.emit(hits)
 
 
+def all_columns(books):
+    """Every column the books have: the standard ones, one per identifier type and the custom ones.
+
+    Also gives each book its value for the identifier columns.
+    """
+    # The ID is only unique inside its library, so both go first
+    columns = [('library_name', _('Library')), ('id', _('ID')), ('title', _('Title')),
+               ('authors', _('Authors')), ('series', _('Series')), ('tags', _('Tags')),
+               ('publisher', _('Publisher')), ('pubdate', _('Published')),
+               ('timestamp', _('Date added')), ('languages', _('Languages')), ('rating', _('Rating')),
+               ('identifiers', _('Identifiers'))]
+    types, custom = set(), {}
+    for b in books:
+        for key, value in b['idmap'].items():
+            b['id:' + key] = value
+            types.add(key)
+        for key in b['custom']:
+            custom.setdefault(key, b['column_names'][key])
+    columns += [('id:' + t, 'id:' + t) for t in sorted(types)]
+    columns += [('formats', _('Formats')), ('comments', _('Comments'))]
+    columns += sorted(custom.items(), key=lambda x: search.normalize(x[1]))
+    return columns
+
+
+def identifier_columns(books):
+    """Only what is needed to compare identifiers between libraries."""
+    keep = ('library_name', 'id', 'title', 'authors')
+    return [c for c in all_columns(books) if c[0] in keep or c[0].startswith('id:')]
+
+
+def load_comments(books):
+    """Comments are only read when a column shows them."""
+    comments = {}
+    for b in books:
+        if b['library'] not in comments:
+            comments[b['library']] = search.all_comments(b['library'])
+        b['comments'] = comments[b['library']].get(b['id'], '')
+
+
+class DuplicatesWorker(Worker):
+    """Reads every library and then compares them, so there is a single result at the end."""
+
+    def __init__(self, parent, cache, libraries):
+        super().__init__(parent, cache, libraries, 'title', '')
+        self.by, self.where = prefs['duplicates_by'], prefs['duplicates_where']
+        self.types = identifier_types(prefs['duplicates_ids'])
+
+    def run(self):
+        books = []
+        for i, library in enumerate(self.libraries, 1):
+            if self.cancelled:
+                return
+            self.progress.emit(_('Reading {0} ({1} of {2})…').format(
+                library_name(library), i, len(self.libraries)))
+            try:
+                books += self.cache.get(library)
+            except Exception as e:
+                traceback.print_exc()
+                self.failed.emit(library, '%s: %s' % (type(e).__name__, e))
+        if self.cancelled:
+            return
+        self.progress.emit(_('Comparing {0} books…').format(len(books)))
+        if self.by == 'identifier':
+            groups = search.duplicates_by_identifier(books, self.types)
+        else:
+            groups = search.duplicates(
+                books, search.similar_key if self.by == 'similar' else search.duplicate_key)
+        groups = search.filter_groups(groups, self.where)
+        if groups and not self.cancelled:
+            self.found.emit(groups)
+
+
 class Model(QAbstractTableModel):
 
     def __init__(self, parent):
         super().__init__(parent)
         self.books = []
+        self.groups = {}  # (library, id): number of its group. Only when showing duplicates
+        self.shaded = {}
         self.base_columns = [('library_name', _('Library')), ('title', _('Title')), ('authors', _('Authors')),
                         ('series', _('Series')), ('tags', _('Tags')), ('formats', _('Formats'))]
         self.columns = list(self.base_columns)
@@ -75,9 +149,28 @@ class Model(QAbstractTableModel):
     def columnCount(self, parent=None):
         return 0 if parent is not None and parent.isValid() else len(self.columns)
 
+    def group(self, book):
+        return self.groups.get((book['library'], book['id']))
+
     def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+        if role == Qt.ItemDataRole.BackgroundRole and self.groups and index.isValid():
+            # every other group is shaded, to see where each one ends
+            if self.shaded.get(self.group(self.books[index.row()])):
+                return QApplication.palette().alternateBase()
+            return None
         if index.isValid() and role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
-            return self.books[index.row()].get(self.columns[index.column()][0], '')
+            key = self.columns[index.column()][0]
+            value = self.books[index.row()].get(key, '')
+            if key == 'comments' and value:
+                value = ' '.join(html2text(value).split())
+                if role == Qt.ItemDataRole.ToolTipRole:
+                    value = Qt.convertFromPlainText(value[:2000])
+            return value
+
+    def set_columns(self, columns):
+        self.beginResetModel()
+        self.columns = columns
+        self.endResetModel()
 
     def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
@@ -86,7 +179,14 @@ class Model(QAbstractTableModel):
     def clear(self):
         self.beginResetModel()
         self.books = []
+        self.groups = {}
+        self.shaded = {}
         self.endResetModel()
+
+    def add_groups(self, groups):
+        self.groups = {(b['library'], b['id']): i for i, group in enumerate(groups) for b in group}
+        self.shaded = {i: i % 2 for i in range(len(groups))}
+        self.add([b for group in groups for b in group])
 
     def add(self, books):
         for b in books:
@@ -102,22 +202,32 @@ class Model(QAbstractTableModel):
         if key == 'series':
             def func(b):
                 return search.normalize(b['series_name']), b['series_index']
+        elif key in ('id', 'rating'):
+            def func(b):
+                return float(b.get(key) or 0)
         else:
             def func(b):
                 return search.normalize(b.get(key, ''))
         self.layoutAboutToBeChanged.emit()
         self.books.sort(key=func, reverse=order == Qt.SortOrder.DescendingOrder)
+        if self.groups:  # sort the groups, but keep each one together
+            rank = {}
+            for b in self.books:
+                rank.setdefault(self.group(b), len(rank))
+            self.books.sort(key=lambda b: rank[self.group(b)])
+            self.shaded = {g: i % 2 for g, i in rank.items()}
         self.layoutChanged.emit()
 
 
 class SearchDialog(QDialog):
 
-    def __init__(self, gui, icon, search_selected):
+    def __init__(self, gui, icon, search_selected, customize):
         super().__init__(gui)
         self.gui, self.icon = gui, icon
         self.search_selected = search_selected
         self.cache = search.Cache()
         self.worker = None
+        self.duplicates_shown = False
         self.searched = ''  # text of the search whose results are shown
         self.errors = []
         self.setWindowTitle(_('All Libraries Search'))
@@ -136,13 +246,16 @@ class SearchDialog(QDialog):
                            ('identifiers', _('Identifiers (ISBN…)'))):
             self.field.addItem(label, key)
         self.base_fields = self.field.count()
-        self.search_button = self.button(_('Search'), self.start_search)
+        self.search_button = self.button(_('Search'), self.start_search, 'search.png')
         top.addWidget(self.query, 1)
         top.addWidget(self.field)
         top.addWidget(self.search_button)
-        selected = self.button(_('Selected book'), self.use_selected_book)
+        selected = self.button(_('Selected book'), self.use_selected_book, 'book.png')
         selected.setToolTip(_('Search for the title of the book selected in calibre'))
         top.addWidget(selected)
+        repeated = self.button(_('Duplicates'), self.find_duplicates, 'merge_books.png')
+        repeated.setToolTip(_('Show the repeated books in the checked libraries. The settings let you choose how to compare them'))
+        top.addWidget(repeated)
 
         left = QWidget(self)
         ll = QVBoxLayout(left)
@@ -152,25 +265,36 @@ class SearchDialog(QDialog):
         self.libraries.itemChanged.connect(self.library_toggled)
         ll.addWidget(self.libraries, 1)
         row = QHBoxLayout()
-        row.addWidget(self.button(_('Add folder…'), self.add_library))
-        row.addWidget(self.button(_('Remove'), self.remove_library))
+        row.addWidget(self.button(_('Add folder…'), self.add_library, 'plus.png'))
+        row.addWidget(self.button(_('Remove'), self.remove_library, 'minus.png'))
         ll.addLayout(row)
 
         self.model = Model(self)
+        self.basic_columns = list(self.model.base_columns)
         self.table = QTableView(self)
         self.table.setModel(self.model)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setAlternatingRowColors(True)
+        self.table.setShowGrid(False)
+        self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.table.customContextMenuRequested.connect(self.context_menu)
         self.table.verticalHeader().setVisible(False)
         header = self.table.horizontalHeader()
+        header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         header.setStretchLastSection(True)
         header.setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
         self.table.setSortingEnabled(True)
-        for i, width in enumerate((110, 230, 170, 130, 130)):
-            self.table.setColumnWidth(i, width)
+        self.widths = dict(prefs['widths'])  # column key: width chosen by the user
+        self.setting_widths = False
+        self.widths_timer = QTimer(self)  # dragging sends many changes, save them once
+        self.widths_timer.setSingleShot(True)
+        self.widths_timer.setInterval(500)
+        self.widths_timer.timeout.connect(self.save_widths)
+        header.sectionResized.connect(self.column_resized)
+        self.show_columns(self.basic_columns)
         self.table.doubleClicked.connect(self.go_to_book)
         self.table.selectionModel().currentRowChanged.connect(self.show_details)
         # Enter on the results goes to the book
@@ -185,37 +309,60 @@ class SearchDialog(QDialog):
         self.cover = QLabel(right)
         self.cover.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.cover.setFixedHeight(260)
-        self.details = QPlainTextEdit(right)
-        self.details.setReadOnly(True)
+        self.details = QTextBrowser(right)
+        self.details.setOpenLinks(False)
+        self.details.anchorClicked.connect(self.open_link)
         rl.addWidget(self.cover)
         rl.addWidget(self.details, 1)
 
-        splitter = QSplitter(self)
+        splitter = self.splitter = QSplitter(self)
         for w in (left, self.table, right):
             splitter.addWidget(w)
         splitter.setStretchFactor(1, 1)
-        splitter.setSizes([200, 700, 250])
+        splitter.setSizes([200, 670, 280])
+
+        info = QHBoxLayout()
+        self.status = QLabel(self)
+        info.addWidget(self.status, 1)
+        info.addWidget(QLabel(_('Columns:'), self))
+        self.view_box = QComboBox(self)
+        self.view_box.setToolTip(_('Columns to show in the results'))
+        for key, label in (('basic', _('Basic columns')), ('identifiers', _('Identifiers')),
+                           ('all', _('All columns'))):
+            self.view_box.addItem(label, key)
+        saved = prefs['columns'] or ('all' if prefs['all_columns'] else 'basic')
+        self.view_box.setCurrentIndex(max(0, self.view_box.findData(saved)))
+        self.view_box.currentIndexChanged.connect(self.view_changed)
+        info.addWidget(self.view_box)
 
         bottom = QHBoxLayout()
-        self.status = QLabel(self)
-        bottom.addWidget(self.status, 1)
-        self.go_button = self.button(_('Go to book'), self.go_to_book)
-        self.read_button = self.button(_('Read'), self.read_book)
-        self.folder_button = self.button(_('Open folder'), self.open_folder)
-        self.export_button = self.button(_('Export CSV…'), self.export_csv)
-        for b in (self.go_button, self.read_button, self.folder_button, self.export_button,
-                  self.button(_('About'), self.about)):
+        self.go_button = self.button(_('Go to book'), self.go_to_book, 'library.png')
+        self.read_button = self.button(_('Read'), self.read_book, 'view.png')
+        self.copy_button = self.button(_('Copy metadata…'), self.copy_metadata, 'edit-copy.png')
+        self.copy_button.setToolTip(_('Copy fields of this result to the book selected in calibre'))
+        self.export_button = self.button(_('Export CSV…'), self.export_csv, 'save.png')
+        for b in (self.go_button, self.read_button, self.copy_button):
+            bottom.addWidget(b)
+        bottom.addStretch(1)
+        for b in (self.export_button, self.button(_('Settings…'), customize, 'config.png'),
+                  self.button(_('Close'), self.close, 'window-close.png')):
             bottom.addWidget(b)
 
         layout = QVBoxLayout(self)
         layout.addLayout(top)
         layout.addWidget(splitter, 1)
+        layout.addLayout(info)
         layout.addLayout(bottom)
+        for restore, key in ((self.restoreGeometry, 'geometry'), (splitter.restoreState, 'splitter')):
+            if prefs[key]:
+                restore(prefs[key])
         self.update_buttons()
         self.query.setFocus()
 
-    def button(self, text, slot):
+    def button(self, text, slot, icon=None):
         b = QPushButton(text, self)
+        if icon:
+            b.setIcon(QIcon.ic(icon))
         b.setAutoDefault(False)  # Enter in the search box must only search
         b.clicked.connect(lambda *args: slot())
         return b
@@ -318,32 +465,59 @@ class SearchDialog(QDialog):
         self.query.selectAll()
         self.start_search()
 
-    def start_search(self):
-        query = self.query.text().strip()
-        libraries = [i.data(PATH_ROLE) for i in self.items() if i.checkState() == Qt.CheckState.Checked]
+    def checked_libraries(self):
+        return [i.data(PATH_ROLE) for i in self.items() if i.checkState() == Qt.CheckState.Checked]
+
+    def reset_results(self, columns):
         self.stop_search()
-        field = self.field.currentData()
-        self.model.columns = list(self.model.base_columns)
-        if field.startswith('#'):  # show the column being searched next to the title
-            self.model.columns.insert(2, (field, self.field.currentText()))
+        self.basic_columns = columns
         self.model.clear()
-        if field.startswith('#'):
-            self.table.setColumnWidth(2, 180)
+        self.show_columns(columns)
+        self.table.setAlternatingRowColors(True)
         self.table.horizontalHeader().setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
         self.clear_details()
         self.errors = []
         self.status.setToolTip('')
+
+    def run_worker(self, worker, found):
+        self.worker = worker
+        worker.progress.connect(self.status.setText)
+        worker.found.connect(found)
+        worker.failed.connect(self.library_failed)
+        worker.finished.connect(self.search_finished)
+        self.update_buttons()
+        worker.start()
+
+    def start_search(self):
+        query = self.query.text().strip()
+        libraries = self.checked_libraries()
+        field = self.field.currentData()
+        columns = list(self.model.base_columns)
+        if field.startswith('#'):  # show the column being searched next to the title
+            columns.insert(2, (field, self.field.currentText()))
+        self.reset_results(columns)
+        self.duplicates_shown = False
         if not query or not libraries:
             self.status.setText(_('Type something and check at least one library.'))
             return self.update_buttons()
         self.searched = query
-        self.worker = Worker(self, self.cache, libraries, field, query)
-        self.worker.progress.connect(self.status.setText)
-        self.worker.found.connect(self.add_results)
-        self.worker.failed.connect(self.library_failed)
-        self.worker.finished.connect(self.search_finished)
+        self.run_worker(Worker(self, self.cache, libraries, field, query), self.add_results)
+
+    def find_duplicates(self):
+        libraries = self.checked_libraries()
+        self.reset_results(list(self.model.base_columns))
+        self.duplicates_shown = True
+        if not libraries:
+            self.status.setText(_('Check at least one library.'))
+            return self.update_buttons()
+        self.searched = _('Duplicates')
+        self.run_worker(DuplicatesWorker(self, self.cache, libraries), self.add_duplicates)
+
+    def add_duplicates(self, groups):
+        self.table.setAlternatingRowColors(False)  # the colors show the groups
+        self.model.add_groups(groups)
+        self.table.selectRow(0)
         self.update_buttons()
-        self.worker.start()
 
     def add_results(self, books):
         self.model.add(books)
@@ -356,11 +530,126 @@ class SearchDialog(QDialog):
 
     def search_finished(self):
         libraries = len({b['library'] for b in self.model.books})
-        text = _('{0} books found in {1} libraries.').format(len(self.model.books), libraries)
+        if self.duplicates_shown:
+            text = _('{0} groups of duplicates ({1} books) in {2} libraries.').format(
+                len(set(self.model.groups.values())), len(self.model.books), libraries)
+        else:
+            text = _('{0} books found in {1} libraries.').format(len(self.model.books), libraries)
         if self.errors:
             text += ' ' + _('Could not read {0} (hover to see why).').format(len(self.errors))
             self.status.setToolTip('\n'.join(self.errors))
         self.status.setText(text)
+        if self.view_box.currentData() != 'basic':
+            self.apply_view()
+    # }}}
+
+    # columns {{{
+    def show_columns(self, columns):
+        widths = {'library_name': 110, 'id': 60, 'title': 230, 'authors': 170}
+        widths.update(self.widths)
+        self.setting_widths = True
+        try:
+            self.model.set_columns(columns)
+            for i, (key, _label) in enumerate(columns):
+                self.table.setColumnWidth(i, widths.get(key, 180 if key.startswith('#') else 130))
+        finally:
+            self.setting_widths = False
+
+    def column_resized(self, section, old, new):
+        # the last column is stretched by Qt to fill the table, its width is not the user's
+        if not self.setting_widths and new > 0 and section < len(self.model.columns) - 1:
+            self.widths[self.model.columns[section][0]] = new
+            self.widths_timer.start()
+
+    def save_widths(self):
+        self.widths_timer.stop()
+        if prefs['widths'] != self.widths:
+            prefs['widths'] = dict(self.widths)
+
+    def save_state(self):
+        self.save_widths()
+        prefs['geometry'] = bytearray(self.saveGeometry())
+        prefs['splitter'] = bytearray(self.splitter.saveState())
+
+    def settings_changed(self):
+        self.widths_timer.stop()
+        self.widths = dict(prefs['widths'])  # they may have been restored
+        self.show_columns(self.model.columns)
+
+    def apply_view(self):
+        books, view = self.model.books, self.view_box.currentData()
+        if view == 'all':
+            try:
+                load_comments(books)
+            except Exception:
+                traceback.print_exc()  # the column stays empty for the library that failed
+            columns = all_columns(books)
+        elif view == 'identifiers':
+            columns = identifier_columns(books)
+        else:
+            columns = self.basic_columns
+        current = self.current_book()
+        self.table.horizontalHeader().setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
+        self.show_columns(columns)
+        if current is not None:
+            self.table.selectRow(next(i for i, b in enumerate(books) if b is current))
+
+    def view_changed(self, *args):
+        prefs['columns'] = self.view_box.currentData()
+        self.apply_view()
+    # }}}
+
+    # copying {{{
+    def copy_metadata(self):
+        book = self.current_book()
+        if book is None:
+            return
+
+        def stop(message):
+            error_dialog(self, _('Copy metadata'), message, show=True)
+
+        if self.gui.current_view() is not self.gui.library_view:
+            return stop(_('Show the library (not the device) in calibre.'))
+        ids = self.gui.library_view.get_selected_ids()
+        if len(ids) != 1:
+            return stop(_('Select in calibre the one book that must receive the metadata.'))
+        dest_id = ids[0]
+        current = self.gui.current_db.library_path
+        if dest_id == book['id'] and canonical(current) == canonical(book['library']):
+            return stop(_('The result and the selected book are the same book.'))
+        db = self.gui.current_db.new_api
+        try:
+            source = search.read_raw(book['library'], book['id'])
+            rows, missing = copy_metadata.differences(source, db, dest_id)
+        except Exception as e:
+            traceback.print_exc()
+            return stop('%s: %s' % (type(e).__name__, e))
+        if not rows:
+            text = _('The selected book has nothing to receive from this result.')
+            if missing:
+                text += ' ' + _('Not offered, the current library has no matching column: {0}').format(
+                    ', '.join(missing))
+            return info_dialog(self, _('Copy metadata'), text, show=True)
+
+        def describe(title, authors, library):
+            return '%s - %s (%s)' % (title, authors, library)
+
+        d = copy_metadata.CopyDialog(
+            self, describe(book['title'], book['authors'], book['library_name']),
+            describe(db.field_for('title', dest_id), ' & '.join(db.field_for('authors', dest_id)),
+                     library_name(current)), rows, missing)
+        if d.exec() != QDialog.DialogCode.Accepted:
+            return
+        if canonical(self.gui.current_db.library_path) != canonical(current) or not db.has_id(dest_id):
+            return stop(_('The library changed. Nothing was copied.'))
+        chosen = d.chosen()
+        errors = copy_metadata.apply(db, dest_id, chosen)
+        view = self.gui.library_view
+        view.model().refresh_ids([dest_id], current_row=view.currentIndex().row())
+        self.gui.tags_view.recount()
+        if errors:
+            return stop(_('Some fields could not be written:') + '\n' + '\n'.join(errors))
+        self.status.setText(_('{0} fields copied.').format(len(chosen)))
     # }}}
 
     # results {{{
@@ -371,8 +660,8 @@ class SearchDialog(QDialog):
     def update_buttons(self):
         book = self.current_book()
         self.go_button.setEnabled(book is not None)
-        self.folder_button.setEnabled(book is not None)
         self.read_button.setEnabled(book is not None and bool(book['files']))
+        self.copy_button.setEnabled(book is not None)
         self.export_button.setEnabled(bool(self.model.books))
 
     def clear_details(self):
@@ -389,22 +678,74 @@ class SearchDialog(QDialog):
         if pixmap.isNull():
             self.cover.setText(_('No cover'))
         else:
-            self.cover.setPixmap(pixmap.scaled(230, 260, Qt.AspectRatioMode.KeepAspectRatio,
+            self.cover.setPixmap(pixmap.scaled(max(200, self.cover.width()), 260, Qt.AspectRatioMode.KeepAspectRatio,
                                                Qt.TransformationMode.SmoothTransformation))
-        lines = [book['title'], book['authors']]
-        for label, key in ((_('Series'), 'series'), (_('Publisher'), 'publisher'),
-                           (_('Languages'), 'languages'), (_('Identifiers (ISBN…)'), 'identifiers')):
+        self.details.setHtml(self.details_html(book))
+
+    def details_html(self, book):
+        rows = []
+
+        def add(label, value):  # value is already HTML
+            rows.append('<tr><td style="padding-right:8px"><b>%s</b></td><td>%s</td></tr>' % (escape(label), value))
+
+        for label, key in ((_('Library'), 'library_name'), (_('Series'), 'series'), (_('Tags'), 'tags'),
+                           (_('Publisher'), 'publisher'), (_('Published'), 'pubdate'),
+                           (_('Languages'), 'languages'), (_('Rating'), 'rating'), (_('Formats'), 'formats')):
             if book[key]:
-                lines.append('%s: %s' % (label, book[key]))
+                add(label, escape(str(book[key])))
+        if book['idmap']:
+            links = {}
+            try:
+                links = {kind.lower(): url for _name, kind, _value, url in urls_from_identifiers(book['idmap'])}
+            except Exception:
+                traceback.print_exc()  # shown without links
+            add(_('Identifiers'), '<br>'.join(
+                '<a href="%s">%s</a>' % (escape(links[k.lower()], True), escape('%s:%s' % (k, v)))
+                if k.lower() in links else escape('%s:%s' % (k, v)) for k, v in sorted(book['idmap'].items())))
         for key, value in book['custom'].items():
-            lines.append('%s: %s' % (book['column_names'][key], value))
+            add(book['column_names'][key], escape(value))
         try:
-            comments = search.read_comments(book['library'], book['id'])
+            comments = comments_to_html(search.read_comments(book['library'], book['id']) or '')
         except Exception:
+            traceback.print_exc()
             comments = ''
-        if comments:
-            lines += ['', html2text(comments).strip()]
-        self.details.setPlainText('\n'.join(lines))
+        return '<h3 style="margin-bottom:0">%s</h3><p style="margin-top:2px"><i>%s</i></p><table>%s</table>%s' % (
+            escape(book['title']), escape(book['authors']), ''.join(rows), comments)
+
+    def open_link(self, url):
+        if url.scheme() in ('http', 'https'):
+            open_url(url)
+
+    def context_menu(self, pos):
+        index = self.table.indexAt(pos)
+        if index.isValid():
+            self.table.setCurrentIndex(index)
+            self.result_menu(index).exec(self.table.viewport().mapToGlobal(pos))
+
+    def result_menu(self, index):
+        book = self.model.books[index.row()]
+        m = QMenu(self)
+
+        def add(menu, text, slot, icon=None, enabled=True):
+            a = menu.addAction(QIcon.ic(icon) if icon else QIcon(), text.replace('&', '&&'))
+            a.triggered.connect(lambda *args: slot())
+            a.setEnabled(enabled)
+
+        def copy(text):
+            return lambda: QApplication.clipboard().setText(text)
+
+        add(m, _('Go to book'), self.go_to_book, 'library.png')
+        add(m, _('Read'), self.read_book, 'view.png', bool(book['files']))
+        add(m, _('Open folder'), self.open_folder, 'document_open.png')
+        m.addSeparator()
+        add(m, _('Copy metadata…'), self.copy_metadata, 'edit-copy.png')
+        ids = m.addMenu(QIcon.ic('identifiers.png'), _('Copy identifier'))
+        ids.setEnabled(bool(book['idmap']))
+        for kind, value in sorted(book['idmap'].items()):
+            add(ids, '%s:%s' % (kind, value), copy(value))
+        cell = str(self.model.data(index) or '')
+        add(m, _('Copy the text of this cell'), copy(cell), None, bool(cell))
+        return m
 
     def go_to_book(self):
         book = self.current_book()
@@ -451,39 +792,23 @@ class SearchDialog(QDialog):
                                 filters=[('CSV', ['csv'])], all_files=False, initial_filename=self.export_name())
         if not path:
             return
-        # The ID is only unique inside its library, so both go first
-        columns = [('library_name', _('Library')), ('id', _('ID')), ('title', _('Title')),
-                   ('authors', _('Authors')), ('series', _('Series')), ('tags', _('Tags')),
-                   ('publisher', _('Publisher')), ('pubdate', _('Published')),
-                   ('timestamp', _('Date added')), ('languages', _('Languages')), ('rating', _('Rating')),
-                   ('identifiers', _('Identifiers')), ('formats', _('Formats')), ('comments', _('Comments'))]
-        custom = {}
-        for b in self.model.books:
-            for key in b['custom']:
-                custom.setdefault(key, b['column_names'][key])
-        columns += sorted(custom.items(), key=lambda x: search.normalize(x[1]))
-        comments = {}
-        for library in {b['library'] for b in self.model.books}:
-            try:
-                comments[library] = search.all_comments(library)
-            except Exception as e:  # do not write a file with silently missing data
-                traceback.print_exc()
-                error_dialog(self, _('Could not save'), '%s: %s' % (type(e).__name__, e), show=True)
-                return
-        rows = [dict(b, comments=comments[b['library']].get(b['id'], '')) for b in self.model.books]
+        try:
+            load_comments(self.model.books)
+        except Exception as e:  # do not write a file with silently missing data
+            traceback.print_exc()
+            error_dialog(self, _('Could not save'), '%s: %s' % (type(e).__name__, e), show=True)
+            return
+        columns = all_columns(self.model.books)
         try:
             with open(path, 'w', newline='', encoding='utf-8-sig') as f:  # BOM: Excel reads accents right
                 writer = csv.writer(f)
                 writer.writerow([label for _k, label in columns])
-                writer.writerows([b.get(k, '') for k, _label in columns] for b in rows)
+                writer.writerows([b.get(k, '') for k, _label in columns] for b in self.model.books)
         except OSError as e:
             error_dialog(self, _('Could not save'), str(e), show=True)
     # }}}
 
-    def about(self):
-        from calibre_plugins.all_libraries_search.about import AboutDialog
-        AboutDialog(self, self.icon).exec()
-
     def done(self, result):
+        self.save_state()
         self.stop_search()
         super().done(result)
